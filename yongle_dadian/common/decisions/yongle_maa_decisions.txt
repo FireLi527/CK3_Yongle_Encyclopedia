@@ -1,8 +1,0 @@
-﻿yongle_maa_decision = {
-    decision_group_type = yongle_encyclopedia
-    picture = { reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds" }
-    is_shown = { is_ai = no any_character_artifact = { has_variable = yongle_is_encyclopedia } }
-    is_valid = { yongle_maa_can_plan = yes }
-    effect = { trigger_event = yongle_maa.0001 }
-    ai_check_interval = 0
-}

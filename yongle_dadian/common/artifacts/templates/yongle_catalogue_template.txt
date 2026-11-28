@@ -1,8 +1,0 @@
-﻿yongle_catalogue_template = {
-    can_equip = { custom_description = { text = yongle_catalogue_read_only_tt always = no } }
-    can_benefit = { always = yes }
-    can_reforge = { always = no }
-    can_repair = { always = no }
-    fallback = { }
-    ai_score = { value = 0 }
-}

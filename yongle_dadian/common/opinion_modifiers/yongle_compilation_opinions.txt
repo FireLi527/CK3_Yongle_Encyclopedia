@@ -1,8 +1,0 @@
-﻿# The owner's opinion of this particular helper; a normal imprisonment reason.
-# No decay/expiry and no stacking, execution, or title-revocation permissions.
-yongle_failed_compilation_opinion = {
-    opinion = -50
-    imprisonment_reason = yes
-    decaying = no
-    stacking = no
-}

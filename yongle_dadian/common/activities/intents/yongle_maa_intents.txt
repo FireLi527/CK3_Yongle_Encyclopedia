@@ -1,5 +1,0 @@
-﻿yongle_maa_study_intent = {
-    icon = intent_study_hard
-    auto_complete = no
-    scripted_animation = thinking
-}

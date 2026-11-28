@@ -1,9 +1,0 @@
-﻿yongle_maa_can_choose_terrain = {
-    this = scope:host
-    scope:activity ?= {
-        has_activity_type = activity_yongle_military_study
-        var:yongle_maa_outcome ?= flag:success
-        has_variable = yongle_maa_terrain_rank
-        var:yongle_maa_reward_book ?= { artifact_owner = scope:host has_variable = yongle_is_encyclopedia }
-    }
-}

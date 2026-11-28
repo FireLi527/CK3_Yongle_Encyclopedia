@@ -1,1 +1,0 @@
-﻿yongle_maa_trained_together = { opinion = 15 }

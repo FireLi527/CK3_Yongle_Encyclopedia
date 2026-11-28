@@ -1,6 +1,0 @@
-﻿# Vanilla placeholder art; does not require a generated texture or DLC model.
-yongle_visuals = {
-    icon = "tgp_chinese_book_01.dds"
-    support_type = "lectern"
-    asset = tgp_chinese_book_01_a_entity
-}

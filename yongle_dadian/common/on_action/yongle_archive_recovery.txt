@@ -1,5 +1,0 @@
-﻿on_artifact_changed_owner = { on_actions = { yongle_recover_archived_artifact } }
-yongle_recover_archived_artifact = {
-    trigger = { has_variable = yongle_catalogue_snapshot }
-    effect = { yongle_catalogue_return_to_keeper_effect = yes }
-}

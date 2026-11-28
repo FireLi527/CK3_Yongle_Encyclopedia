@@ -1,8 +1,0 @@
-﻿yongle_holder_display = {
-    type = character
-    text = {
-        trigger = { yongle_is_archive_keeper_trigger = yes }
-        localization_key = yongle_holder_unknown
-    }
-    text = { localization_key = yongle_holder_normal }
-}

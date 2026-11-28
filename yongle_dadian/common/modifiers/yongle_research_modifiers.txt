@@ -1,5 +1,0 @@
-﻿yongle_scholarly_exhaustion = {
-    icon = stewardship_negative
-    stewardship = -2
-    stress_gain_mult = 0.20
-}

@@ -1,7 +1,0 @@
-﻿# on_death runs before death: ordinary variables are still available.
-# Append only this child; preserve the native and other mod death handlers.
-on_death = { on_actions = { yongle_knight_before_death } }
-yongle_knight_before_death = {
-    trigger = { is_alive = yes has_trait = yongle_painted_knight_trait NOT = { yongle_is_archive_keeper_trigger = yes } }
-    effect = { yongle_world_knight_before_death_effect = yes }
-}

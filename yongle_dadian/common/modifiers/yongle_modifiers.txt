@@ -1,1 +1,0 @@
-﻿yongle_empty_modifier = { prowess = 0 }

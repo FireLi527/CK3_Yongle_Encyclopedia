@@ -1,3 +1,0 @@
-﻿yongle_encyclopedia = {
-    sort_order = 9
-}

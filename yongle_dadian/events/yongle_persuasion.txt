@@ -1,8 +1,0 @@
-﻿namespace = yongle_persuasion
-yongle_persuasion.0001 = {
-    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
-
-    type = character_event
-    hidden = yes
-    immediate = { yongle_persuasion_complete_effect = yes }
-}
