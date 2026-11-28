@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "path": "resources/background_clothing_conf/icon/04cba6e19400869e5e1bde3a9be9c429.png",
+      "sha256": "0f06f899ea3c9b3c8899cf2934a33704fe7edbdaca30070e96dee8efa41d2f12",
+      "size": 504604,
+      "reason": "Legacy background_clothing_conf image; no current generator or runtime reference"
+    },
+    {
+      "path": "resources/background_clothing_conf/icon/05712491f0941b64bbe6cfe94e16cd71.jpg-lx2",
+      "sha256": "7834a88febe070f796a1adda372a996b51863409df2b5c6fd32cded27268f894",
+      "size": 134886,
+      "reason": "Legacy background_clothing_conf image; no current generator or runtime reference"
+    },
+    {
+      "path": "resources/background_clothing_conf/icon/0f6725f7b24ecf34ea517ea966e8b3ea.jpg-lx2",
+      "sha256": "bd309f448ec62517af79e047ca75422193d4494eb9913383634350734dbb77da",
+      "size": 83178,
+      "reason": "Legacy background_clothing_conf image; no current generator or runtime reference"
+    },
+    {
+      "path": "resources/background_clothing_conf/icon/1aba93ec7078ca5d80d4ef66280466c9.png",
+      "sha256": "3c19a18746a2ce7716615b39140f0c7cc7c97b5b360b86824857987d84633369",
+      "size": 702787,
+      "reason": "Legacy background_clothing_conf image; no current generator or runtime reference"
+    },
+    {
+      "path": "resources/background_clothing_conf/icon/241267b526aacc24c80e349b2138bc13.png",
+      "sha256": "17f4e36a4bac8de5864baf571943d7ec46f8fa1ff6d08a75d0e6c2b9c174322c",
+      "size": 695094,
+      "reason": "Legacy background_clothing_conf image; no current generator or runtime reference"
+    },
+    {
+      "path": "resources/background_clothing_conf/icon/423254fb091b8fb151c863d662c9997b.png",
+      "sha256": "5e85a1697ede9594468e845cb0331e1b8833235a0ed028beb93ca02cde17da61",
+      "size": 647686,
+      "reason": "Legacy background_clothing_conf image; no current generator or runtime reference"
+    },
+    {
+      "path": "resources/background_clothing_conf/icon/50298d2b2e126cd9600607e198f1060e.jpg-lx2",
+      "sha256": "e44a54b54c646fe0e673bce17b066473305f2eb174582d2799151d83b29bc39f",
+      "size": 116897,
+      "reason": "Legacy background_clothing_conf image; no current generator or runtime reference"
+    },
+    {
+      "path": "resources/background_clothing_conf/icon/6d1c261fee7da7d5758fb4895af34e1d.png",
+      "sha256": "922b10807a4ebe31135614db19c25ef2ae3b84a9592a70204ac6e41b30666f11",
+      "size": 664360,
+      "reason": "Legacy background_clothing_conf image; no current generator or runtime reference"
+    },
+    {
+      "path": "resources/background_clothing_conf/icon/790212e53f2b89af45756d8f7d7c440f.png",
+      "sha256": "65d4df377d5a65036829a175a7a040e77de60960066b3c2bca8271ebf7f29d1b",
+      "size": 588082,
+      "reason": "Legacy background_clothing_conf image; no current generator or runtime reference"
+    },
+    {
+      "path": "resources/background_clothing_conf/icon/816f6d4900658194f4e75f3945f365a0.png",
+      "sha256": "d61d97ab439ebf3468819ba735cb8dcc1e7e1150e55bb5a5600c7b871f6c5741",
+      "size": 450260,
+      "reason": "Legacy background_clothing_conf image; no current generator or runtime reference"
+    },
+    {
+      "path": "resources/background_clothing_conf/icon/85cbe3697d83809ca0a86d18afdc777e.png",
+      "sha256": "84a100f8003e2914953cf816c17dcf18276beedf1da7239f965f79a24e8d21da",
+      "size": 631873,
+      "reason": "Legacy background_clothing_conf image; no current generator or runtime reference"
+    },
+    {
+      "path": "resources/background_clothing_conf/icon/a0e544ac9e0767eede5ab51812ab2e35.jpg-lx2",
+      "sha256": "8b410bb8dd84fe467be5d8e2d188a05bd27fa4308d9798ae53b4bb6f265f2000",
+      "size": 116846,
+      "reason": "Legacy background_clothing_conf image; no current generator or runtime reference"
+    },
+    {
+      "path": "resources/background_clothing_conf/icon/a85186284a0925b273054944aba5ae21.jpg-lx2",
+      "sha256": "1e44e89fbb373a2ec0fe297cd6e4d029465ec82cb664ad536e67b91d87ce405e",
+      "size": 112568,
+      "reason": "Legacy background_clothing_conf image; no current generator or runtime reference"
+    },
+    {
+      "path": "resources/background_clothing_conf/icon/b3eb85934d51812c0792c30142b23042.jpg-lx2",
+      "sha256": "bf4c176845c6fcf03513a195dba790164bd4f2d39082a25e923d44cae04351dd",
+      "size": 141611,
+      "reason": "Legacy background_clothing_conf image; no current generator or runtime reference"
+    },
+    {
+      "path": "resources/background_clothing_conf/icon/b6ee624b9b01eb72384fb61899d7e38b.png",
+      "sha256": "f6c798aca667b5587d34d9708150ea28c11429a5f52f41a3d02d2cf4491b3c4a",
+      "size": 495306,
+      "reason": "Legacy background_clothing_conf image; no current generator or runtime reference"
+    },
+    {
+      "path": "resources/background_clothing_conf/icon/bac63962be857aba30858ade392afa6f.png",
+      "sha256": "ddbf09cd05be1c776ce063fcc0ad273ad8139397099d8a0058b4ae2c4f01dc00",
+      "size": 1420899,
+      "reason": "Legacy background_clothing_conf image; no current generator or runtime reference"
+    },
+    {
+      "path": "resources/background_clothing_conf/icon/bd546c92cb2541715bb0a419f7698fe7.jpg-lx2",
+      "sha256": "40613987168da71d6ce8f17513388ed043a209a43999ba6a31eb25377c2714fa",
+      "size": 136715,
+      "reason": "Legacy background_clothing_conf image; no current generator or runtime reference"
+    },
+    {
+      "path": "resources/background_clothing_conf/icon/c3472af0e2cd5a93deaf2d682dd5e4c9.jpg-lx2",
+      "sha256": "14cd90a22b15713db0cbc80f84c553d190a3b2d6ce125535aa7fe2ebad9aec90",
+      "size": 107432,
+      "reason": "Legacy background_clothing_conf image; no current generator or runtime reference"
+    },
+    {
+      "path": "resources/background_clothing_conf/icon/c4b1e756eaa24a4a73167de37fb01a5d.jpg-lx2",
+      "sha256": "f1c9b87aaab367919aae77e7c8bb70925bcd6b2d2cd9b8a6fa38c4709165308e",
+      "size": 104466,
+      "reason": "Legacy background_clothing_conf image; no current generator or runtime reference"
+    },
+    {
+      "path": "resources/background_clothing_conf/icon/d738ca96ef1dba04733b8ca570374a97.png",
+      "sha256": "b68a9c1432f8fa273fa0e2470eca2f76ae3d8b0e8f98effcc75a56708e90ce91",
+      "size": 641566,
+      "reason": "Legacy background_clothing_conf image; no current generator or runtime reference"
+    },
+    {
+      "path": "resources/background_clothing_conf/icon/e10ed4b0fd024c16318a915e023fb705.jpg-lx2",
+      "sha256": "a9c774a84de2c39b7b317d62ed9b3325ca2e5aeb85294d81f9a31c614913116b",
+      "size": 136521,
+      "reason": "Legacy background_clothing_conf image; no current generator or runtime reference"
+    },
+    {
+      "path": "resources/background_clothing_conf/icon/f8bcfb0faa14b65de02bf029e82d1fab.jpg-lx2",
+      "sha256": "ae629892f6a8f1d83571911ab605eb646762c7bcd35c2cdfc5dc982dc34881c8",
+      "size": 116627,
+      "reason": "Legacy background_clothing_conf image; no current generator or runtime reference"
+    },
+    {
+      "path": "common/customizable_localization/yongle_decision_storage.txt",
+      "sha256": "80780fa9ed9e0f5c1202fc4937d8f13d7bbdf36db28851a2b3eb1efa37dc38a8",
+      "size": 246,
+      "reason": "Superseded by the native decision group toggle"
+    },
+    {
+      "path": "common/decisions/yongle_decision_storage.txt",
+      "sha256": "a1a54ff1109069897839b881b4ec6c033a7e61267abbbb6db386a67c080880e8",
+      "size": 887,
+      "reason": "Superseded by the native decision group toggle"
+    }
+  ]
+}

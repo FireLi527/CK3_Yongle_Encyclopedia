@@ -1,0 +1,19 @@
+﻿yongle_maa_encounter_available_trigger = {
+    is_alive = yes
+    NOT = { yongle_is_archive_keeper_trigger = yes }
+    involved_activity ?= {
+        this = scope:yongle_maa_encounter_activity
+        has_activity_type = activity_yongle_military_study
+        is_current_phase_active = yes
+        has_variable = yongle_maa_chance_delta
+        NOT = { has_variable = yongle_maa_settled }
+    }
+}
+yongle_maa_attending_knight_trigger = {
+    is_alive = yes
+    NOR = { yongle_is_archive_keeper_trigger = yes has_trait = yongle_painted_knight_trait }
+    this != scope:yongle_maa_encounter_activity.activity_host
+    is_knight_of = scope:yongle_maa_encounter_activity.activity_host
+    involved_activity ?= scope:yongle_maa_encounter_activity
+    location = scope:yongle_maa_encounter_activity.activity_location
+}

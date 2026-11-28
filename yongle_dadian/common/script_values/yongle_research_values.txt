@@ -1,0 +1,40 @@
+﻿yongle_research_difficulty = {
+    value = 10
+    if = { limit = { scope:yongle_food = { rarity = masterwork } } add = 5 }
+    else_if = { limit = { scope:yongle_food = { rarity = famed } } add = 10 }
+    else_if = { limit = { scope:yongle_food = { rarity = illustrious } } add = 15 }
+}
+yongle_helper_difficulty = {
+    value = yongle_research_difficulty
+    subtract = 5
+}
+
+yongle_helper_fee = { value = 20 }
+
+yongle_compile_base_days = {
+    value = 7
+    if = { limit = { scope:yongle_food = { rarity = illustrious } } value = 240 }
+    else_if = { limit = { scope:yongle_food = { rarity = famed } } value = 120 }
+    else_if = { limit = { scope:yongle_food = { rarity = masterwork } } value = 30 }
+}
+yongle_compile_remaining_percent = {
+    value = 100
+    if = {
+        limit = { exists = scope:yongle_compiler }
+        subtract = {
+            value = scope:yongle_compiler.learning
+            subtract = 10
+            min = 0
+            multiply = 3
+            max = 50
+        }
+    }
+}
+yongle_calculate_compilation_days = {
+    value = yongle_compile_base_days
+    multiply = yongle_compile_remaining_percent
+    divide = 100
+    ceiling = yes
+}
+yongle_compile_duration_days = { value = scope:yongle_compile_scheduled_days }
+yongle_compile_busy_days = { value = yongle_compile_duration_days add = 30 }

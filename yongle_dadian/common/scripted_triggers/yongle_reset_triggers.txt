@@ -1,0 +1,13 @@
+﻿yongle_reset_book_valid_trigger = {
+    is_alive = yes
+    is_ai = no
+    NOT = { yongle_is_archive_keeper_trigger = yes }
+    exists = scope:yongle_reset_book
+    any_character_artifact = { this = scope:yongle_reset_book has_variable = yongle_is_encyclopedia }
+}
+yongle_reset_pending_book_valid_trigger = {
+    is_alive = yes
+    NOT = { yongle_is_archive_keeper_trigger = yes }
+    has_variable = yongle_reset_pending_book
+    any_character_artifact = { this = root.var:yongle_reset_pending_book has_variable = yongle_is_encyclopedia }
+}

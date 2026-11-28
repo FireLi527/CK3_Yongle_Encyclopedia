@@ -1,0 +1,71 @@
+﻿namespace = yongle_war_history
+
+
+yongle_war_history.0002 = {
+    scope = none
+    hidden = yes
+    immediate = {
+        scope:attacker ?= {
+            if = {
+                limit = {
+                    is_alive = yes
+                    NOT = { yongle_is_archive_keeper_trigger = yes }
+                }
+                if = {
+                    limit = { exists = scope:war }
+                    if = {
+                        limit = { scope:war = { using_civil_war_cb_trigger = yes } }
+                        add_character_flag = yongle_world_rebel_leader
+                        add_character_flag = yongle_world_successful_rebel
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+yongle_war_history.0003 = {
+    scope = none
+    hidden = yes
+    immediate = {
+        scope:attacker ?= {
+            if = {
+                limit = {
+                    is_alive = yes
+                    NOT = { yongle_is_archive_keeper_trigger = yes }
+                }
+                if = {
+                    limit = { exists = scope:war }
+                    if = {
+                        limit = { scope:war = { using_civil_war_cb_trigger = yes } }
+                        add_character_flag = yongle_world_rebel_leader
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+yongle_war_history.0004 = {
+    scope = none
+    hidden = yes
+    immediate = {
+        scope:attacker ?= {
+            if = {
+                limit = {
+                    is_alive = yes
+                    NOT = { yongle_is_archive_keeper_trigger = yes }
+                }
+                if = {
+                    limit = { exists = scope:war }
+                    if = {
+                        limit = { scope:war = { using_civil_war_cb_trigger = yes } }
+                        add_character_flag = yongle_world_rebel_leader
+                    }
+                }
+            }
+        }
+    }
+}

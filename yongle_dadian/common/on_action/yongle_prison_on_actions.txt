@@ -1,0 +1,5 @@
+﻿on_artifact_changed_owner = { on_actions = { yongle_prison_book_changed_owner } }
+yongle_prison_book_changed_owner = {
+    trigger = { has_variable = yongle_is_encyclopedia has_variable = yongle_prison_enabled }
+    effect = { yongle_prison_schedule_effect = yes }
+}

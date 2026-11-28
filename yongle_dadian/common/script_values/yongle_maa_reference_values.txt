@@ -1,0 +1,18 @@
+﻿yongle_maa_reference_chance = {
+    value = 50
+    if = {
+        limit = { exists = scope:yongle_maa_requester }
+        add = "opinion(scope:yongle_maa_requester)"
+        add = {
+            value = scope:yongle_maa_requester.highest_held_title_tier
+            subtract = highest_held_title_tier
+            multiply = 5
+        }
+        if = {
+            limit = { is_vassal_or_below_of = scope:yongle_maa_requester }
+            add = 15
+        }
+    }
+    min = 0
+    max = 95
+}

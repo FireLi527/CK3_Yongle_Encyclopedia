@@ -1,0 +1,98 @@
+[
+  {
+    "module": "script_sources.py",
+    "ast": "Call(func=Attribute(value=Name(id='prefix', ctx=Load()), attr='replace', ctx=Load()), args=[Constant(value='\\\\'), Constant(value='/')])",
+    "expression": "prefix.replace('\\\\', '/')",
+    "reason": "Normalize path separators in source categories."
+  },
+  {
+    "module": "localization_layout.py",
+    "ast": "Call(func=Attribute(value=Call(func=Attribute(value=Subscript(value=Name(id='loc', ctx=Load()), slice=Name(id='key', ctx=Load()), ctx=Load()), attr='replace', ctx=Load()), args=[Constant(value='\\r\\n'), Constant(value='\\n')]), attr='replace', ctx=Load()), args=[Constant(value='\\n'), Constant(value='\\\\n')])",
+    "expression": "loc[key].replace('\\r\\n', '\\n').replace('\\n', r'\\n')",
+    "reason": "Normalize line endings and encode localization newlines."
+  },
+  {
+    "module": "localization_layout.py",
+    "ast": "Call(func=Attribute(value=Subscript(value=Name(id='loc', ctx=Load()), slice=Name(id='key', ctx=Load()), ctx=Load()), attr='replace', ctx=Load()), args=[Constant(value='\\r\\n'), Constant(value='\\n')])",
+    "expression": "loc[key].replace('\\r\\n', '\\n')",
+    "reason": "Normalize line endings and encode localization newlines."
+  },
+  {
+    "module": "world_display.py",
+    "ast": "Call(func=Attribute(value=Name(id='display', ctx=Load()), attr='replace', ctx=Load()), args=[Constant(value='random_traits = no'), Constant(value='')])",
+    "expression": "display.replace('random_traits = no', '')",
+    "reason": "Validation comparison only; trait-count and optional-assignment normalization."
+  },
+  {
+    "module": "world_display.py",
+    "ast": "Call(func=Attribute(value=Name(id='display', ctx=Load()), attr='replace', ctx=Load()), args=[Constant(value='?='), Constant(value='=')])",
+    "expression": "display.replace('?=', '=')",
+    "reason": "Validation comparison only; trait-count and optional-assignment normalization."
+  },
+  {
+    "module": "notification_objects.py",
+    "ast": "Call(func=Attribute(value=Call(func=Attribute(value=Subscript(value=Name(id='language', ctx=Load()), slice=Name(id='key', ctx=Load()), ctx=Load()), attr='replace', ctx=Load()), args=[Name(id='legacy_custom', ctx=Load()), Constant(value='')]), attr='replace', ctx=Load()), args=[Name(id='legacy_conditional', ctx=Load()), Constant(value='')])",
+    "expression": "language[key].replace(legacy_custom, '').replace(legacy_conditional, '')",
+    "reason": "Normalize legacy display links in localization values; not a script patch."
+  },
+  {
+    "module": "notification_objects.py",
+    "ast": "Call(func=Attribute(value=Subscript(value=Name(id='language', ctx=Load()), slice=Name(id='key', ctx=Load()), ctx=Load()), attr='replace', ctx=Load()), args=[Name(id='legacy_custom', ctx=Load()), Constant(value='')])",
+    "expression": "language[key].replace(legacy_custom, '')",
+    "reason": "Normalize legacy display links in localization values; not a script patch."
+  },
+  {
+    "module": "world_docs.py",
+    "ast": "Call(func=Attribute(value=Name(id='value', ctx=Load()), attr='replace', ctx=Load()), args=[Constant(value='\\\\n'), Constant(value='\\n\\n')])",
+    "expression": "value.replace('\\\\n', '\\n\\n')",
+    "reason": "Render escaped localization line breaks in documentation."
+  },
+  {
+    "module": "ux_updates.py",
+    "ast": "Call(func=Attribute(value=Subscript(value=Name(id='language', ctx=Load()), slice=Name(id='key', ctx=Load()), ctx=Load()), attr='replace', ctx=Load()), args=[Constant(value='THIS.Char.MakeScope'), Constant(value='GetPlayer.MakeScope')])",
+    "expression": "language[key].replace('THIS.Char.MakeScope', 'GetPlayer.MakeScope')",
+    "reason": "Normalize the player scope expression in display-only localization."
+  },
+  {
+    "module": "build.py",
+    "ast": "Call(func=Attribute(value=Name(id='re', ctx=Load()), attr='sub', ctx=Load()), args=[Constant(value='\"[^\"\\\\n]*\"|#[^\\\\n]*'), Constant(value=''), Name(id='text', ctx=Load())])",
+    "expression": "re.sub(r'\"[^\"\\n]*\"|#[^\\n]*', '', text)",
+    "reason": "Syntax validation: remove quoted strings/comments before brace comparison."
+  },
+  {
+    "module": "build.py",
+    "ast": "Call(func=Attribute(value=Name(id='re', ctx=Load()), attr='sub', ctx=Load()), args=[Constant(value='\"[^\"\\\\n]*\"|#[^\\\\n]*'), Constant(value=''), Call(func=Attribute(value=Name(id='native', ctx=Load()), attr='read_text', ctx=Load()), keywords=[keyword(arg='encoding', value=Constant(value='utf-8-sig'))])])",
+    "expression": "re.sub(r'\"[^\"\\n]*\"|#[^\\n]*', '', native.read_text(encoding='utf-8-sig'))",
+    "reason": "Syntax validation: remove quoted strings/comments before brace comparison."
+  },
+  {
+    "module": "localization_safety.py",
+    "ast": "Call(func=Attribute(value=Name(id='re', ctx=Load()), attr='sub', ctx=Load()), args=[Constant(value=\"GetModifier\\\\(\\\\s*'[^']+'\\\\s*\\\\)\"), Constant(value=''), Name(id='text', ctx=Load())])",
+    "expression": "re.sub(r\"GetModifier\\(\\s*'[^']+'\\s*\\)\", '', text)",
+    "reason": "Localization key mapping and hash input normalization; validated by its dedicated registry and persistence checks."
+  },
+  {
+    "module": "localization_safety.py",
+    "ast": "Call(func=Attribute(value=Name(id='pattern', ctx=Load()), attr='sub', ctx=Load()), args=[Lambda(args=arguments(args=[arg(arg='match')]), body=Subscript(value=Name(id='reverse', ctx=Load()), slice=Subscript(value=Name(id='match', ctx=Load()), slice=Constant(value=0), ctx=Load()), ctx=Load())), Name(id='value', ctx=Load())])",
+    "expression": "pattern.sub(lambda match: reverse[match[0]], value)",
+    "reason": "Localization key mapping and hash input normalization; validated by its dedicated registry and persistence checks."
+  },
+  {
+    "module": "localization_safety.py",
+    "ast": "Call(func=Attribute(value=Name(id='re', ctx=Load()), attr='sub', ctx=Load()), args=[Constant(value='^\\\\s*[\\\\w.-]+:\\\\d+ '), Constant(value=''), Name(id='text', ctx=Load())], keywords=[keyword(arg='flags', value=Attribute(value=Name(id='re', ctx=Load()), attr='M', ctx=Load()))])",
+    "expression": "re.sub(r'^\\s*[\\w.-]+:\\d+ ', '', text, flags=re.M)",
+    "reason": "Localization key mapping and hash input normalization; validated by its dedicated registry and persistence checks."
+  },
+  {
+    "module": "localization_safety.py",
+    "ast": "Call(func=Attribute(value=Name(id='pattern', ctx=Load()), attr='sub', ctx=Load()), args=[Lambda(args=arguments(args=[arg(arg='match')]), body=Subscript(value=Name(id='registry', ctx=Load()), slice=Subscript(value=Name(id='match', ctx=Load()), slice=Constant(value=0), ctx=Load()), ctx=Load())), Name(id='text', ctx=Load())])",
+    "expression": "pattern.sub(lambda match: registry[match[0]], text)",
+    "reason": "Localization key mapping and hash input normalization; validated by its dedicated registry and persistence checks."
+  },
+  {
+    "module": "localization_safety.py",
+    "ast": "Call(func=Attribute(value=Name(id='pattern', ctx=Load()), attr='sub', ctx=Load()), args=[Lambda(args=arguments(args=[arg(arg='match')]), body=Subscript(value=Name(id='registry', ctx=Load()), slice=Subscript(value=Name(id='match', ctx=Load()), slice=Constant(value=0), ctx=Load()), ctx=Load())), Name(id='value', ctx=Load())])",
+    "expression": "pattern.sub(lambda match: registry[match[0]], value)",
+    "reason": "Localization key mapping and hash input normalization; validated by its dedicated registry and persistence checks."
+  }
+]

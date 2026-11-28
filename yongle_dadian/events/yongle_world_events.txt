@@ -1,0 +1,398 @@
+﻿namespace = yongle_world
+yongle_world.0001 = {
+    type = character_event
+    title = yongle_world_cover_title
+    desc = yongle_world_cover_desc
+    theme = learning
+    left_portrait = root
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+ is_alive = yes yongle_world_has_book_trigger = yes }
+    immediate = {
+        yongle_find_or_create_effect = yes
+        scope:yongle_current = { save_scope_as = yongle_world_book yongle_world_refresh_reader_effect = yes }
+    }
+    option = { name = yongle_catalogue_modifiers trigger_event = yongle.0001 }
+    option = { name = yongle_world_read_people trigger_event = yongle_world.0002 }
+    option = { name = yongle_world_read_artifacts trigger_event = yongle_catalogue.0001 }
+    option = { name = yongle_maa_records trigger_event = yongle_maa.0010 }
+    option = { name = yongle_world_close }
+}
+yongle_world.0002 = {
+    type = character_event
+    title = yongle_world_people_title
+    desc = yongle_world_people_desc
+    theme = learning
+    left_portrait = root
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+ is_alive = yes yongle_world_has_book_trigger = yes }
+    immediate = { yongle_find_or_create_effect = yes scope:yongle_current = { save_scope_as = yongle_world_book yongle_world_refresh_reader_effect = yes } }
+    option = { name = yongle_world_view_rewards trigger_event = yongle_world.0003 }
+    option = { name = yongle_world_open_wanghou trigger = { scope:yongle_world_book = { var:yongle_world_count_wanghou > 0 } } trigger_event = yongle_world.0020 }
+    option = { name = yongle_world_open_religion trigger = { scope:yongle_world_book = { var:yongle_world_count_religion > 0 } } trigger_event = yongle_world.0021 }
+    option = { name = yongle_world_open_heroes trigger = { scope:yongle_world_book = { var:yongle_world_count_heroes > 0 } } trigger_event = yongle_world.0022 }
+    option = { name = yongle_world_next_page trigger_event = yongle_world.0004 }
+    option = { name = yongle_world_back_cover trigger_event = yongle_world.0001 }
+}
+yongle_world.0004 = {
+    type = character_event
+    title = yongle_world_people_title
+    desc = yongle_world_people_desc
+    theme = learning
+    left_portrait = root
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+ is_alive = yes yongle_world_has_book_trigger = yes }
+    immediate = { yongle_find_or_create_effect = yes scope:yongle_current = { save_scope_as = yongle_world_book yongle_world_refresh_reader_effect = yes } }
+    option = { name = yongle_world_view_rewards trigger_event = yongle_world.0003 }
+    option = { name = yongle_world_open_scholars trigger = { scope:yongle_world_book = { var:yongle_world_count_scholars > 0 } } trigger_event = yongle_world.0023 }
+    option = { name = yongle_world_open_wonders trigger = { scope:yongle_world_book = { var:yongle_world_count_wonders > 0 } } trigger_event = yongle_world.0024 }
+    option = { name = yongle_world_previous_page trigger_event = yongle_world.0002 }
+    option = { name = yongle_world_next_page trigger_event = yongle_world.0005 }
+    option = { name = yongle_world_back_cover trigger_event = yongle_world.0001 }
+}
+yongle_world.0005 = {
+    type = character_event
+    title = yongle_world_people_title
+    desc = yongle_world_people_desc
+    theme = learning
+    left_portrait = root
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+ is_alive = yes yongle_world_has_book_trigger = yes }
+    immediate = { yongle_find_or_create_effect = yes scope:yongle_current = { save_scope_as = yongle_world_book yongle_world_refresh_reader_effect = yes } }
+    option = { name = yongle_world_view_rewards trigger_event = yongle_world.0003 }
+    option = { name = yongle_world_open_rebels trigger = { scope:yongle_world_book = { var:yongle_world_count_rebels > 0 } } trigger_event = yongle_world.0025 }
+    option = { name = yongle_world_open_ordinary trigger = { scope:yongle_world_book = { var:yongle_world_count_ordinary > 0 } } trigger_event = yongle_world.0026 }
+    option = { name = yongle_world_previous_page trigger_event = yongle_world.0004 }
+    option = { name = yongle_world_next_page trigger_event = yongle_world.0006 }
+    option = { name = yongle_world_back_cover trigger_event = yongle_world.0001 }
+}
+yongle_world.0006 = {
+    type = character_event
+    title = yongle_world_people_title
+    desc = yongle_world_people_desc
+    theme = learning
+    left_portrait = root
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+ is_alive = yes yongle_world_has_book_trigger = yes }
+    immediate = { yongle_find_or_create_effect = yes scope:yongle_current = { save_scope_as = yongle_world_book yongle_world_refresh_reader_effect = yes } }
+    option = { name = yongle_world_view_rewards trigger_event = yongle_world.0003 }
+    option = { name = yongle_world_open_stewards trigger = { scope:yongle_world_book = { var:yongle_world_count_stewards > 0 } } trigger_event = yongle_world.0027 }
+    option = { name = yongle_world_open_schemers trigger = { scope:yongle_world_book = { var:yongle_world_count_schemers > 0 } } trigger_event = yongle_world.0028 }
+    option = { name = yongle_world_previous_page trigger_event = yongle_world.0005 }
+    option = { name = yongle_world_back_cover trigger_event = yongle_world.0001 }
+}
+yongle_world.0003 = {
+    type = character_event
+    title = yongle_world_effects_title
+    desc = yongle_world_effects_desc
+    theme = learning
+    left_portrait = root
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+ is_alive = yes yongle_world_has_book_trigger = yes }
+    immediate = { yongle_find_or_create_effect = yes scope:yongle_current = { save_scope_as = yongle_world_book yongle_world_refresh_reader_effect = yes } yongle_world_prepare_total_display_effect = yes }
+    widget = { gui = "yongle_world_effects_view" container = "custom_widgets_container" }
+    option = { name = yongle_world_back_people trigger_event = yongle_world.0002 }
+}
+yongle_world.0010 = {
+    type = character_event
+    title = yongle_world_intake_title
+    desc = yongle_world_intake_desc
+    theme = learning
+    left_portrait = root
+    right_portrait = { trigger = { NOT = { scope:yongle_world_subject = root } } character = scope:yongle_world_subject }
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+ yongle_world_capture_valid_trigger = yes }
+    option = {
+        name = yongle_world_choose_wanghou
+        trigger = { scope:yongle_world_subject = { yongle_world_wanghou_tier >= 1 } }
+        hidden_effect = {
+            save_scope_value_as = { name = yongle_world_category value = 1 }
+            scope:yongle_world_subject = { set_variable = { name = yongle_world_pending_category value = 1 } }
+            trigger_event = yongle_world.0011
+        }
+    }
+    option = {
+        name = yongle_world_choose_religion
+        trigger = { scope:yongle_world_subject = { yongle_world_religion_tier >= 1 } }
+        hidden_effect = {
+            save_scope_value_as = { name = yongle_world_category value = 2 }
+            scope:yongle_world_subject = { set_variable = { name = yongle_world_pending_category value = 2 } }
+            trigger_event = yongle_world.0011
+        }
+    }
+    option = {
+        name = yongle_world_choose_heroes
+        trigger = { scope:yongle_world_subject = { yongle_world_heroes_tier >= 1 } }
+        hidden_effect = {
+            save_scope_value_as = { name = yongle_world_category value = 3 }
+            scope:yongle_world_subject = { set_variable = { name = yongle_world_pending_category value = 3 } }
+            trigger_event = yongle_world.0011
+        }
+    }
+    option = {
+        name = yongle_world_choose_scholars
+        trigger = { scope:yongle_world_subject = { yongle_world_scholars_tier >= 1 } }
+        hidden_effect = {
+            save_scope_value_as = { name = yongle_world_category value = 4 }
+            scope:yongle_world_subject = { set_variable = { name = yongle_world_pending_category value = 4 } }
+            trigger_event = yongle_world.0011
+        }
+    }
+    option = {
+        name = yongle_world_choose_wonders
+        trigger = { scope:yongle_world_subject = { yongle_world_wonders_tier >= 1 } }
+        hidden_effect = {
+            save_scope_value_as = { name = yongle_world_category value = 5 }
+            scope:yongle_world_subject = { set_variable = { name = yongle_world_pending_category value = 5 } }
+            trigger_event = yongle_world.0011
+        }
+    }
+    option = {
+        name = yongle_world_choose_rebels
+        trigger = { scope:yongle_world_subject = { yongle_world_rebels_tier >= 1 } }
+        hidden_effect = {
+            save_scope_value_as = { name = yongle_world_category value = 6 }
+            scope:yongle_world_subject = { set_variable = { name = yongle_world_pending_category value = 6 } }
+            trigger_event = yongle_world.0011
+        }
+    }
+    option = {
+        name = yongle_world_choose_stewards
+        trigger = { scope:yongle_world_subject = { yongle_world_stewards_tier >= 1 } }
+        hidden_effect = {
+            save_scope_value_as = { name = yongle_world_category value = 8 }
+            scope:yongle_world_subject = { set_variable = { name = yongle_world_pending_category value = 8 } }
+            trigger_event = yongle_world.0011
+        }
+    }
+    option = {
+        name = yongle_world_choose_schemers
+        trigger = { scope:yongle_world_subject = { yongle_world_schemers_tier >= 1 } }
+        hidden_effect = {
+            save_scope_value_as = { name = yongle_world_category value = 9 }
+            scope:yongle_world_subject = { set_variable = { name = yongle_world_pending_category value = 9 } }
+            trigger_event = yongle_world.0011
+        }
+    }
+    option = {
+        name = yongle_world_choose_ordinary
+        trigger = { always = yes }
+        hidden_effect = {
+            save_scope_value_as = { name = yongle_world_category value = 7 }
+            scope:yongle_world_subject = { set_variable = { name = yongle_world_pending_category value = 7 } }
+            trigger_event = yongle_world.0011
+        }
+    }
+    option = { name = yongle_world_cancel
+        hidden_effect = { if = { limit = { exists = scope:yongle_persuasion_consent } yongle_persuasion_clear_effect = yes } }
+    }
+    on_trigger_fail = {
+ if = { limit = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+        if = {
+            limit = { exists = scope:yongle_persuasion_consent }
+            send_interface_message = { type = yongle_failure_message title = yongle_persuasion_cancelled desc = yongle_persuasion_cancelled_desc }
+            yongle_persuasion_clear_effect = yes
+        }
+    
+ }
+}
+}
+yongle_world.0011 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    # Restore the persisted choice when opening or reloading this event.
+    immediate = {
+        scope:yongle_world_subject ?= {
+            if = {
+                limit = { has_variable = yongle_world_pending_category }
+                save_scope_value_as = { name = yongle_world_category value = var:yongle_world_pending_category }
+            }
+        }
+    }
+    title = yongle_world_confirm_title
+    desc = yongle_world_confirm_desc
+    theme = learning
+    left_portrait = root
+    right_portrait = { trigger = { NOT = { scope:yongle_world_subject = root } } character = scope:yongle_world_subject }
+    option = {
+        name = yongle_world_confirm
+        trigger = { yongle_world_capture_valid_trigger = yes yongle_world_selected_category_valid_trigger = yes }
+        show_as_unavailable = { always = yes }
+        if = {
+            limit = { exists = scope:yongle_persuasion_consent }
+            if = { limit = { scope:yongle_persuasion_gold = yes } custom_tooltip = yongle_persuasion_payment_tt }
+            if = { limit = { scope:yongle_persuasion_hook = yes } custom_tooltip = yongle_persuasion_hook_tt }
+        }
+        custom_tooltip = yongle_world_death_warning
+        show_as_tooltip = {
+if = {
+    limit = {
+        NOT = { exists = scope:yongle_persuasion_consent }
+        scope:yongle_world_subject = { NOT = { this = root } is_alive = yes is_imprisoned = yes imprisoner = root }
+    }
+    add_dread = 2
+}
+        }
+        if = { limit = { scope:yongle_world_subject = root } custom_tooltip = yongle_world_self_warning }
+        else = { custom_tooltip = yongle_world_family_warning }
+        # Dispatch only; do not preview mutation-dependent settlement here.
+        hidden_effect = { trigger_event = yongle_world.0012 }
+    }
+    option = { name = yongle_world_cancel
+        hidden_effect = { if = { limit = { exists = scope:yongle_persuasion_consent } yongle_persuasion_clear_effect = yes } }
+    }
+}
+yongle_world.0012 = {
+    type = character_event
+    hidden = yes
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+ yongle_world_capture_valid_trigger = yes }
+    immediate = {
+        scope:yongle_world_subject ?= {
+            if = {
+                limit = { has_variable = yongle_world_pending_category }
+                save_scope_value_as = { name = yongle_world_category value = var:yongle_world_pending_category }
+            }
+        }
+        # Revalidate in the authoritative settlement effect, including custody,
+        # category eligibility and the already-recorded guard against duplicates.
+        yongle_world_record_person_effect = yes
+    }
+    on_trigger_fail = {
+ if = { limit = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+        if = {
+            limit = { exists = scope:yongle_persuasion_consent }
+            send_interface_message = { type = yongle_failure_message title = yongle_persuasion_cancelled desc = yongle_persuasion_cancelled_desc }
+            yongle_persuasion_clear_effect = yes
+        }
+    
+ }
+}
+}
+yongle_world.0020 = {
+    type = character_event
+    title = yongle_world_volume_wanghou
+    desc = yongle_world_people_detail_desc
+    theme = learning
+    left_portrait = root
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+ is_alive = yes yongle_world_has_book_trigger = yes }
+    immediate = { yongle_find_or_create_effect = yes scope:yongle_current = { save_scope_as = yongle_world_book yongle_world_refresh_reader_effect = yes } }
+    widget = { gui = "yongle_world_people_wanghou_view" container = "custom_widgets_container" }
+    option = { name = yongle_world_back_people trigger_event = yongle_world.0002 }
+}
+yongle_world.0021 = {
+    type = character_event
+    title = yongle_world_volume_religion
+    desc = yongle_world_people_detail_desc
+    theme = learning
+    left_portrait = root
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+ is_alive = yes yongle_world_has_book_trigger = yes }
+    immediate = { yongle_find_or_create_effect = yes scope:yongle_current = { save_scope_as = yongle_world_book yongle_world_refresh_reader_effect = yes } }
+    widget = { gui = "yongle_world_people_religion_view" container = "custom_widgets_container" }
+    option = { name = yongle_world_back_people trigger_event = yongle_world.0002 }
+}
+yongle_world.0022 = {
+    type = character_event
+    title = yongle_world_volume_heroes
+    desc = yongle_world_people_detail_desc
+    theme = learning
+    left_portrait = root
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+ is_alive = yes yongle_world_has_book_trigger = yes }
+    immediate = { yongle_find_or_create_effect = yes scope:yongle_current = { save_scope_as = yongle_world_book yongle_world_refresh_reader_effect = yes } }
+    widget = { gui = "yongle_world_people_heroes_view" container = "custom_widgets_container" }
+    option = { name = yongle_world_back_people trigger_event = yongle_world.0002 }
+}
+yongle_world.0023 = {
+    type = character_event
+    title = yongle_world_volume_scholars
+    desc = yongle_world_people_detail_desc
+    theme = learning
+    left_portrait = root
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+ is_alive = yes yongle_world_has_book_trigger = yes }
+    immediate = { yongle_find_or_create_effect = yes scope:yongle_current = { save_scope_as = yongle_world_book yongle_world_refresh_reader_effect = yes } }
+    widget = { gui = "yongle_world_people_scholars_view" container = "custom_widgets_container" }
+    option = { name = yongle_world_back_people trigger_event = yongle_world.0004 }
+}
+yongle_world.0024 = {
+    type = character_event
+    title = yongle_world_volume_wonders
+    desc = yongle_world_people_detail_desc
+    theme = learning
+    left_portrait = root
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+ is_alive = yes yongle_world_has_book_trigger = yes }
+    immediate = { yongle_find_or_create_effect = yes scope:yongle_current = { save_scope_as = yongle_world_book yongle_world_refresh_reader_effect = yes } }
+    widget = { gui = "yongle_world_people_wonders_view" container = "custom_widgets_container" }
+    option = { name = yongle_world_back_people trigger_event = yongle_world.0004 }
+}
+yongle_world.0025 = {
+    type = character_event
+    title = yongle_world_volume_rebels
+    desc = yongle_world_people_detail_desc
+    theme = learning
+    left_portrait = root
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+ is_alive = yes yongle_world_has_book_trigger = yes }
+    immediate = { yongle_find_or_create_effect = yes scope:yongle_current = { save_scope_as = yongle_world_book yongle_world_refresh_reader_effect = yes } }
+    widget = { gui = "yongle_world_people_rebels_view" container = "custom_widgets_container" }
+    option = { name = yongle_world_back_people trigger_event = yongle_world.0005 }
+}
+yongle_world.0026 = {
+    type = character_event
+    title = yongle_world_volume_ordinary
+    desc = yongle_world_people_detail_desc
+    theme = learning
+    left_portrait = root
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+ is_alive = yes yongle_world_has_book_trigger = yes }
+    immediate = { yongle_find_or_create_effect = yes scope:yongle_current = { save_scope_as = yongle_world_book yongle_world_refresh_reader_effect = yes } }
+    widget = { gui = "yongle_world_people_ordinary_view" container = "custom_widgets_container" }
+    option = { name = yongle_world_back_people trigger_event = yongle_world.0005 }
+}
+yongle_world.0027 = {
+    type = character_event
+    title = yongle_world_volume_stewards
+    desc = yongle_world_people_detail_desc
+    theme = learning
+    left_portrait = root
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+ is_alive = yes yongle_world_has_book_trigger = yes }
+    immediate = { yongle_find_or_create_effect = yes scope:yongle_current = { save_scope_as = yongle_world_book yongle_world_refresh_reader_effect = yes } }
+    widget = { gui = "yongle_world_people_stewards_view" container = "custom_widgets_container" }
+    option = { name = yongle_world_back_people trigger_event = yongle_world.0006 }
+}
+yongle_world.0028 = {
+    type = character_event
+    title = yongle_world_volume_schemers
+    desc = yongle_world_people_detail_desc
+    theme = learning
+    left_portrait = root
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+ is_alive = yes yongle_world_has_book_trigger = yes }
+    immediate = { yongle_find_or_create_effect = yes scope:yongle_current = { save_scope_as = yongle_world_book yongle_world_refresh_reader_effect = yes } }
+    widget = { gui = "yongle_world_people_schemers_view" container = "custom_widgets_container" }
+    option = { name = yongle_world_back_people trigger_event = yongle_world.0006 }
+}

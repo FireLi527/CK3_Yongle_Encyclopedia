@@ -1,0 +1,2624 @@
+﻿yongle_to_personal_effect = {
+    clear_saved_scope = yongle_form_source
+    random_character_artifact = {
+        limit = { has_variable = yongle_is_encyclopedia NOT = { artifact_type = yongle_personal_book } }
+        save_scope_as = yongle_form_source
+    }
+    if = {
+        limit = { exists = scope:yongle_form_source  }
+        clear_saved_scope = yongle_current
+        create_artifact = {
+            name = yongle_name
+            description = yongle_desc
+            type = yongle_personal_book
+            visuals = yongle_visuals
+            rarity = illustrious
+            modifier = yongle_empty_modifier
+            wealth = 100
+            quality = 100
+            template = general_unique_template
+            save_scope_as = yongle_current
+        }
+        if = {
+            limit = {
+                exists = scope:yongle_current
+                any_character_artifact = { this = scope:yongle_current artifact_type = yongle_personal_book }
+            }
+            scope:yongle_current = {
+                # Replace, rather than accumulate, the source's complete list.
+                clear_artifact_modifiers = yes
+                copy_artifact_modifiers = scope:yongle_form_source
+                set_variable = { name = yongle_is_encyclopedia value = yes }
+                # Both forms share the same migration version. Opening the
+                # reader must not migrate the personal form back into a book.
+                set_variable = { name = yongle_book_version value = 2 }
+                set_variable = { name = yongle_consumed_count value = 0 }
+                if = {
+                    limit = { scope:yongle_form_source = { has_variable = yongle_consumed_count } }
+                    set_variable = { name = yongle_consumed_count value = scope:yongle_form_source.var:yongle_consumed_count }
+                }
+                set_variable = { name = artifact_prevent_transfer value = yes }
+                set_should_decay = no
+            }
+            # Update the reader before deleting the old physical artifact.
+            set_variable = { name = yongle_display_book value = scope:yongle_current }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_longbowmen } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_longbowmen value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_longbowmen_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_longbowmen_successes value = scope:yongle_form_source.var:yongle_maa_longbowmen_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_huscarl } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_huscarl value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_huscarl_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_huscarl_successes value = scope:yongle_form_source.var:yongle_maa_huscarl_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_cataphract } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_cataphract value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_cataphract_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_cataphract_successes value = scope:yongle_form_source.var:yongle_maa_cataphract_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_vigmen } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_vigmen value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_vigmen_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_vigmen_successes value = scope:yongle_form_source.var:yongle_maa_vigmen_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_bondi } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_bondi value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_bondi_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_bondi_successes value = scope:yongle_form_source.var:yongle_maa_bondi_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_varangian_veterans } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_varangian_veterans value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_varangian_veterans_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_varangian_veterans_successes value = scope:yongle_form_source.var:yongle_maa_varangian_veterans_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_zhanmadao_infantry } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_zhanmadao_infantry value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_zhanmadao_infantry_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_zhanmadao_infantry_successes value = scope:yongle_form_source.var:yongle_maa_zhanmadao_infantry_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_burenjia } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_burenjia value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_burenjia_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_burenjia_successes value = scope:yongle_form_source.var:yongle_maa_burenjia_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_black_armor_cavalry } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_black_armor_cavalry value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_black_armor_cavalry_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_black_armor_cavalry_successes value = scope:yongle_form_source.var:yongle_maa_black_armor_cavalry_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_shenbigong } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_shenbigong value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_shenbigong_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_shenbigong_successes value = scope:yongle_form_source.var:yongle_maa_shenbigong_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_fire_lancers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_fire_lancers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_fire_lancers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_fire_lancers_successes value = scope:yongle_form_source.var:yongle_maa_fire_lancers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_rocket_carts } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_rocket_carts value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_rocket_carts_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_rocket_carts_successes value = scope:yongle_form_source.var:yongle_maa_rocket_carts_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_landsknecht } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_landsknecht value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_landsknecht_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_landsknecht_successes value = scope:yongle_form_source.var:yongle_maa_landsknecht_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_goedendag } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_goedendag value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_goedendag_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_goedendag_successes value = scope:yongle_form_source.var:yongle_maa_goedendag_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_gendarme } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_gendarme value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_gendarme_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_gendarme_successes value = scope:yongle_form_source.var:yongle_maa_gendarme_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_chasseur } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_chasseur value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_chasseur_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_chasseur_successes value = scope:yongle_form_source.var:yongle_maa_chasseur_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_picchieri } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_picchieri value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_picchieri_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_picchieri_successes value = scope:yongle_form_source.var:yongle_maa_picchieri_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_condottieri } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_condottieri value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_condottieri_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_condottieri_successes value = scope:yongle_form_source.var:yongle_maa_condottieri_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_praetorian } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_praetorian value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_praetorian_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_praetorian_successes value = scope:yongle_form_source.var:yongle_maa_praetorian_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_caballero } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_caballero value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_caballero_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_caballero_successes value = scope:yongle_form_source.var:yongle_maa_caballero_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_monaspa } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_monaspa value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_monaspa_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_monaspa_successes value = scope:yongle_form_source.var:yongle_maa_monaspa_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_hobelar } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_hobelar value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_hobelar_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_hobelar_successes value = scope:yongle_form_source.var:yongle_maa_hobelar_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_schiltron } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_schiltron value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_schiltron_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_schiltron_successes value = scope:yongle_form_source.var:yongle_maa_schiltron_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_metsanvartija } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_metsanvartija value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_metsanvartija_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_metsanvartija_successes value = scope:yongle_form_source.var:yongle_maa_metsanvartija_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_horse_archers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_horse_archers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_horse_archers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_horse_archers_successes value = scope:yongle_form_source.var:yongle_maa_horse_archers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_ayyar } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_ayyar value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_ayyar_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_ayyar_successes value = scope:yongle_form_source.var:yongle_maa_ayyar_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_mubarizun } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_mubarizun value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_mubarizun_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_mubarizun_successes value = scope:yongle_form_source.var:yongle_maa_mubarizun_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_mulaththamun } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_mulaththamun value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_mulaththamun_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_mulaththamun_successes value = scope:yongle_form_source.var:yongle_maa_mulaththamun_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_archers_of_the_nile } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_archers_of_the_nile value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_archers_of_the_nile_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_archers_of_the_nile_successes value = scope:yongle_form_source.var:yongle_maa_archers_of_the_nile_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_paiks } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_paiks value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_paiks_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_paiks_successes value = scope:yongle_form_source.var:yongle_maa_paiks_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_druzhina } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_druzhina value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_druzhina_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_druzhina_successes value = scope:yongle_form_source.var:yongle_maa_druzhina_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_hussar } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_hussar value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_hussar_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_hussar_successes value = scope:yongle_form_source.var:yongle_maa_hussar_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_horn_warrior } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_horn_warrior value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_horn_warrior_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_horn_warrior_successes value = scope:yongle_form_source.var:yongle_maa_horn_warrior_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_bush_hunter } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_bush_hunter value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_bush_hunter_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_bush_hunter_successes value = scope:yongle_form_source.var:yongle_maa_bush_hunter_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_shomer } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_shomer value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_shomer_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_shomer_successes value = scope:yongle_form_source.var:yongle_maa_shomer_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_garudas } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_garudas value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_garudas_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_garudas_successes value = scope:yongle_form_source.var:yongle_maa_garudas_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_khandayat } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_khandayat value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_khandayat_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_khandayat_successes value = scope:yongle_form_source.var:yongle_maa_khandayat_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_mountaineer } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_mountaineer value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_mountaineer_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_mountaineer_successes value = scope:yongle_form_source.var:yongle_maa_mountaineer_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_sahel_horsemen } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_sahel_horsemen value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_sahel_horsemen_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_sahel_horsemen_successes value = scope:yongle_form_source.var:yongle_maa_sahel_horsemen_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_guinea_warrior } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_guinea_warrior value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_guinea_warrior_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_guinea_warrior_successes value = scope:yongle_form_source.var:yongle_maa_guinea_warrior_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_sarawit } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_sarawit value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_sarawit_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_sarawit_successes value = scope:yongle_form_source.var:yongle_maa_sarawit_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_abudrar } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_abudrar value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_abudrar_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_abudrar_successes value = scope:yongle_form_source.var:yongle_maa_abudrar_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_zbrojnosh } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_zbrojnosh value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_zbrojnosh_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_zbrojnosh_successes value = scope:yongle_form_source.var:yongle_maa_zbrojnosh_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_palace_guards } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_palace_guards value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_palace_guards_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_palace_guards_successes value = scope:yongle_form_source.var:yongle_maa_palace_guards_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_guanch_vaulter } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_guanch_vaulter value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_guanch_vaulter_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_guanch_vaulter_successes value = scope:yongle_form_source.var:yongle_maa_guanch_vaulter_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_teulu } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_teulu value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_teulu_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_teulu_successes value = scope:yongle_form_source.var:yongle_maa_teulu_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_asawira } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_asawira value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_asawira_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_asawira_successes value = scope:yongle_form_source.var:yongle_maa_asawira_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_tarkhan } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_tarkhan value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_tarkhan_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_tarkhan_successes value = scope:yongle_form_source.var:yongle_maa_tarkhan_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_zupin_warrior } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_zupin_warrior value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_zupin_warrior_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_zupin_warrior_successes value = scope:yongle_form_source.var:yongle_maa_zupin_warrior_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_tawashi } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_tawashi value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_tawashi_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_tawashi_successes value = scope:yongle_form_source.var:yongle_maa_tawashi_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_light_footmen } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_light_footmen value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_light_footmen_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_light_footmen_successes value = scope:yongle_form_source.var:yongle_maa_light_footmen_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_bowmen } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_bowmen value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_bowmen_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_bowmen_successes value = scope:yongle_form_source.var:yongle_maa_bowmen_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_light_horsemen } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_light_horsemen value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_light_horsemen_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_light_horsemen_successes value = scope:yongle_form_source.var:yongle_maa_light_horsemen_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_pikemen_unit } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_pikemen_unit value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_pikemen_unit_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_pikemen_unit_successes value = scope:yongle_form_source.var:yongle_maa_pikemen_unit_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_armored_footmen } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_armored_footmen value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_armored_footmen_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_armored_footmen_successes value = scope:yongle_form_source.var:yongle_maa_armored_footmen_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_onager } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_onager value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_onager_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_onager_successes value = scope:yongle_form_source.var:yongle_maa_onager_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_armored_horsemen } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_armored_horsemen value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_armored_horsemen_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_armored_horsemen_successes value = scope:yongle_form_source.var:yongle_maa_armored_horsemen_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_mangonel } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_mangonel value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_mangonel_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_mangonel_successes value = scope:yongle_form_source.var:yongle_maa_mangonel_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_crossbowmen } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_crossbowmen value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_crossbowmen_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_crossbowmen_successes value = scope:yongle_form_source.var:yongle_maa_crossbowmen_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_trebuchet } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_trebuchet value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_trebuchet_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_trebuchet_successes value = scope:yongle_form_source.var:yongle_maa_trebuchet_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_bombard } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_bombard value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_bombard_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_bombard_successes value = scope:yongle_form_source.var:yongle_maa_bombard_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_handgunners } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_handgunners value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_handgunners_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_handgunners_successes value = scope:yongle_form_source.var:yongle_maa_handgunners_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_house_guard } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_house_guard value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_house_guard_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_house_guard_successes value = scope:yongle_form_source.var:yongle_maa_house_guard_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_camel_rider } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_camel_rider value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_camel_rider_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_camel_rider_successes value = scope:yongle_form_source.var:yongle_maa_camel_rider_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_war_elephant } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_war_elephant value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_war_elephant_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_war_elephant_successes value = scope:yongle_form_source.var:yongle_maa_war_elephant_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_archers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_archers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_archers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_archers_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_archers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_skirmishers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_skirmishers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_skirmishers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_skirmishers_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_skirmishers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_pikes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_pikes value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_pikes_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_pikes_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_pikes_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_outriders } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_outriders value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_outriders_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_outriders_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_outriders_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_vanguards } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_vanguards value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_vanguards_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_vanguards_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_vanguards_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_lancers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_lancers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_lancers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_lancers_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_lancers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_crossbowers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_crossbowers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_crossbowers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_crossbowers_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_crossbowers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_cameliers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_cameliers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_cameliers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_cameliers_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_cameliers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_elephantiers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_elephantiers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_elephantiers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_elephantiers_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_elephantiers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_horse_archers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_horse_archers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_horse_archers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_horse_archers_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_horse_archers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_handgunners } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_handgunners value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_handgunners_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_handgunners_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_handgunners_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_ayrudzi } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_ayrudzi value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_ayrudzi_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_ayrudzi_successes value = scope:yongle_form_source.var:yongle_maa_ayrudzi_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_conrois } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_conrois value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_conrois_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_conrois_successes value = scope:yongle_form_source.var:yongle_maa_conrois_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_akritai } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_akritai value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_akritai_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_akritai_successes value = scope:yongle_form_source.var:yongle_maa_akritai_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_ballistrai } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_ballistrai value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_ballistrai_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_ballistrai_successes value = scope:yongle_form_source.var:yongle_maa_ballistrai_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_skoutatoi } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_skoutatoi value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_skoutatoi_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_skoutatoi_successes value = scope:yongle_form_source.var:yongle_maa_skoutatoi_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_varangian_guards } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_varangian_guards value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_varangian_guards_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_varangian_guards_successes value = scope:yongle_form_source.var:yongle_maa_varangian_guards_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_handpicked_faithful } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_handpicked_faithful value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_handpicked_faithful_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_handpicked_faithful_successes value = scope:yongle_form_source.var:yongle_maa_handpicked_faithful_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_torch_bearers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_torch_bearers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_torch_bearers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_torch_bearers_successes value = scope:yongle_form_source.var:yongle_maa_torch_bearers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_kheshig } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_kheshig value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_kheshig_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_kheshig_successes value = scope:yongle_form_source.var:yongle_maa_kheshig_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_steppe_raiders } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_steppe_raiders value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_steppe_raiders_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_steppe_raiders_successes value = scope:yongle_form_source.var:yongle_maa_steppe_raiders_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_heavy_horse_archers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_heavy_horse_archers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_heavy_horse_archers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_heavy_horse_archers_successes value = scope:yongle_form_source.var:yongle_maa_heavy_horse_archers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_nomad_lancers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_nomad_lancers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_nomad_lancers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_nomad_lancers_successes value = scope:yongle_form_source.var:yongle_maa_nomad_lancers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_mangudai } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_mangudai value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_mangudai_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_mangudai_successes value = scope:yongle_form_source.var:yongle_maa_mangudai_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_cataphract_archers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_cataphract_archers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_cataphract_archers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_cataphract_archers_successes value = scope:yongle_form_source.var:yongle_maa_cataphract_archers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_maturkan_warriors } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_maturkan_warriors value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_maturkan_warriors_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_maturkan_warriors_successes value = scope:yongle_form_source.var:yongle_maa_maturkan_warriors_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_emishi_horse_archers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_emishi_horse_archers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_emishi_horse_archers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_emishi_horse_archers_successes value = scope:yongle_form_source.var:yongle_maa_emishi_horse_archers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_japanese_horse_archers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_japanese_horse_archers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_japanese_horse_archers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_japanese_horse_archers_successes value = scope:yongle_form_source.var:yongle_maa_japanese_horse_archers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_warrior_monks } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_warrior_monks value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_warrior_monks_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_warrior_monks_successes value = scope:yongle_form_source.var:yongle_maa_warrior_monks_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_gakgung_archers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_gakgung_archers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_gakgung_archers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_gakgung_archers_successes value = scope:yongle_form_source.var:yongle_maa_gakgung_archers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_ballista_elephant } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_ballista_elephant value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_ballista_elephant_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_ballista_elephant_successes value = scope:yongle_form_source.var:yongle_maa_ballista_elephant_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_pesilat_warriors } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_pesilat_warriors value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_pesilat_warriors_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_pesilat_warriors_successes value = scope:yongle_form_source.var:yongle_maa_pesilat_warriors_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_samurai } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_samurai value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_samurai_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_samurai_successes value = scope:yongle_form_source.var:yongle_maa_samurai_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_tiefutu } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_tiefutu value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_tiefutu_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_tiefutu_successes value = scope:yongle_form_source.var:yongle_maa_tiefutu_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_ballista } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_ballista value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_ballista_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_ballista_successes value = scope:yongle_form_source.var:yongle_maa_ballista_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_cloud_ladder } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_cloud_ladder value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_cloud_ladder_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_cloud_ladder_successes value = scope:yongle_form_source.var:yongle_maa_cloud_ladder_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_siege_tower } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_siege_tower value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_siege_tower_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_siege_tower_successes value = scope:yongle_form_source.var:yongle_maa_siege_tower_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_cannon } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_cannon value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_cannon_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_cannon_successes value = scope:yongle_form_source.var:yongle_maa_cannon_successes } }
+            }
+            yongle_catalogue_copy_effect = yes
+            yongle_world_copy_book_effect = yes
+            destroy_owned_artifact = scope:yongle_form_source
+        }
+    }
+}
+
+yongle_to_court_effect = {
+    clear_saved_scope = yongle_form_source
+    random_character_artifact = {
+        limit = { has_variable = yongle_is_encyclopedia NOT = { artifact_type = yongle_court_book } }
+        save_scope_as = yongle_form_source
+    }
+    if = {
+        limit = { exists = scope:yongle_form_source has_royal_court = yes }
+        clear_saved_scope = yongle_current
+        create_artifact = {
+            name = yongle_name
+            description = yongle_desc
+            type = yongle_court_book
+            visuals = yongle_visuals
+            rarity = illustrious
+            modifier = yongle_empty_modifier
+            wealth = 100
+            quality = 100
+            template = general_unique_template
+            save_scope_as = yongle_current
+        }
+        if = {
+            limit = {
+                exists = scope:yongle_current
+                any_character_artifact = { this = scope:yongle_current artifact_type = yongle_court_book }
+            }
+            scope:yongle_current = {
+                # Replace, rather than accumulate, the source's complete list.
+                clear_artifact_modifiers = yes
+                copy_artifact_modifiers = scope:yongle_form_source
+                set_variable = { name = yongle_is_encyclopedia value = yes }
+                # Both forms share the same migration version. Opening the
+                # reader must not migrate the personal form back into a book.
+                set_variable = { name = yongle_book_version value = 2 }
+                set_variable = { name = yongle_consumed_count value = 0 }
+                if = {
+                    limit = { scope:yongle_form_source = { has_variable = yongle_consumed_count } }
+                    set_variable = { name = yongle_consumed_count value = scope:yongle_form_source.var:yongle_consumed_count }
+                }
+                set_variable = { name = artifact_prevent_transfer value = yes }
+                set_should_decay = no
+            }
+            # Update the reader before deleting the old physical artifact.
+            set_variable = { name = yongle_display_book value = scope:yongle_current }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_longbowmen } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_longbowmen value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_longbowmen_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_longbowmen_successes value = scope:yongle_form_source.var:yongle_maa_longbowmen_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_huscarl } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_huscarl value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_huscarl_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_huscarl_successes value = scope:yongle_form_source.var:yongle_maa_huscarl_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_cataphract } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_cataphract value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_cataphract_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_cataphract_successes value = scope:yongle_form_source.var:yongle_maa_cataphract_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_vigmen } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_vigmen value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_vigmen_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_vigmen_successes value = scope:yongle_form_source.var:yongle_maa_vigmen_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_bondi } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_bondi value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_bondi_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_bondi_successes value = scope:yongle_form_source.var:yongle_maa_bondi_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_varangian_veterans } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_varangian_veterans value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_varangian_veterans_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_varangian_veterans_successes value = scope:yongle_form_source.var:yongle_maa_varangian_veterans_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_zhanmadao_infantry } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_zhanmadao_infantry value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_zhanmadao_infantry_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_zhanmadao_infantry_successes value = scope:yongle_form_source.var:yongle_maa_zhanmadao_infantry_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_burenjia } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_burenjia value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_burenjia_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_burenjia_successes value = scope:yongle_form_source.var:yongle_maa_burenjia_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_black_armor_cavalry } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_black_armor_cavalry value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_black_armor_cavalry_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_black_armor_cavalry_successes value = scope:yongle_form_source.var:yongle_maa_black_armor_cavalry_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_shenbigong } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_shenbigong value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_shenbigong_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_shenbigong_successes value = scope:yongle_form_source.var:yongle_maa_shenbigong_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_fire_lancers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_fire_lancers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_fire_lancers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_fire_lancers_successes value = scope:yongle_form_source.var:yongle_maa_fire_lancers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_rocket_carts } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_rocket_carts value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_rocket_carts_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_rocket_carts_successes value = scope:yongle_form_source.var:yongle_maa_rocket_carts_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_landsknecht } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_landsknecht value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_landsknecht_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_landsknecht_successes value = scope:yongle_form_source.var:yongle_maa_landsknecht_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_goedendag } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_goedendag value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_goedendag_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_goedendag_successes value = scope:yongle_form_source.var:yongle_maa_goedendag_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_gendarme } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_gendarme value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_gendarme_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_gendarme_successes value = scope:yongle_form_source.var:yongle_maa_gendarme_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_chasseur } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_chasseur value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_chasseur_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_chasseur_successes value = scope:yongle_form_source.var:yongle_maa_chasseur_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_picchieri } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_picchieri value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_picchieri_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_picchieri_successes value = scope:yongle_form_source.var:yongle_maa_picchieri_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_condottieri } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_condottieri value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_condottieri_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_condottieri_successes value = scope:yongle_form_source.var:yongle_maa_condottieri_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_praetorian } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_praetorian value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_praetorian_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_praetorian_successes value = scope:yongle_form_source.var:yongle_maa_praetorian_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_caballero } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_caballero value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_caballero_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_caballero_successes value = scope:yongle_form_source.var:yongle_maa_caballero_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_monaspa } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_monaspa value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_monaspa_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_monaspa_successes value = scope:yongle_form_source.var:yongle_maa_monaspa_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_hobelar } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_hobelar value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_hobelar_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_hobelar_successes value = scope:yongle_form_source.var:yongle_maa_hobelar_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_schiltron } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_schiltron value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_schiltron_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_schiltron_successes value = scope:yongle_form_source.var:yongle_maa_schiltron_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_metsanvartija } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_metsanvartija value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_metsanvartija_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_metsanvartija_successes value = scope:yongle_form_source.var:yongle_maa_metsanvartija_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_horse_archers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_horse_archers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_horse_archers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_horse_archers_successes value = scope:yongle_form_source.var:yongle_maa_horse_archers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_ayyar } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_ayyar value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_ayyar_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_ayyar_successes value = scope:yongle_form_source.var:yongle_maa_ayyar_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_mubarizun } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_mubarizun value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_mubarizun_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_mubarizun_successes value = scope:yongle_form_source.var:yongle_maa_mubarizun_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_mulaththamun } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_mulaththamun value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_mulaththamun_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_mulaththamun_successes value = scope:yongle_form_source.var:yongle_maa_mulaththamun_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_archers_of_the_nile } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_archers_of_the_nile value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_archers_of_the_nile_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_archers_of_the_nile_successes value = scope:yongle_form_source.var:yongle_maa_archers_of_the_nile_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_paiks } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_paiks value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_paiks_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_paiks_successes value = scope:yongle_form_source.var:yongle_maa_paiks_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_druzhina } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_druzhina value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_druzhina_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_druzhina_successes value = scope:yongle_form_source.var:yongle_maa_druzhina_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_hussar } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_hussar value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_hussar_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_hussar_successes value = scope:yongle_form_source.var:yongle_maa_hussar_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_horn_warrior } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_horn_warrior value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_horn_warrior_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_horn_warrior_successes value = scope:yongle_form_source.var:yongle_maa_horn_warrior_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_bush_hunter } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_bush_hunter value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_bush_hunter_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_bush_hunter_successes value = scope:yongle_form_source.var:yongle_maa_bush_hunter_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_shomer } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_shomer value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_shomer_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_shomer_successes value = scope:yongle_form_source.var:yongle_maa_shomer_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_garudas } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_garudas value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_garudas_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_garudas_successes value = scope:yongle_form_source.var:yongle_maa_garudas_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_khandayat } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_khandayat value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_khandayat_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_khandayat_successes value = scope:yongle_form_source.var:yongle_maa_khandayat_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_mountaineer } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_mountaineer value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_mountaineer_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_mountaineer_successes value = scope:yongle_form_source.var:yongle_maa_mountaineer_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_sahel_horsemen } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_sahel_horsemen value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_sahel_horsemen_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_sahel_horsemen_successes value = scope:yongle_form_source.var:yongle_maa_sahel_horsemen_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_guinea_warrior } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_guinea_warrior value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_guinea_warrior_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_guinea_warrior_successes value = scope:yongle_form_source.var:yongle_maa_guinea_warrior_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_sarawit } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_sarawit value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_sarawit_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_sarawit_successes value = scope:yongle_form_source.var:yongle_maa_sarawit_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_abudrar } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_abudrar value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_abudrar_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_abudrar_successes value = scope:yongle_form_source.var:yongle_maa_abudrar_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_zbrojnosh } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_zbrojnosh value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_zbrojnosh_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_zbrojnosh_successes value = scope:yongle_form_source.var:yongle_maa_zbrojnosh_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_palace_guards } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_palace_guards value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_palace_guards_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_palace_guards_successes value = scope:yongle_form_source.var:yongle_maa_palace_guards_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_guanch_vaulter } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_guanch_vaulter value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_guanch_vaulter_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_guanch_vaulter_successes value = scope:yongle_form_source.var:yongle_maa_guanch_vaulter_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_teulu } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_teulu value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_teulu_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_teulu_successes value = scope:yongle_form_source.var:yongle_maa_teulu_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_asawira } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_asawira value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_asawira_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_asawira_successes value = scope:yongle_form_source.var:yongle_maa_asawira_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_tarkhan } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_tarkhan value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_tarkhan_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_tarkhan_successes value = scope:yongle_form_source.var:yongle_maa_tarkhan_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_zupin_warrior } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_zupin_warrior value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_zupin_warrior_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_zupin_warrior_successes value = scope:yongle_form_source.var:yongle_maa_zupin_warrior_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_tawashi } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_tawashi value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_tawashi_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_tawashi_successes value = scope:yongle_form_source.var:yongle_maa_tawashi_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_light_footmen } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_light_footmen value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_light_footmen_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_light_footmen_successes value = scope:yongle_form_source.var:yongle_maa_light_footmen_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_bowmen } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_bowmen value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_bowmen_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_bowmen_successes value = scope:yongle_form_source.var:yongle_maa_bowmen_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_light_horsemen } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_light_horsemen value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_light_horsemen_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_light_horsemen_successes value = scope:yongle_form_source.var:yongle_maa_light_horsemen_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_pikemen_unit } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_pikemen_unit value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_pikemen_unit_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_pikemen_unit_successes value = scope:yongle_form_source.var:yongle_maa_pikemen_unit_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_armored_footmen } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_armored_footmen value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_armored_footmen_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_armored_footmen_successes value = scope:yongle_form_source.var:yongle_maa_armored_footmen_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_onager } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_onager value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_onager_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_onager_successes value = scope:yongle_form_source.var:yongle_maa_onager_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_armored_horsemen } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_armored_horsemen value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_armored_horsemen_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_armored_horsemen_successes value = scope:yongle_form_source.var:yongle_maa_armored_horsemen_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_mangonel } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_mangonel value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_mangonel_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_mangonel_successes value = scope:yongle_form_source.var:yongle_maa_mangonel_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_crossbowmen } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_crossbowmen value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_crossbowmen_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_crossbowmen_successes value = scope:yongle_form_source.var:yongle_maa_crossbowmen_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_trebuchet } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_trebuchet value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_trebuchet_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_trebuchet_successes value = scope:yongle_form_source.var:yongle_maa_trebuchet_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_bombard } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_bombard value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_bombard_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_bombard_successes value = scope:yongle_form_source.var:yongle_maa_bombard_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_handgunners } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_handgunners value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_handgunners_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_handgunners_successes value = scope:yongle_form_source.var:yongle_maa_handgunners_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_house_guard } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_house_guard value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_house_guard_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_house_guard_successes value = scope:yongle_form_source.var:yongle_maa_house_guard_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_camel_rider } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_camel_rider value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_camel_rider_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_camel_rider_successes value = scope:yongle_form_source.var:yongle_maa_camel_rider_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_war_elephant } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_war_elephant value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_war_elephant_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_war_elephant_successes value = scope:yongle_form_source.var:yongle_maa_war_elephant_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_archers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_archers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_archers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_archers_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_archers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_skirmishers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_skirmishers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_skirmishers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_skirmishers_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_skirmishers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_pikes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_pikes value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_pikes_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_pikes_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_pikes_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_outriders } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_outriders value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_outriders_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_outriders_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_outriders_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_vanguards } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_vanguards value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_vanguards_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_vanguards_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_vanguards_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_lancers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_lancers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_lancers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_lancers_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_lancers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_crossbowers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_crossbowers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_crossbowers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_crossbowers_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_crossbowers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_cameliers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_cameliers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_cameliers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_cameliers_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_cameliers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_elephantiers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_elephantiers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_elephantiers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_elephantiers_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_elephantiers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_horse_archers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_horse_archers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_horse_archers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_horse_archers_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_horse_archers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_handgunners } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_handgunners value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_handgunners_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_handgunners_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_handgunners_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_ayrudzi } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_ayrudzi value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_ayrudzi_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_ayrudzi_successes value = scope:yongle_form_source.var:yongle_maa_ayrudzi_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_conrois } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_conrois value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_conrois_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_conrois_successes value = scope:yongle_form_source.var:yongle_maa_conrois_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_akritai } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_akritai value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_akritai_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_akritai_successes value = scope:yongle_form_source.var:yongle_maa_akritai_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_ballistrai } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_ballistrai value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_ballistrai_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_ballistrai_successes value = scope:yongle_form_source.var:yongle_maa_ballistrai_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_skoutatoi } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_skoutatoi value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_skoutatoi_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_skoutatoi_successes value = scope:yongle_form_source.var:yongle_maa_skoutatoi_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_varangian_guards } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_varangian_guards value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_varangian_guards_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_varangian_guards_successes value = scope:yongle_form_source.var:yongle_maa_varangian_guards_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_handpicked_faithful } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_handpicked_faithful value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_handpicked_faithful_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_handpicked_faithful_successes value = scope:yongle_form_source.var:yongle_maa_handpicked_faithful_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_torch_bearers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_torch_bearers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_torch_bearers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_torch_bearers_successes value = scope:yongle_form_source.var:yongle_maa_torch_bearers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_kheshig } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_kheshig value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_kheshig_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_kheshig_successes value = scope:yongle_form_source.var:yongle_maa_kheshig_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_steppe_raiders } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_steppe_raiders value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_steppe_raiders_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_steppe_raiders_successes value = scope:yongle_form_source.var:yongle_maa_steppe_raiders_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_heavy_horse_archers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_heavy_horse_archers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_heavy_horse_archers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_heavy_horse_archers_successes value = scope:yongle_form_source.var:yongle_maa_heavy_horse_archers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_nomad_lancers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_nomad_lancers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_nomad_lancers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_nomad_lancers_successes value = scope:yongle_form_source.var:yongle_maa_nomad_lancers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_mangudai } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_mangudai value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_mangudai_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_mangudai_successes value = scope:yongle_form_source.var:yongle_maa_mangudai_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_cataphract_archers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_cataphract_archers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_cataphract_archers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_cataphract_archers_successes value = scope:yongle_form_source.var:yongle_maa_cataphract_archers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_maturkan_warriors } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_maturkan_warriors value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_maturkan_warriors_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_maturkan_warriors_successes value = scope:yongle_form_source.var:yongle_maa_maturkan_warriors_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_emishi_horse_archers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_emishi_horse_archers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_emishi_horse_archers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_emishi_horse_archers_successes value = scope:yongle_form_source.var:yongle_maa_emishi_horse_archers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_japanese_horse_archers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_japanese_horse_archers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_japanese_horse_archers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_japanese_horse_archers_successes value = scope:yongle_form_source.var:yongle_maa_japanese_horse_archers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_warrior_monks } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_warrior_monks value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_warrior_monks_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_warrior_monks_successes value = scope:yongle_form_source.var:yongle_maa_warrior_monks_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_gakgung_archers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_gakgung_archers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_gakgung_archers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_gakgung_archers_successes value = scope:yongle_form_source.var:yongle_maa_gakgung_archers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_ballista_elephant } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_ballista_elephant value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_ballista_elephant_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_ballista_elephant_successes value = scope:yongle_form_source.var:yongle_maa_ballista_elephant_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_pesilat_warriors } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_pesilat_warriors value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_pesilat_warriors_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_pesilat_warriors_successes value = scope:yongle_form_source.var:yongle_maa_pesilat_warriors_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_samurai } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_samurai value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_samurai_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_samurai_successes value = scope:yongle_form_source.var:yongle_maa_samurai_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_tiefutu } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_tiefutu value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_tiefutu_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_tiefutu_successes value = scope:yongle_form_source.var:yongle_maa_tiefutu_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_ballista } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_ballista value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_ballista_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_ballista_successes value = scope:yongle_form_source.var:yongle_maa_ballista_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_cloud_ladder } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_cloud_ladder value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_cloud_ladder_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_cloud_ladder_successes value = scope:yongle_form_source.var:yongle_maa_cloud_ladder_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_siege_tower } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_siege_tower value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_siege_tower_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_siege_tower_successes value = scope:yongle_form_source.var:yongle_maa_siege_tower_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_cannon } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_cannon value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_cannon_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_cannon_successes value = scope:yongle_form_source.var:yongle_maa_cannon_successes } }
+            }
+            yongle_catalogue_copy_effect = yes
+            yongle_world_copy_book_effect = yes
+            destroy_owned_artifact = scope:yongle_form_source
+        }
+    }
+}
+
+yongle_to_estate_effect = {
+    clear_saved_scope = yongle_form_source
+    random_character_artifact = {
+        limit = { has_variable = yongle_is_encyclopedia NOT = { artifact_type = yongle_estate_book } }
+        save_scope_as = yongle_form_source
+    }
+    if = {
+        limit = { exists = scope:yongle_form_source exists = domicile domicile ?= { is_domicile_type = merchant_company } }
+        clear_saved_scope = yongle_current
+        create_artifact = {
+            name = yongle_name
+            description = yongle_desc
+            type = yongle_estate_book
+            visuals = yongle_visuals
+            rarity = illustrious
+            modifier = yongle_empty_modifier
+            wealth = 100
+            quality = 100
+            template = general_unique_template
+            save_scope_as = yongle_current
+        }
+        if = {
+            limit = {
+                exists = scope:yongle_current
+                any_character_artifact = { this = scope:yongle_current artifact_type = yongle_estate_book }
+            }
+            scope:yongle_current = {
+                # Replace, rather than accumulate, the source's complete list.
+                clear_artifact_modifiers = yes
+                copy_artifact_modifiers = scope:yongle_form_source
+                set_variable = { name = yongle_is_encyclopedia value = yes }
+                # Both forms share the same migration version. Opening the
+                # reader must not migrate the personal form back into a book.
+                set_variable = { name = yongle_book_version value = 2 }
+                set_variable = { name = yongle_consumed_count value = 0 }
+                if = {
+                    limit = { scope:yongle_form_source = { has_variable = yongle_consumed_count } }
+                    set_variable = { name = yongle_consumed_count value = scope:yongle_form_source.var:yongle_consumed_count }
+                }
+                set_variable = { name = artifact_prevent_transfer value = yes }
+                set_should_decay = no
+            }
+            # Update the reader before deleting the old physical artifact.
+            set_variable = { name = yongle_display_book value = scope:yongle_current }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_longbowmen } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_longbowmen value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_longbowmen_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_longbowmen_successes value = scope:yongle_form_source.var:yongle_maa_longbowmen_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_huscarl } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_huscarl value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_huscarl_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_huscarl_successes value = scope:yongle_form_source.var:yongle_maa_huscarl_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_cataphract } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_cataphract value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_cataphract_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_cataphract_successes value = scope:yongle_form_source.var:yongle_maa_cataphract_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_vigmen } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_vigmen value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_vigmen_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_vigmen_successes value = scope:yongle_form_source.var:yongle_maa_vigmen_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_bondi } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_bondi value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_bondi_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_bondi_successes value = scope:yongle_form_source.var:yongle_maa_bondi_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_varangian_veterans } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_varangian_veterans value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_varangian_veterans_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_varangian_veterans_successes value = scope:yongle_form_source.var:yongle_maa_varangian_veterans_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_zhanmadao_infantry } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_zhanmadao_infantry value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_zhanmadao_infantry_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_zhanmadao_infantry_successes value = scope:yongle_form_source.var:yongle_maa_zhanmadao_infantry_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_burenjia } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_burenjia value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_burenjia_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_burenjia_successes value = scope:yongle_form_source.var:yongle_maa_burenjia_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_black_armor_cavalry } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_black_armor_cavalry value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_black_armor_cavalry_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_black_armor_cavalry_successes value = scope:yongle_form_source.var:yongle_maa_black_armor_cavalry_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_shenbigong } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_shenbigong value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_shenbigong_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_shenbigong_successes value = scope:yongle_form_source.var:yongle_maa_shenbigong_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_fire_lancers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_fire_lancers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_fire_lancers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_fire_lancers_successes value = scope:yongle_form_source.var:yongle_maa_fire_lancers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_rocket_carts } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_rocket_carts value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_rocket_carts_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_rocket_carts_successes value = scope:yongle_form_source.var:yongle_maa_rocket_carts_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_landsknecht } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_landsknecht value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_landsknecht_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_landsknecht_successes value = scope:yongle_form_source.var:yongle_maa_landsknecht_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_goedendag } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_goedendag value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_goedendag_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_goedendag_successes value = scope:yongle_form_source.var:yongle_maa_goedendag_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_gendarme } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_gendarme value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_gendarme_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_gendarme_successes value = scope:yongle_form_source.var:yongle_maa_gendarme_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_chasseur } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_chasseur value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_chasseur_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_chasseur_successes value = scope:yongle_form_source.var:yongle_maa_chasseur_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_picchieri } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_picchieri value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_picchieri_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_picchieri_successes value = scope:yongle_form_source.var:yongle_maa_picchieri_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_condottieri } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_condottieri value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_condottieri_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_condottieri_successes value = scope:yongle_form_source.var:yongle_maa_condottieri_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_praetorian } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_praetorian value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_praetorian_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_praetorian_successes value = scope:yongle_form_source.var:yongle_maa_praetorian_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_caballero } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_caballero value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_caballero_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_caballero_successes value = scope:yongle_form_source.var:yongle_maa_caballero_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_monaspa } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_monaspa value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_monaspa_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_monaspa_successes value = scope:yongle_form_source.var:yongle_maa_monaspa_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_hobelar } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_hobelar value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_hobelar_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_hobelar_successes value = scope:yongle_form_source.var:yongle_maa_hobelar_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_schiltron } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_schiltron value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_schiltron_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_schiltron_successes value = scope:yongle_form_source.var:yongle_maa_schiltron_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_metsanvartija } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_metsanvartija value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_metsanvartija_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_metsanvartija_successes value = scope:yongle_form_source.var:yongle_maa_metsanvartija_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_horse_archers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_horse_archers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_horse_archers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_horse_archers_successes value = scope:yongle_form_source.var:yongle_maa_horse_archers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_ayyar } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_ayyar value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_ayyar_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_ayyar_successes value = scope:yongle_form_source.var:yongle_maa_ayyar_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_mubarizun } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_mubarizun value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_mubarizun_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_mubarizun_successes value = scope:yongle_form_source.var:yongle_maa_mubarizun_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_mulaththamun } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_mulaththamun value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_mulaththamun_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_mulaththamun_successes value = scope:yongle_form_source.var:yongle_maa_mulaththamun_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_archers_of_the_nile } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_archers_of_the_nile value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_archers_of_the_nile_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_archers_of_the_nile_successes value = scope:yongle_form_source.var:yongle_maa_archers_of_the_nile_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_paiks } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_paiks value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_paiks_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_paiks_successes value = scope:yongle_form_source.var:yongle_maa_paiks_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_druzhina } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_druzhina value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_druzhina_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_druzhina_successes value = scope:yongle_form_source.var:yongle_maa_druzhina_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_hussar } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_hussar value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_hussar_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_hussar_successes value = scope:yongle_form_source.var:yongle_maa_hussar_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_horn_warrior } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_horn_warrior value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_horn_warrior_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_horn_warrior_successes value = scope:yongle_form_source.var:yongle_maa_horn_warrior_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_bush_hunter } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_bush_hunter value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_bush_hunter_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_bush_hunter_successes value = scope:yongle_form_source.var:yongle_maa_bush_hunter_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_shomer } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_shomer value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_shomer_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_shomer_successes value = scope:yongle_form_source.var:yongle_maa_shomer_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_garudas } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_garudas value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_garudas_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_garudas_successes value = scope:yongle_form_source.var:yongle_maa_garudas_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_khandayat } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_khandayat value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_khandayat_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_khandayat_successes value = scope:yongle_form_source.var:yongle_maa_khandayat_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_mountaineer } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_mountaineer value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_mountaineer_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_mountaineer_successes value = scope:yongle_form_source.var:yongle_maa_mountaineer_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_sahel_horsemen } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_sahel_horsemen value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_sahel_horsemen_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_sahel_horsemen_successes value = scope:yongle_form_source.var:yongle_maa_sahel_horsemen_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_guinea_warrior } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_guinea_warrior value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_guinea_warrior_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_guinea_warrior_successes value = scope:yongle_form_source.var:yongle_maa_guinea_warrior_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_sarawit } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_sarawit value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_sarawit_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_sarawit_successes value = scope:yongle_form_source.var:yongle_maa_sarawit_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_abudrar } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_abudrar value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_abudrar_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_abudrar_successes value = scope:yongle_form_source.var:yongle_maa_abudrar_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_zbrojnosh } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_zbrojnosh value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_zbrojnosh_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_zbrojnosh_successes value = scope:yongle_form_source.var:yongle_maa_zbrojnosh_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_palace_guards } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_palace_guards value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_palace_guards_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_palace_guards_successes value = scope:yongle_form_source.var:yongle_maa_palace_guards_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_guanch_vaulter } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_guanch_vaulter value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_guanch_vaulter_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_guanch_vaulter_successes value = scope:yongle_form_source.var:yongle_maa_guanch_vaulter_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_teulu } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_teulu value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_teulu_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_teulu_successes value = scope:yongle_form_source.var:yongle_maa_teulu_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_asawira } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_asawira value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_asawira_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_asawira_successes value = scope:yongle_form_source.var:yongle_maa_asawira_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_tarkhan } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_tarkhan value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_tarkhan_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_tarkhan_successes value = scope:yongle_form_source.var:yongle_maa_tarkhan_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_zupin_warrior } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_zupin_warrior value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_zupin_warrior_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_zupin_warrior_successes value = scope:yongle_form_source.var:yongle_maa_zupin_warrior_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_tawashi } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_tawashi value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_tawashi_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_tawashi_successes value = scope:yongle_form_source.var:yongle_maa_tawashi_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_light_footmen } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_light_footmen value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_light_footmen_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_light_footmen_successes value = scope:yongle_form_source.var:yongle_maa_light_footmen_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_bowmen } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_bowmen value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_bowmen_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_bowmen_successes value = scope:yongle_form_source.var:yongle_maa_bowmen_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_light_horsemen } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_light_horsemen value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_light_horsemen_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_light_horsemen_successes value = scope:yongle_form_source.var:yongle_maa_light_horsemen_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_pikemen_unit } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_pikemen_unit value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_pikemen_unit_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_pikemen_unit_successes value = scope:yongle_form_source.var:yongle_maa_pikemen_unit_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_armored_footmen } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_armored_footmen value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_armored_footmen_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_armored_footmen_successes value = scope:yongle_form_source.var:yongle_maa_armored_footmen_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_onager } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_onager value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_onager_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_onager_successes value = scope:yongle_form_source.var:yongle_maa_onager_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_armored_horsemen } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_armored_horsemen value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_armored_horsemen_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_armored_horsemen_successes value = scope:yongle_form_source.var:yongle_maa_armored_horsemen_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_mangonel } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_mangonel value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_mangonel_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_mangonel_successes value = scope:yongle_form_source.var:yongle_maa_mangonel_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_crossbowmen } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_crossbowmen value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_crossbowmen_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_crossbowmen_successes value = scope:yongle_form_source.var:yongle_maa_crossbowmen_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_trebuchet } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_trebuchet value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_trebuchet_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_trebuchet_successes value = scope:yongle_form_source.var:yongle_maa_trebuchet_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_bombard } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_bombard value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_bombard_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_bombard_successes value = scope:yongle_form_source.var:yongle_maa_bombard_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_handgunners } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_handgunners value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_handgunners_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_handgunners_successes value = scope:yongle_form_source.var:yongle_maa_handgunners_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_house_guard } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_house_guard value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_house_guard_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_house_guard_successes value = scope:yongle_form_source.var:yongle_maa_house_guard_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_camel_rider } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_camel_rider value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_camel_rider_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_camel_rider_successes value = scope:yongle_form_source.var:yongle_maa_camel_rider_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_war_elephant } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_war_elephant value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_war_elephant_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_war_elephant_successes value = scope:yongle_form_source.var:yongle_maa_war_elephant_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_archers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_archers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_archers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_archers_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_archers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_skirmishers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_skirmishers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_skirmishers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_skirmishers_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_skirmishers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_pikes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_pikes value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_pikes_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_pikes_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_pikes_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_outriders } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_outriders value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_outriders_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_outriders_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_outriders_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_vanguards } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_vanguards value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_vanguards_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_vanguards_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_vanguards_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_lancers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_lancers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_lancers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_lancers_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_lancers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_crossbowers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_crossbowers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_crossbowers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_crossbowers_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_crossbowers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_cameliers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_cameliers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_cameliers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_cameliers_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_cameliers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_elephantiers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_elephantiers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_elephantiers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_elephantiers_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_elephantiers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_horse_archers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_horse_archers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_horse_archers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_horse_archers_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_horse_archers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_handgunners } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_handgunners value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_accolade_maa_handgunners_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_accolade_maa_handgunners_successes value = scope:yongle_form_source.var:yongle_maa_accolade_maa_handgunners_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_ayrudzi } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_ayrudzi value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_ayrudzi_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_ayrudzi_successes value = scope:yongle_form_source.var:yongle_maa_ayrudzi_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_conrois } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_conrois value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_conrois_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_conrois_successes value = scope:yongle_form_source.var:yongle_maa_conrois_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_akritai } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_akritai value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_akritai_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_akritai_successes value = scope:yongle_form_source.var:yongle_maa_akritai_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_ballistrai } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_ballistrai value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_ballistrai_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_ballistrai_successes value = scope:yongle_form_source.var:yongle_maa_ballistrai_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_skoutatoi } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_skoutatoi value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_skoutatoi_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_skoutatoi_successes value = scope:yongle_form_source.var:yongle_maa_skoutatoi_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_varangian_guards } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_varangian_guards value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_varangian_guards_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_varangian_guards_successes value = scope:yongle_form_source.var:yongle_maa_varangian_guards_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_handpicked_faithful } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_handpicked_faithful value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_handpicked_faithful_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_handpicked_faithful_successes value = scope:yongle_form_source.var:yongle_maa_handpicked_faithful_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_torch_bearers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_torch_bearers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_torch_bearers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_torch_bearers_successes value = scope:yongle_form_source.var:yongle_maa_torch_bearers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_kheshig } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_kheshig value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_kheshig_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_kheshig_successes value = scope:yongle_form_source.var:yongle_maa_kheshig_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_steppe_raiders } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_steppe_raiders value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_steppe_raiders_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_steppe_raiders_successes value = scope:yongle_form_source.var:yongle_maa_steppe_raiders_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_heavy_horse_archers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_heavy_horse_archers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_heavy_horse_archers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_heavy_horse_archers_successes value = scope:yongle_form_source.var:yongle_maa_heavy_horse_archers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_nomad_lancers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_nomad_lancers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_nomad_lancers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_nomad_lancers_successes value = scope:yongle_form_source.var:yongle_maa_nomad_lancers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_mangudai } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_mangudai value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_mangudai_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_mangudai_successes value = scope:yongle_form_source.var:yongle_maa_mangudai_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_cataphract_archers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_cataphract_archers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_cataphract_archers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_cataphract_archers_successes value = scope:yongle_form_source.var:yongle_maa_cataphract_archers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_maturkan_warriors } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_maturkan_warriors value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_maturkan_warriors_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_maturkan_warriors_successes value = scope:yongle_form_source.var:yongle_maa_maturkan_warriors_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_emishi_horse_archers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_emishi_horse_archers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_emishi_horse_archers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_emishi_horse_archers_successes value = scope:yongle_form_source.var:yongle_maa_emishi_horse_archers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_japanese_horse_archers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_japanese_horse_archers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_japanese_horse_archers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_japanese_horse_archers_successes value = scope:yongle_form_source.var:yongle_maa_japanese_horse_archers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_warrior_monks } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_warrior_monks value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_warrior_monks_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_warrior_monks_successes value = scope:yongle_form_source.var:yongle_maa_warrior_monks_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_gakgung_archers } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_gakgung_archers value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_gakgung_archers_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_gakgung_archers_successes value = scope:yongle_form_source.var:yongle_maa_gakgung_archers_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_ballista_elephant } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_ballista_elephant value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_ballista_elephant_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_ballista_elephant_successes value = scope:yongle_form_source.var:yongle_maa_ballista_elephant_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_pesilat_warriors } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_pesilat_warriors value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_pesilat_warriors_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_pesilat_warriors_successes value = scope:yongle_form_source.var:yongle_maa_pesilat_warriors_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_samurai } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_samurai value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_samurai_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_samurai_successes value = scope:yongle_form_source.var:yongle_maa_samurai_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_tiefutu } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_tiefutu value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_tiefutu_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_tiefutu_successes value = scope:yongle_form_source.var:yongle_maa_tiefutu_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_ballista } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_ballista value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_ballista_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_ballista_successes value = scope:yongle_form_source.var:yongle_maa_ballista_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_cloud_ladder } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_cloud_ladder value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_cloud_ladder_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_cloud_ladder_successes value = scope:yongle_form_source.var:yongle_maa_cloud_ladder_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_siege_tower } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_siege_tower value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_siege_tower_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_siege_tower_successes value = scope:yongle_form_source.var:yongle_maa_siege_tower_successes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_cannon } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_cannon value = yes } }
+            }
+            if = {
+                limit = { scope:yongle_form_source = { has_variable = yongle_maa_cannon_successes } }
+                scope:yongle_current = { set_variable = { name = yongle_maa_cannon_successes value = scope:yongle_form_source.var:yongle_maa_cannon_successes } }
+            }
+            yongle_catalogue_copy_effect = yes
+            yongle_world_copy_book_effect = yes
+            destroy_owned_artifact = scope:yongle_form_source
+        }
+    }
+}

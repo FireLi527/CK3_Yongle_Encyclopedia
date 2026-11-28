@@ -1,0 +1,39 @@
+﻿vbox = {
+    name = "yongle_catalogue_common_view"
+    layoutpolicy_horizontal = expanding
+    text_multi = {
+        visible = "[Not(DataModelHasItems(EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.GetList('yongle_archive_common')))]"
+        text = "yongle_catalogue_empty"
+        max_width = 440
+        autoresize = yes
+    }
+    scrollbox = {
+        size = { 460 300 }
+        layoutpolicy_horizontal = expanding
+        blockoverride "scrollbox_content" {
+            vbox = {
+                layoutpolicy_horizontal = expanding
+                spacing = 10
+                datamodel = "[EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.GetList('yongle_archive_common')]"
+                item = {
+                    vbox = {
+                        datacontext = "[Scope.Artifact]"
+                        layoutpolicy_horizontal = expanding
+                        visible = "[Artifact.IsValid]"
+                        text_multi = {
+                            text = "[Artifact.GetName]"
+                            max_width = 420
+                            autoresize = yes
+                        }
+                        text_multi = {
+                            layoutpolicy_horizontal = expanding
+                            text = "[Artifact.GetModifierEffects]"
+                            max_width = 420
+                            autoresize = yes
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

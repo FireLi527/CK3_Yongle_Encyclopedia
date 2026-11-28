@@ -1,0 +1,10 @@
+﻿yongle_auto_search_days = {
+    value = var:yongle_auto_candidates_left
+    divide = 32
+    ceiling = yes
+    min = 1
+}
+yongle_auto_search_safety_days = {
+    value = yongle_auto_search_days
+    add = 30
+}

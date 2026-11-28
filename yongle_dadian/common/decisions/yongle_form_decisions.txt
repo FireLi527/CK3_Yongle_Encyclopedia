@@ -1,0 +1,59 @@
+﻿yongle_to_personal_decision = {
+    decision_group_type = yongle_encyclopedia
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_smith.dds" }
+    desc = yongle_to_personal_decision_desc
+    selection_tooltip = yongle_to_personal_decision_tooltip
+    confirm_text = yongle_to_personal_decision_confirm
+    is_shown = {
+        is_ai = no
+        is_alive = yes
+        
+        any_character_artifact = { has_variable = yongle_is_encyclopedia NOT = { artifact_type = yongle_personal_book } }
+    }
+    is_valid = { always = yes }
+    effect = {
+        hidden_effect = { yongle_to_personal_effect = yes }
+        custom_tooltip = yongle_to_personal_decision_done
+    }
+    ai_check_interval = 0
+}
+
+yongle_to_court_decision = {
+    decision_group_type = yongle_encyclopedia
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_smith.dds" }
+    desc = yongle_to_court_decision_desc
+    selection_tooltip = yongle_to_court_decision_tooltip
+    confirm_text = yongle_to_court_decision_confirm
+    is_shown = {
+        is_ai = no
+        is_alive = yes
+        has_royal_court = yes
+        any_character_artifact = { has_variable = yongle_is_encyclopedia NOT = { artifact_type = yongle_court_book } }
+    }
+    is_valid = { always = yes }
+    effect = {
+        hidden_effect = { yongle_to_court_effect = yes }
+        custom_tooltip = yongle_to_court_decision_done
+    }
+    ai_check_interval = 0
+}
+
+yongle_to_estate_decision = {
+    decision_group_type = yongle_encyclopedia
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_smith.dds" }
+    desc = yongle_to_estate_decision_desc
+    selection_tooltip = yongle_to_estate_decision_tooltip
+    confirm_text = yongle_to_estate_decision_confirm
+    is_shown = {
+        is_ai = no
+        is_alive = yes
+        exists = domicile domicile ?= { is_domicile_type = merchant_company }
+        any_character_artifact = { has_variable = yongle_is_encyclopedia NOT = { artifact_type = yongle_estate_book } }
+    }
+    is_valid = { always = yes }
+    effect = {
+        hidden_effect = { yongle_to_estate_effect = yes }
+        custom_tooltip = yongle_to_estate_decision_done
+    }
+    ai_check_interval = 0
+}

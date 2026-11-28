@@ -1,0 +1,20 @@
+﻿yongle_world_host_living_soldiers = {
+    value = yongle_world_living_knights
+    every_in_list = {
+        variable = yongle_world_owned_event_regiments
+        limit = { is_maa_type = yongle_painted_host }
+        add = maa_current_troops_count
+    }
+}
+yongle_world_cooldown_duration = { value = scope:yongle_world_cooldown_length }
+
+yongle_world_cooldown_remaining = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_world_cooldown_until }
+        value = var:yongle_world_cooldown_until
+        subtract = current_date
+        min = 0
+        floor = yes
+    }
+}

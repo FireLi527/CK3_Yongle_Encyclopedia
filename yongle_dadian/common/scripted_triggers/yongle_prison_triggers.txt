@@ -1,0 +1,31 @@
+﻿yongle_prison_owner_valid_trigger = {
+    is_alive = yes
+    is_ai = no
+    NOT = { yongle_is_archive_keeper_trigger = yes }
+    yongle_world_has_book_trigger = yes
+}
+yongle_prison_settings_book_valid_trigger = {
+    trigger_if = {
+        limit = { yongle_prison_owner_valid_trigger = yes exists = scope:yongle_world_book }
+        any_character_artifact = { this = scope:yongle_world_book has_variable = yongle_is_encyclopedia }
+    }
+    trigger_else = { always = no }
+}
+yongle_prison_notices_allowed_trigger = {
+    trigger_if = {
+        limit = { exists = scope:yongle_world_book }
+        scope:yongle_world_book = { NOT = { has_variable = yongle_prison_notices_muted } }
+    }
+    trigger_else = { always = yes }
+}
+# Prisoner scope; root is always the prospective collector, never the book.
+yongle_prison_eligible_trigger = {
+    NOT = { has_trait = yongle_painted_knight_trait }
+    is_alive = yes
+    is_imprisoned = yes
+    imprisoner = root
+    NOT = { this = root }
+    NOT = { yongle_is_archive_keeper_trigger = yes }
+    NOT = { has_character_flag = yongle_world_recorded }
+    NOT = { has_variable = yongle_world_category }
+}

@@ -1,0 +1,3 @@
+﻿yongle_personal_book = { slot = miscellaneous can_reforge = no }
+yongle_court_book = { slot = book can_reforge = no }
+yongle_estate_book = { slot = library can_reforge = no }

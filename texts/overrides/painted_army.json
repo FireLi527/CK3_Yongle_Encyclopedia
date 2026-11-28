@@ -1,0 +1,16 @@
+{
+  "zh": {
+    "yongle_world_recall_host_decision_desc": "遣返所属画中军，确认清理完成后休整一年。",
+    "yongle_world_summon_host_decision_desc": "普通归画休整一年，全军覆没休整三年。\\n\\n[GetPlayer.MakeScope.Var('yongle_display_book').Artifact.Custom('yongle_world_book_status')]",
+    "yongle_world_host_summoned_desc": "画中军已出画。",
+    "trait_yongle_painted_knight_trait_desc": "画中世界中的杰出战士，应持书者的召唤，踏入现世。",
+    "yongle_painted_knight_nickname_desc": "奉持书者之命，从画中世界出征的战士。"
+  },
+  "en": {
+    "yongle_world_summon_host_decision_desc": "The host rests for one year after a normal return, or three years after being wiped out.\\n\\n[GetPlayer.MakeScope.Var('yongle_display_book').Artifact.Custom('yongle_world_book_status')]",
+    "yongle_world_recall_host_decision_desc": "Return the deployed painted host. Once its return is confirmed, the host rests for one year.",
+    "yongle_world_host_summoned_desc": "The painted host has emerged.",
+    "trait_yongle_painted_knight_trait_desc": "An outstanding warrior of the painted world, summoned into the living world by the bearer of the Encyclopedia.",
+    "yongle_painted_knight_nickname_desc": "A warrior sent forth from the painted world at the bearer's command."
+  }
+}

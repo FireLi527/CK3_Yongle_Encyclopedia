@@ -1,0 +1,5 @@
+﻿yongle_world_knight_capacity = {
+    icon = prowess_positive
+    knight_limit = 1
+    scale = { value = var:yongle_world_knight_bonus_slots }
+}

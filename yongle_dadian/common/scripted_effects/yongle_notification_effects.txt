@@ -1,0 +1,18 @@
+﻿yongle_save_notification_object_effect = {
+    clear_saved_scope = yongle_notification_artifact
+    scope:yongle_food ?= {
+        if = {
+            limit = { exists = artifact_owner }
+            save_scope_as = yongle_notification_artifact
+        }
+    }
+    if = {
+        limit = { NOT = { exists = scope:yongle_notification_artifact } }
+        var:yongle_pending_food ?= {
+            if = {
+                limit = { exists = artifact_owner }
+                save_scope_as = yongle_notification_artifact
+            }
+        }
+    }
+}

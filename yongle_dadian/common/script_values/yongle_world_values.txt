@@ -1,0 +1,1489 @@
+﻿yongle_world_genetic_count = {
+    value = 0
+    if = { limit = { has_trait = depressed_genetic } add = 1 }
+    if = { limit = { has_trait = lunatic_genetic } add = 1 }
+    if = { limit = { has_trait = possessed_genetic } add = 1 }
+    if = { limit = { has_trait = great_pox } add = 1 }
+    if = { limit = { has_trait = lovers_pox } add = 1 }
+    if = { limit = { has_trait = beauty_bad_1 } add = 1 }
+    if = { limit = { has_trait = beauty_bad_2 } add = 1 }
+    if = { limit = { has_trait = beauty_bad_3 } add = 1 }
+    if = { limit = { has_trait = beauty_good_1 } add = 1 }
+    if = { limit = { has_trait = beauty_good_2 } add = 1 }
+    if = { limit = { has_trait = beauty_good_3 } add = 1 }
+    if = { limit = { has_trait = intellect_bad_1 } add = 1 }
+    if = { limit = { has_trait = intellect_bad_2 } add = 1 }
+    if = { limit = { has_trait = intellect_bad_3 } add = 1 }
+    if = { limit = { has_trait = intellect_good_1 } add = 1 }
+    if = { limit = { has_trait = intellect_good_2 } add = 1 }
+    if = { limit = { has_trait = intellect_good_3 } add = 1 }
+    if = { limit = { has_trait = physique_bad_1 } add = 1 }
+    if = { limit = { has_trait = physique_bad_2 } add = 1 }
+    if = { limit = { has_trait = physique_bad_3 } add = 1 }
+    if = { limit = { has_trait = physique_good_1 } add = 1 }
+    if = { limit = { has_trait = physique_good_2 } add = 1 }
+    if = { limit = { has_trait = physique_good_3 } add = 1 }
+    if = { limit = { has_trait = pure_blooded } add = 1 }
+    if = { limit = { has_trait = fecund } add = 1 }
+    if = { limit = { has_trait = clubfooted } add = 1 }
+    if = { limit = { has_trait = hunchbacked } add = 1 }
+    if = { limit = { has_trait = lisping } add = 1 }
+    if = { limit = { has_trait = stuttering } add = 1 }
+    if = { limit = { has_trait = dwarf } add = 1 }
+    if = { limit = { has_trait = giant } add = 1 }
+    if = { limit = { has_trait = inbred } add = 1 }
+    if = { limit = { has_trait = spindly } add = 1 }
+    if = { limit = { has_trait = scaly } add = 1 }
+    if = { limit = { has_trait = albino } add = 1 }
+    if = { limit = { has_trait = wheezing } add = 1 }
+    if = { limit = { has_trait = bleeder } add = 1 }
+    if = { limit = { has_trait = infertile } add = 1 }
+    if = { limit = { has_trait = sayyid } add = 1 }
+    if = { limit = { has_trait = golden_lineage } add = 1 }
+}
+yongle_world_wanghou_tier = {
+ value = 0
+ if = { limit = { yongle_world_wanghou_tier_3_trigger = yes } value = 3 }
+ else_if = { limit = { yongle_world_wanghou_tier_2_trigger = yes } value = 2 }
+ else_if = { limit = { yongle_world_wanghou_tier_1_trigger = yes } value = 1 }
+}
+yongle_world_religion_tier = {
+ value = 0
+ if = { limit = { yongle_world_religion_tier_3_trigger = yes } value = 3 }
+ else_if = { limit = { yongle_world_religion_tier_2_trigger = yes } value = 2 }
+ else_if = { limit = { yongle_world_religion_tier_1_trigger = yes } value = 1 }
+}
+yongle_world_heroes_tier = {
+ value = 0
+ if = { limit = { yongle_world_heroes_tier_3_trigger = yes } value = 3 }
+ else_if = { limit = { yongle_world_heroes_tier_2_trigger = yes } value = 2 }
+ else_if = { limit = { yongle_world_heroes_tier_1_trigger = yes } value = 1 }
+}
+yongle_world_scholars_tier = {
+ value = 0
+ if = { limit = { yongle_world_scholars_tier_3_trigger = yes } value = 3 }
+ else_if = { limit = { yongle_world_scholars_tier_2_trigger = yes } value = 2 }
+ else_if = { limit = { yongle_world_scholars_tier_1_trigger = yes } value = 1 }
+}
+yongle_world_wonders_tier = {
+ value = 0
+ if = { limit = { yongle_world_wonders_tier_3_trigger = yes } value = 3 }
+ else_if = { limit = { yongle_world_wonders_tier_2_trigger = yes } value = 2 }
+ else_if = { limit = { yongle_world_wonders_tier_1_trigger = yes } value = 1 }
+}
+yongle_world_rebels_tier = {
+ value = 0
+ if = { limit = { yongle_world_rebels_tier_3_trigger = yes } value = 3 }
+ else_if = { limit = { yongle_world_rebels_tier_2_trigger = yes } value = 2 }
+ else_if = { limit = { yongle_world_rebels_tier_1_trigger = yes } value = 1 }
+}
+yongle_world_stewards_tier = {
+ value = 0
+ if = { limit = { yongle_world_stewards_tier_3_trigger = yes } value = 3 }
+ else_if = { limit = { yongle_world_stewards_tier_2_trigger = yes } value = 2 }
+ else_if = { limit = { yongle_world_stewards_tier_1_trigger = yes } value = 1 }
+}
+yongle_world_schemers_tier = {
+ value = 0
+ if = { limit = { yongle_world_schemers_tier_3_trigger = yes } value = 3 }
+ else_if = { limit = { yongle_world_schemers_tier_2_trigger = yes } value = 2 }
+ else_if = { limit = { yongle_world_schemers_tier_1_trigger = yes } value = 1 }
+}
+
+yongle_world_highest_ability = { value = diplomacy min = learning }
+yongle_world_ability_quality = {
+    value = 0
+    if = { limit = { yongle_world_highest_ability >= 40 } value = 5 }
+    else_if = { limit = { yongle_world_highest_ability >= 30 } value = 4 }
+    else_if = { limit = { yongle_world_highest_ability >= 25 } value = 3 }
+    else_if = { limit = { yongle_world_highest_ability >= 20 } value = 2 }
+    else_if = { limit = { yongle_world_highest_ability >= 15 } value = 1 }
+}
+yongle_world_martial_quality = {
+    value = 0
+    if = { limit = { martial >= 40 } value = 5 }
+    else_if = { limit = { martial >= 30 } value = 4 }
+    else_if = { limit = { martial >= 25 } value = 3 }
+    else_if = { limit = { martial >= 20 } value = 2 }
+    else_if = { limit = { martial >= 15 } value = 1 }
+}
+yongle_world_stewardship_quality = {
+    value = 0
+    if = { limit = { stewardship >= 40 } value = 5 }
+    else_if = { limit = { stewardship >= 30 } value = 4 }
+    else_if = { limit = { stewardship >= 25 } value = 3 }
+    else_if = { limit = { stewardship >= 20 } value = 2 }
+    else_if = { limit = { stewardship >= 15 } value = 1 }
+}
+yongle_world_intrigue_quality = {
+    value = 0
+    if = { limit = { intrigue >= 40 } value = 5 }
+    else_if = { limit = { intrigue >= 30 } value = 4 }
+    else_if = { limit = { intrigue >= 25 } value = 3 }
+    else_if = { limit = { intrigue >= 20 } value = 2 }
+    else_if = { limit = { intrigue >= 15 } value = 1 }
+}
+yongle_world_prowess_quality = {
+    value = 0
+    if = { limit = { prowess >= 60 } value = 5 }
+    else_if = { limit = { prowess >= 45 } value = 4 }
+    else_if = { limit = { prowess >= 35 } value = 3 }
+    else_if = { limit = { prowess >= 25 } value = 2 }
+    else_if = { limit = { prowess >= 15 } value = 1 }
+}
+
+yongle_world_combat_quality = { value = yongle_world_martial_quality min = yongle_world_prowess_quality }
+yongle_world_rebel_quality = { value = yongle_world_combat_quality }
+yongle_world_down_chance = {
+    value = 80
+    if = { limit = { scope:yongle_world_subject = { var:yongle_world_quality >= 5 } } value = 10 }
+    else_if = { limit = { scope:yongle_world_subject = { var:yongle_world_quality >= 4 } } value = 20 }
+    else_if = { limit = { scope:yongle_world_subject = { var:yongle_world_quality >= 3 } } value = 35 }
+    else_if = { limit = { scope:yongle_world_subject = { var:yongle_world_quality >= 2 } } value = 50 }
+    else_if = { limit = { scope:yongle_world_subject = { var:yongle_world_quality >= 1 } } value = 65 }
+}
+yongle_world_second_down_chance = {
+    value = 40
+    if = { limit = { scope:yongle_world_subject = { var:yongle_world_quality >= 5 } } value = 5 }
+    else_if = { limit = { scope:yongle_world_subject = { var:yongle_world_quality >= 4 } } value = 10 }
+    else_if = { limit = { scope:yongle_world_subject = { var:yongle_world_quality >= 3 } } value = 15 }
+    else_if = { limit = { scope:yongle_world_subject = { var:yongle_world_quality >= 2 } } value = 20 }
+    else_if = { limit = { scope:yongle_world_subject = { var:yongle_world_quality >= 1 } } value = 30 }
+}
+yongle_world_entry_prowess_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_entry_prowess } value = var:yongle_world_entry_prowess }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_entry_prowess } value = dead_var:yongle_world_entry_prowess }
+}
+yongle_world_category_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_category } value = var:yongle_world_category }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_category } value = dead_var:yongle_world_category }
+}
+yongle_world_tier_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_tier } value = var:yongle_world_tier }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_tier } value = dead_var:yongle_world_tier }
+}
+yongle_world_quality_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_quality } value = var:yongle_world_quality }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_quality } value = dead_var:yongle_world_quality }
+}
+yongle_world_total_units_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_total_units } value = var:yongle_world_total_units }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_total_units } value = dead_var:yongle_world_total_units }
+}
+yongle_world_reward_count_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_count } value = var:yongle_world_reward_count }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_count } value = dead_var:yongle_world_reward_count }
+}
+yongle_world_order_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_order } value = var:yongle_world_order }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_order } value = dead_var:yongle_world_order }
+}
+yongle_world_reward_wanghou_0_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_wanghou_0 } value = var:yongle_world_reward_wanghou_0 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_wanghou_0 } value = dead_var:yongle_world_reward_wanghou_0 }
+}
+yongle_world_reward_wanghou_1_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_wanghou_1 } value = var:yongle_world_reward_wanghou_1 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_wanghou_1 } value = dead_var:yongle_world_reward_wanghou_1 }
+}
+yongle_world_reward_wanghou_2_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_wanghou_2 } value = var:yongle_world_reward_wanghou_2 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_wanghou_2 } value = dead_var:yongle_world_reward_wanghou_2 }
+}
+yongle_world_reward_wanghou_3_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_wanghou_3 } value = var:yongle_world_reward_wanghou_3 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_wanghou_3 } value = dead_var:yongle_world_reward_wanghou_3 }
+}
+yongle_world_reward_wanghou_4_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_wanghou_4 } value = var:yongle_world_reward_wanghou_4 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_wanghou_4 } value = dead_var:yongle_world_reward_wanghou_4 }
+}
+yongle_world_reward_religion_0_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_religion_0 } value = var:yongle_world_reward_religion_0 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_religion_0 } value = dead_var:yongle_world_reward_religion_0 }
+}
+yongle_world_reward_religion_1_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_religion_1 } value = var:yongle_world_reward_religion_1 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_religion_1 } value = dead_var:yongle_world_reward_religion_1 }
+}
+yongle_world_reward_religion_2_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_religion_2 } value = var:yongle_world_reward_religion_2 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_religion_2 } value = dead_var:yongle_world_reward_religion_2 }
+}
+yongle_world_reward_religion_3_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_religion_3 } value = var:yongle_world_reward_religion_3 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_religion_3 } value = dead_var:yongle_world_reward_religion_3 }
+}
+yongle_world_reward_religion_4_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_religion_4 } value = var:yongle_world_reward_religion_4 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_religion_4 } value = dead_var:yongle_world_reward_religion_4 }
+}
+yongle_world_reward_heroes_0_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_heroes_0 } value = var:yongle_world_reward_heroes_0 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_heroes_0 } value = dead_var:yongle_world_reward_heroes_0 }
+}
+yongle_world_reward_heroes_1_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_heroes_1 } value = var:yongle_world_reward_heroes_1 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_heroes_1 } value = dead_var:yongle_world_reward_heroes_1 }
+}
+yongle_world_reward_heroes_2_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_heroes_2 } value = var:yongle_world_reward_heroes_2 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_heroes_2 } value = dead_var:yongle_world_reward_heroes_2 }
+}
+yongle_world_reward_heroes_3_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_heroes_3 } value = var:yongle_world_reward_heroes_3 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_heroes_3 } value = dead_var:yongle_world_reward_heroes_3 }
+}
+yongle_world_reward_heroes_4_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_heroes_4 } value = var:yongle_world_reward_heroes_4 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_heroes_4 } value = dead_var:yongle_world_reward_heroes_4 }
+}
+yongle_world_reward_scholars_0_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_scholars_0 } value = var:yongle_world_reward_scholars_0 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_scholars_0 } value = dead_var:yongle_world_reward_scholars_0 }
+}
+yongle_world_reward_scholars_1_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_scholars_1 } value = var:yongle_world_reward_scholars_1 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_scholars_1 } value = dead_var:yongle_world_reward_scholars_1 }
+}
+yongle_world_reward_scholars_2_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_scholars_2 } value = var:yongle_world_reward_scholars_2 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_scholars_2 } value = dead_var:yongle_world_reward_scholars_2 }
+}
+yongle_world_reward_scholars_3_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_scholars_3 } value = var:yongle_world_reward_scholars_3 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_scholars_3 } value = dead_var:yongle_world_reward_scholars_3 }
+}
+yongle_world_reward_scholars_4_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_scholars_4 } value = var:yongle_world_reward_scholars_4 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_scholars_4 } value = dead_var:yongle_world_reward_scholars_4 }
+}
+yongle_world_reward_wonders_0_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_wonders_0 } value = var:yongle_world_reward_wonders_0 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_wonders_0 } value = dead_var:yongle_world_reward_wonders_0 }
+}
+yongle_world_reward_wonders_1_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_wonders_1 } value = var:yongle_world_reward_wonders_1 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_wonders_1 } value = dead_var:yongle_world_reward_wonders_1 }
+}
+yongle_world_reward_wonders_2_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_wonders_2 } value = var:yongle_world_reward_wonders_2 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_wonders_2 } value = dead_var:yongle_world_reward_wonders_2 }
+}
+yongle_world_reward_wonders_3_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_wonders_3 } value = var:yongle_world_reward_wonders_3 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_wonders_3 } value = dead_var:yongle_world_reward_wonders_3 }
+}
+yongle_world_reward_wonders_4_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_wonders_4 } value = var:yongle_world_reward_wonders_4 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_wonders_4 } value = dead_var:yongle_world_reward_wonders_4 }
+}
+yongle_world_reward_rebels_0_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_rebels_0 } value = var:yongle_world_reward_rebels_0 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_rebels_0 } value = dead_var:yongle_world_reward_rebels_0 }
+}
+yongle_world_reward_rebels_1_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_rebels_1 } value = var:yongle_world_reward_rebels_1 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_rebels_1 } value = dead_var:yongle_world_reward_rebels_1 }
+}
+yongle_world_reward_rebels_2_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_rebels_2 } value = var:yongle_world_reward_rebels_2 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_rebels_2 } value = dead_var:yongle_world_reward_rebels_2 }
+}
+yongle_world_reward_rebels_3_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_rebels_3 } value = var:yongle_world_reward_rebels_3 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_rebels_3 } value = dead_var:yongle_world_reward_rebels_3 }
+}
+yongle_world_reward_rebels_4_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_rebels_4 } value = var:yongle_world_reward_rebels_4 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_rebels_4 } value = dead_var:yongle_world_reward_rebels_4 }
+}
+yongle_world_reward_stewards_0_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_stewards_0 } value = var:yongle_world_reward_stewards_0 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_stewards_0 } value = dead_var:yongle_world_reward_stewards_0 }
+}
+yongle_world_reward_stewards_1_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_stewards_1 } value = var:yongle_world_reward_stewards_1 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_stewards_1 } value = dead_var:yongle_world_reward_stewards_1 }
+}
+yongle_world_reward_stewards_2_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_stewards_2 } value = var:yongle_world_reward_stewards_2 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_stewards_2 } value = dead_var:yongle_world_reward_stewards_2 }
+}
+yongle_world_reward_stewards_3_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_stewards_3 } value = var:yongle_world_reward_stewards_3 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_stewards_3 } value = dead_var:yongle_world_reward_stewards_3 }
+}
+yongle_world_reward_stewards_4_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_stewards_4 } value = var:yongle_world_reward_stewards_4 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_stewards_4 } value = dead_var:yongle_world_reward_stewards_4 }
+}
+yongle_world_reward_stewards_5_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_stewards_5 } value = var:yongle_world_reward_stewards_5 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_stewards_5 } value = dead_var:yongle_world_reward_stewards_5 }
+}
+yongle_world_reward_stewards_6_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_stewards_6 } value = var:yongle_world_reward_stewards_6 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_stewards_6 } value = dead_var:yongle_world_reward_stewards_6 }
+}
+yongle_world_reward_schemers_0_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_schemers_0 } value = var:yongle_world_reward_schemers_0 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_schemers_0 } value = dead_var:yongle_world_reward_schemers_0 }
+}
+yongle_world_reward_schemers_1_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_schemers_1 } value = var:yongle_world_reward_schemers_1 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_schemers_1 } value = dead_var:yongle_world_reward_schemers_1 }
+}
+yongle_world_reward_schemers_2_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_schemers_2 } value = var:yongle_world_reward_schemers_2 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_schemers_2 } value = dead_var:yongle_world_reward_schemers_2 }
+}
+yongle_world_reward_schemers_3_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_schemers_3 } value = var:yongle_world_reward_schemers_3 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_schemers_3 } value = dead_var:yongle_world_reward_schemers_3 }
+}
+yongle_world_reward_schemers_4_recorded = {
+    value = 0
+    if = { limit = { is_alive = yes has_variable = yongle_world_reward_schemers_4 } value = var:yongle_world_reward_schemers_4 }
+    else_if = { limit = { is_alive = no has_dead_character_variable = yongle_world_reward_schemers_4 } value = dead_var:yongle_world_reward_schemers_4 }
+}
+yongle_world_person_wanghou_0_display = { value = yongle_world_reward_wanghou_0_recorded multiply = 0.02 }
+yongle_world_total_wanghou_0_display = { value = var:yongle_world_score_wanghou_0 multiply = 0.02 }
+yongle_world_wanghou_0_bit_0 = { value = var:yongle_world_score_wanghou_0 divide = 1 floor = yes modulo = 2 }
+yongle_world_wanghou_0_bit_1 = { value = var:yongle_world_score_wanghou_0 divide = 2 floor = yes modulo = 2 }
+yongle_world_wanghou_0_bit_2 = { value = var:yongle_world_score_wanghou_0 divide = 4 floor = yes modulo = 2 }
+yongle_world_wanghou_0_bit_3 = { value = var:yongle_world_score_wanghou_0 divide = 8 floor = yes modulo = 2 }
+yongle_world_wanghou_0_bit_4 = { value = var:yongle_world_score_wanghou_0 divide = 16 floor = yes modulo = 2 }
+yongle_world_wanghou_0_bit_5 = { value = var:yongle_world_score_wanghou_0 divide = 32 floor = yes modulo = 2 }
+yongle_world_wanghou_0_bit_6 = { value = var:yongle_world_score_wanghou_0 divide = 64 floor = yes modulo = 2 }
+yongle_world_wanghou_0_bit_7 = { value = var:yongle_world_score_wanghou_0 divide = 128 floor = yes modulo = 2 }
+yongle_world_wanghou_0_bit_8 = { value = var:yongle_world_score_wanghou_0 divide = 256 floor = yes modulo = 2 }
+yongle_world_wanghou_0_bit_9 = { value = var:yongle_world_score_wanghou_0 divide = 512 floor = yes modulo = 2 }
+yongle_world_wanghou_0_bit_10 = { value = var:yongle_world_score_wanghou_0 divide = 1024 floor = yes modulo = 2 }
+yongle_world_wanghou_0_bit_11 = { value = var:yongle_world_score_wanghou_0 divide = 2048 floor = yes modulo = 2 }
+yongle_world_wanghou_0_bit_12 = { value = var:yongle_world_score_wanghou_0 divide = 4096 floor = yes modulo = 2 }
+yongle_world_wanghou_0_bit_13 = { value = var:yongle_world_score_wanghou_0 divide = 8192 floor = yes modulo = 2 }
+yongle_world_wanghou_0_bit_14 = { value = var:yongle_world_score_wanghou_0 divide = 16384 floor = yes modulo = 2 }
+yongle_world_wanghou_0_bit_15 = { value = var:yongle_world_score_wanghou_0 divide = 32768 floor = yes modulo = 2 }
+yongle_world_wanghou_0_bit_16 = { value = var:yongle_world_score_wanghou_0 divide = 65536 floor = yes modulo = 2 }
+yongle_world_wanghou_0_bit_17 = { value = var:yongle_world_score_wanghou_0 divide = 131072 floor = yes modulo = 2 }
+yongle_world_wanghou_0_bit_18 = { value = var:yongle_world_score_wanghou_0 divide = 262144 floor = yes modulo = 2 }
+yongle_world_wanghou_0_bit_19 = { value = var:yongle_world_score_wanghou_0 divide = 524288 floor = yes modulo = 2 }
+yongle_world_wanghou_0_bit_20 = { value = var:yongle_world_score_wanghou_0 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_wanghou_0_bit_21 = { value = var:yongle_world_score_wanghou_0 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_wanghou_0_bit_22 = { value = var:yongle_world_score_wanghou_0 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_wanghou_0_bit_23 = { value = var:yongle_world_score_wanghou_0 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_wanghou_1_display = { value = yongle_world_reward_wanghou_1_recorded multiply = 0.02 }
+yongle_world_total_wanghou_1_display = { value = var:yongle_world_score_wanghou_1 multiply = 0.02 }
+yongle_world_wanghou_1_bit_0 = { value = var:yongle_world_score_wanghou_1 divide = 1 floor = yes modulo = 2 }
+yongle_world_wanghou_1_bit_1 = { value = var:yongle_world_score_wanghou_1 divide = 2 floor = yes modulo = 2 }
+yongle_world_wanghou_1_bit_2 = { value = var:yongle_world_score_wanghou_1 divide = 4 floor = yes modulo = 2 }
+yongle_world_wanghou_1_bit_3 = { value = var:yongle_world_score_wanghou_1 divide = 8 floor = yes modulo = 2 }
+yongle_world_wanghou_1_bit_4 = { value = var:yongle_world_score_wanghou_1 divide = 16 floor = yes modulo = 2 }
+yongle_world_wanghou_1_bit_5 = { value = var:yongle_world_score_wanghou_1 divide = 32 floor = yes modulo = 2 }
+yongle_world_wanghou_1_bit_6 = { value = var:yongle_world_score_wanghou_1 divide = 64 floor = yes modulo = 2 }
+yongle_world_wanghou_1_bit_7 = { value = var:yongle_world_score_wanghou_1 divide = 128 floor = yes modulo = 2 }
+yongle_world_wanghou_1_bit_8 = { value = var:yongle_world_score_wanghou_1 divide = 256 floor = yes modulo = 2 }
+yongle_world_wanghou_1_bit_9 = { value = var:yongle_world_score_wanghou_1 divide = 512 floor = yes modulo = 2 }
+yongle_world_wanghou_1_bit_10 = { value = var:yongle_world_score_wanghou_1 divide = 1024 floor = yes modulo = 2 }
+yongle_world_wanghou_1_bit_11 = { value = var:yongle_world_score_wanghou_1 divide = 2048 floor = yes modulo = 2 }
+yongle_world_wanghou_1_bit_12 = { value = var:yongle_world_score_wanghou_1 divide = 4096 floor = yes modulo = 2 }
+yongle_world_wanghou_1_bit_13 = { value = var:yongle_world_score_wanghou_1 divide = 8192 floor = yes modulo = 2 }
+yongle_world_wanghou_1_bit_14 = { value = var:yongle_world_score_wanghou_1 divide = 16384 floor = yes modulo = 2 }
+yongle_world_wanghou_1_bit_15 = { value = var:yongle_world_score_wanghou_1 divide = 32768 floor = yes modulo = 2 }
+yongle_world_wanghou_1_bit_16 = { value = var:yongle_world_score_wanghou_1 divide = 65536 floor = yes modulo = 2 }
+yongle_world_wanghou_1_bit_17 = { value = var:yongle_world_score_wanghou_1 divide = 131072 floor = yes modulo = 2 }
+yongle_world_wanghou_1_bit_18 = { value = var:yongle_world_score_wanghou_1 divide = 262144 floor = yes modulo = 2 }
+yongle_world_wanghou_1_bit_19 = { value = var:yongle_world_score_wanghou_1 divide = 524288 floor = yes modulo = 2 }
+yongle_world_wanghou_1_bit_20 = { value = var:yongle_world_score_wanghou_1 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_wanghou_1_bit_21 = { value = var:yongle_world_score_wanghou_1 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_wanghou_1_bit_22 = { value = var:yongle_world_score_wanghou_1 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_wanghou_1_bit_23 = { value = var:yongle_world_score_wanghou_1 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_wanghou_2_display = { value = yongle_world_reward_wanghou_2_recorded multiply = 0.02 }
+yongle_world_total_wanghou_2_display = { value = var:yongle_world_score_wanghou_2 multiply = 0.02 }
+yongle_world_wanghou_2_bit_0 = { value = var:yongle_world_score_wanghou_2 divide = 1 floor = yes modulo = 2 }
+yongle_world_wanghou_2_bit_1 = { value = var:yongle_world_score_wanghou_2 divide = 2 floor = yes modulo = 2 }
+yongle_world_wanghou_2_bit_2 = { value = var:yongle_world_score_wanghou_2 divide = 4 floor = yes modulo = 2 }
+yongle_world_wanghou_2_bit_3 = { value = var:yongle_world_score_wanghou_2 divide = 8 floor = yes modulo = 2 }
+yongle_world_wanghou_2_bit_4 = { value = var:yongle_world_score_wanghou_2 divide = 16 floor = yes modulo = 2 }
+yongle_world_wanghou_2_bit_5 = { value = var:yongle_world_score_wanghou_2 divide = 32 floor = yes modulo = 2 }
+yongle_world_wanghou_2_bit_6 = { value = var:yongle_world_score_wanghou_2 divide = 64 floor = yes modulo = 2 }
+yongle_world_wanghou_2_bit_7 = { value = var:yongle_world_score_wanghou_2 divide = 128 floor = yes modulo = 2 }
+yongle_world_wanghou_2_bit_8 = { value = var:yongle_world_score_wanghou_2 divide = 256 floor = yes modulo = 2 }
+yongle_world_wanghou_2_bit_9 = { value = var:yongle_world_score_wanghou_2 divide = 512 floor = yes modulo = 2 }
+yongle_world_wanghou_2_bit_10 = { value = var:yongle_world_score_wanghou_2 divide = 1024 floor = yes modulo = 2 }
+yongle_world_wanghou_2_bit_11 = { value = var:yongle_world_score_wanghou_2 divide = 2048 floor = yes modulo = 2 }
+yongle_world_wanghou_2_bit_12 = { value = var:yongle_world_score_wanghou_2 divide = 4096 floor = yes modulo = 2 }
+yongle_world_wanghou_2_bit_13 = { value = var:yongle_world_score_wanghou_2 divide = 8192 floor = yes modulo = 2 }
+yongle_world_wanghou_2_bit_14 = { value = var:yongle_world_score_wanghou_2 divide = 16384 floor = yes modulo = 2 }
+yongle_world_wanghou_2_bit_15 = { value = var:yongle_world_score_wanghou_2 divide = 32768 floor = yes modulo = 2 }
+yongle_world_wanghou_2_bit_16 = { value = var:yongle_world_score_wanghou_2 divide = 65536 floor = yes modulo = 2 }
+yongle_world_wanghou_2_bit_17 = { value = var:yongle_world_score_wanghou_2 divide = 131072 floor = yes modulo = 2 }
+yongle_world_wanghou_2_bit_18 = { value = var:yongle_world_score_wanghou_2 divide = 262144 floor = yes modulo = 2 }
+yongle_world_wanghou_2_bit_19 = { value = var:yongle_world_score_wanghou_2 divide = 524288 floor = yes modulo = 2 }
+yongle_world_wanghou_2_bit_20 = { value = var:yongle_world_score_wanghou_2 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_wanghou_2_bit_21 = { value = var:yongle_world_score_wanghou_2 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_wanghou_2_bit_22 = { value = var:yongle_world_score_wanghou_2 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_wanghou_2_bit_23 = { value = var:yongle_world_score_wanghou_2 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_wanghou_3_display = { value = yongle_world_reward_wanghou_3_recorded multiply = 0.02 }
+yongle_world_total_wanghou_3_display = { value = var:yongle_world_score_wanghou_3 multiply = 0.02 }
+yongle_world_wanghou_3_bit_0 = { value = var:yongle_world_score_wanghou_3 divide = 1 floor = yes modulo = 2 }
+yongle_world_wanghou_3_bit_1 = { value = var:yongle_world_score_wanghou_3 divide = 2 floor = yes modulo = 2 }
+yongle_world_wanghou_3_bit_2 = { value = var:yongle_world_score_wanghou_3 divide = 4 floor = yes modulo = 2 }
+yongle_world_wanghou_3_bit_3 = { value = var:yongle_world_score_wanghou_3 divide = 8 floor = yes modulo = 2 }
+yongle_world_wanghou_3_bit_4 = { value = var:yongle_world_score_wanghou_3 divide = 16 floor = yes modulo = 2 }
+yongle_world_wanghou_3_bit_5 = { value = var:yongle_world_score_wanghou_3 divide = 32 floor = yes modulo = 2 }
+yongle_world_wanghou_3_bit_6 = { value = var:yongle_world_score_wanghou_3 divide = 64 floor = yes modulo = 2 }
+yongle_world_wanghou_3_bit_7 = { value = var:yongle_world_score_wanghou_3 divide = 128 floor = yes modulo = 2 }
+yongle_world_wanghou_3_bit_8 = { value = var:yongle_world_score_wanghou_3 divide = 256 floor = yes modulo = 2 }
+yongle_world_wanghou_3_bit_9 = { value = var:yongle_world_score_wanghou_3 divide = 512 floor = yes modulo = 2 }
+yongle_world_wanghou_3_bit_10 = { value = var:yongle_world_score_wanghou_3 divide = 1024 floor = yes modulo = 2 }
+yongle_world_wanghou_3_bit_11 = { value = var:yongle_world_score_wanghou_3 divide = 2048 floor = yes modulo = 2 }
+yongle_world_wanghou_3_bit_12 = { value = var:yongle_world_score_wanghou_3 divide = 4096 floor = yes modulo = 2 }
+yongle_world_wanghou_3_bit_13 = { value = var:yongle_world_score_wanghou_3 divide = 8192 floor = yes modulo = 2 }
+yongle_world_wanghou_3_bit_14 = { value = var:yongle_world_score_wanghou_3 divide = 16384 floor = yes modulo = 2 }
+yongle_world_wanghou_3_bit_15 = { value = var:yongle_world_score_wanghou_3 divide = 32768 floor = yes modulo = 2 }
+yongle_world_wanghou_3_bit_16 = { value = var:yongle_world_score_wanghou_3 divide = 65536 floor = yes modulo = 2 }
+yongle_world_wanghou_3_bit_17 = { value = var:yongle_world_score_wanghou_3 divide = 131072 floor = yes modulo = 2 }
+yongle_world_wanghou_3_bit_18 = { value = var:yongle_world_score_wanghou_3 divide = 262144 floor = yes modulo = 2 }
+yongle_world_wanghou_3_bit_19 = { value = var:yongle_world_score_wanghou_3 divide = 524288 floor = yes modulo = 2 }
+yongle_world_wanghou_3_bit_20 = { value = var:yongle_world_score_wanghou_3 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_wanghou_3_bit_21 = { value = var:yongle_world_score_wanghou_3 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_wanghou_3_bit_22 = { value = var:yongle_world_score_wanghou_3 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_wanghou_3_bit_23 = { value = var:yongle_world_score_wanghou_3 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_wanghou_4_display = { value = yongle_world_reward_wanghou_4_recorded multiply = 0.02 }
+yongle_world_total_wanghou_4_display = { value = var:yongle_world_score_wanghou_4 multiply = 0.02 }
+yongle_world_wanghou_4_bit_0 = { value = var:yongle_world_score_wanghou_4 divide = 1 floor = yes modulo = 2 }
+yongle_world_wanghou_4_bit_1 = { value = var:yongle_world_score_wanghou_4 divide = 2 floor = yes modulo = 2 }
+yongle_world_wanghou_4_bit_2 = { value = var:yongle_world_score_wanghou_4 divide = 4 floor = yes modulo = 2 }
+yongle_world_wanghou_4_bit_3 = { value = var:yongle_world_score_wanghou_4 divide = 8 floor = yes modulo = 2 }
+yongle_world_wanghou_4_bit_4 = { value = var:yongle_world_score_wanghou_4 divide = 16 floor = yes modulo = 2 }
+yongle_world_wanghou_4_bit_5 = { value = var:yongle_world_score_wanghou_4 divide = 32 floor = yes modulo = 2 }
+yongle_world_wanghou_4_bit_6 = { value = var:yongle_world_score_wanghou_4 divide = 64 floor = yes modulo = 2 }
+yongle_world_wanghou_4_bit_7 = { value = var:yongle_world_score_wanghou_4 divide = 128 floor = yes modulo = 2 }
+yongle_world_wanghou_4_bit_8 = { value = var:yongle_world_score_wanghou_4 divide = 256 floor = yes modulo = 2 }
+yongle_world_wanghou_4_bit_9 = { value = var:yongle_world_score_wanghou_4 divide = 512 floor = yes modulo = 2 }
+yongle_world_wanghou_4_bit_10 = { value = var:yongle_world_score_wanghou_4 divide = 1024 floor = yes modulo = 2 }
+yongle_world_wanghou_4_bit_11 = { value = var:yongle_world_score_wanghou_4 divide = 2048 floor = yes modulo = 2 }
+yongle_world_wanghou_4_bit_12 = { value = var:yongle_world_score_wanghou_4 divide = 4096 floor = yes modulo = 2 }
+yongle_world_wanghou_4_bit_13 = { value = var:yongle_world_score_wanghou_4 divide = 8192 floor = yes modulo = 2 }
+yongle_world_wanghou_4_bit_14 = { value = var:yongle_world_score_wanghou_4 divide = 16384 floor = yes modulo = 2 }
+yongle_world_wanghou_4_bit_15 = { value = var:yongle_world_score_wanghou_4 divide = 32768 floor = yes modulo = 2 }
+yongle_world_wanghou_4_bit_16 = { value = var:yongle_world_score_wanghou_4 divide = 65536 floor = yes modulo = 2 }
+yongle_world_wanghou_4_bit_17 = { value = var:yongle_world_score_wanghou_4 divide = 131072 floor = yes modulo = 2 }
+yongle_world_wanghou_4_bit_18 = { value = var:yongle_world_score_wanghou_4 divide = 262144 floor = yes modulo = 2 }
+yongle_world_wanghou_4_bit_19 = { value = var:yongle_world_score_wanghou_4 divide = 524288 floor = yes modulo = 2 }
+yongle_world_wanghou_4_bit_20 = { value = var:yongle_world_score_wanghou_4 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_wanghou_4_bit_21 = { value = var:yongle_world_score_wanghou_4 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_wanghou_4_bit_22 = { value = var:yongle_world_score_wanghou_4 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_wanghou_4_bit_23 = { value = var:yongle_world_score_wanghou_4 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_religion_0_display = { value = yongle_world_reward_religion_0_recorded multiply = 0.02 }
+yongle_world_total_religion_0_display = { value = var:yongle_world_score_religion_0 multiply = 0.02 }
+yongle_world_religion_0_bit_0 = { value = var:yongle_world_score_religion_0 divide = 1 floor = yes modulo = 2 }
+yongle_world_religion_0_bit_1 = { value = var:yongle_world_score_religion_0 divide = 2 floor = yes modulo = 2 }
+yongle_world_religion_0_bit_2 = { value = var:yongle_world_score_religion_0 divide = 4 floor = yes modulo = 2 }
+yongle_world_religion_0_bit_3 = { value = var:yongle_world_score_religion_0 divide = 8 floor = yes modulo = 2 }
+yongle_world_religion_0_bit_4 = { value = var:yongle_world_score_religion_0 divide = 16 floor = yes modulo = 2 }
+yongle_world_religion_0_bit_5 = { value = var:yongle_world_score_religion_0 divide = 32 floor = yes modulo = 2 }
+yongle_world_religion_0_bit_6 = { value = var:yongle_world_score_religion_0 divide = 64 floor = yes modulo = 2 }
+yongle_world_religion_0_bit_7 = { value = var:yongle_world_score_religion_0 divide = 128 floor = yes modulo = 2 }
+yongle_world_religion_0_bit_8 = { value = var:yongle_world_score_religion_0 divide = 256 floor = yes modulo = 2 }
+yongle_world_religion_0_bit_9 = { value = var:yongle_world_score_religion_0 divide = 512 floor = yes modulo = 2 }
+yongle_world_religion_0_bit_10 = { value = var:yongle_world_score_religion_0 divide = 1024 floor = yes modulo = 2 }
+yongle_world_religion_0_bit_11 = { value = var:yongle_world_score_religion_0 divide = 2048 floor = yes modulo = 2 }
+yongle_world_religion_0_bit_12 = { value = var:yongle_world_score_religion_0 divide = 4096 floor = yes modulo = 2 }
+yongle_world_religion_0_bit_13 = { value = var:yongle_world_score_religion_0 divide = 8192 floor = yes modulo = 2 }
+yongle_world_religion_0_bit_14 = { value = var:yongle_world_score_religion_0 divide = 16384 floor = yes modulo = 2 }
+yongle_world_religion_0_bit_15 = { value = var:yongle_world_score_religion_0 divide = 32768 floor = yes modulo = 2 }
+yongle_world_religion_0_bit_16 = { value = var:yongle_world_score_religion_0 divide = 65536 floor = yes modulo = 2 }
+yongle_world_religion_0_bit_17 = { value = var:yongle_world_score_religion_0 divide = 131072 floor = yes modulo = 2 }
+yongle_world_religion_0_bit_18 = { value = var:yongle_world_score_religion_0 divide = 262144 floor = yes modulo = 2 }
+yongle_world_religion_0_bit_19 = { value = var:yongle_world_score_religion_0 divide = 524288 floor = yes modulo = 2 }
+yongle_world_religion_0_bit_20 = { value = var:yongle_world_score_religion_0 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_religion_0_bit_21 = { value = var:yongle_world_score_religion_0 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_religion_0_bit_22 = { value = var:yongle_world_score_religion_0 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_religion_0_bit_23 = { value = var:yongle_world_score_religion_0 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_religion_1_display = { value = yongle_world_reward_religion_1_recorded multiply = 0.02 }
+yongle_world_total_religion_1_display = { value = var:yongle_world_score_religion_1 multiply = 0.02 }
+yongle_world_religion_1_bit_0 = { value = var:yongle_world_score_religion_1 divide = 1 floor = yes modulo = 2 }
+yongle_world_religion_1_bit_1 = { value = var:yongle_world_score_religion_1 divide = 2 floor = yes modulo = 2 }
+yongle_world_religion_1_bit_2 = { value = var:yongle_world_score_religion_1 divide = 4 floor = yes modulo = 2 }
+yongle_world_religion_1_bit_3 = { value = var:yongle_world_score_religion_1 divide = 8 floor = yes modulo = 2 }
+yongle_world_religion_1_bit_4 = { value = var:yongle_world_score_religion_1 divide = 16 floor = yes modulo = 2 }
+yongle_world_religion_1_bit_5 = { value = var:yongle_world_score_religion_1 divide = 32 floor = yes modulo = 2 }
+yongle_world_religion_1_bit_6 = { value = var:yongle_world_score_religion_1 divide = 64 floor = yes modulo = 2 }
+yongle_world_religion_1_bit_7 = { value = var:yongle_world_score_religion_1 divide = 128 floor = yes modulo = 2 }
+yongle_world_religion_1_bit_8 = { value = var:yongle_world_score_religion_1 divide = 256 floor = yes modulo = 2 }
+yongle_world_religion_1_bit_9 = { value = var:yongle_world_score_religion_1 divide = 512 floor = yes modulo = 2 }
+yongle_world_religion_1_bit_10 = { value = var:yongle_world_score_religion_1 divide = 1024 floor = yes modulo = 2 }
+yongle_world_religion_1_bit_11 = { value = var:yongle_world_score_religion_1 divide = 2048 floor = yes modulo = 2 }
+yongle_world_religion_1_bit_12 = { value = var:yongle_world_score_religion_1 divide = 4096 floor = yes modulo = 2 }
+yongle_world_religion_1_bit_13 = { value = var:yongle_world_score_religion_1 divide = 8192 floor = yes modulo = 2 }
+yongle_world_religion_1_bit_14 = { value = var:yongle_world_score_religion_1 divide = 16384 floor = yes modulo = 2 }
+yongle_world_religion_1_bit_15 = { value = var:yongle_world_score_religion_1 divide = 32768 floor = yes modulo = 2 }
+yongle_world_religion_1_bit_16 = { value = var:yongle_world_score_religion_1 divide = 65536 floor = yes modulo = 2 }
+yongle_world_religion_1_bit_17 = { value = var:yongle_world_score_religion_1 divide = 131072 floor = yes modulo = 2 }
+yongle_world_religion_1_bit_18 = { value = var:yongle_world_score_religion_1 divide = 262144 floor = yes modulo = 2 }
+yongle_world_religion_1_bit_19 = { value = var:yongle_world_score_religion_1 divide = 524288 floor = yes modulo = 2 }
+yongle_world_religion_1_bit_20 = { value = var:yongle_world_score_religion_1 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_religion_1_bit_21 = { value = var:yongle_world_score_religion_1 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_religion_1_bit_22 = { value = var:yongle_world_score_religion_1 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_religion_1_bit_23 = { value = var:yongle_world_score_religion_1 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_religion_2_display = { value = yongle_world_reward_religion_2_recorded multiply = 0.02 }
+yongle_world_total_religion_2_display = { value = var:yongle_world_score_religion_2 multiply = 0.02 }
+yongle_world_religion_2_bit_0 = { value = var:yongle_world_score_religion_2 divide = 1 floor = yes modulo = 2 }
+yongle_world_religion_2_bit_1 = { value = var:yongle_world_score_religion_2 divide = 2 floor = yes modulo = 2 }
+yongle_world_religion_2_bit_2 = { value = var:yongle_world_score_religion_2 divide = 4 floor = yes modulo = 2 }
+yongle_world_religion_2_bit_3 = { value = var:yongle_world_score_religion_2 divide = 8 floor = yes modulo = 2 }
+yongle_world_religion_2_bit_4 = { value = var:yongle_world_score_religion_2 divide = 16 floor = yes modulo = 2 }
+yongle_world_religion_2_bit_5 = { value = var:yongle_world_score_religion_2 divide = 32 floor = yes modulo = 2 }
+yongle_world_religion_2_bit_6 = { value = var:yongle_world_score_religion_2 divide = 64 floor = yes modulo = 2 }
+yongle_world_religion_2_bit_7 = { value = var:yongle_world_score_religion_2 divide = 128 floor = yes modulo = 2 }
+yongle_world_religion_2_bit_8 = { value = var:yongle_world_score_religion_2 divide = 256 floor = yes modulo = 2 }
+yongle_world_religion_2_bit_9 = { value = var:yongle_world_score_religion_2 divide = 512 floor = yes modulo = 2 }
+yongle_world_religion_2_bit_10 = { value = var:yongle_world_score_religion_2 divide = 1024 floor = yes modulo = 2 }
+yongle_world_religion_2_bit_11 = { value = var:yongle_world_score_religion_2 divide = 2048 floor = yes modulo = 2 }
+yongle_world_religion_2_bit_12 = { value = var:yongle_world_score_religion_2 divide = 4096 floor = yes modulo = 2 }
+yongle_world_religion_2_bit_13 = { value = var:yongle_world_score_religion_2 divide = 8192 floor = yes modulo = 2 }
+yongle_world_religion_2_bit_14 = { value = var:yongle_world_score_religion_2 divide = 16384 floor = yes modulo = 2 }
+yongle_world_religion_2_bit_15 = { value = var:yongle_world_score_religion_2 divide = 32768 floor = yes modulo = 2 }
+yongle_world_religion_2_bit_16 = { value = var:yongle_world_score_religion_2 divide = 65536 floor = yes modulo = 2 }
+yongle_world_religion_2_bit_17 = { value = var:yongle_world_score_religion_2 divide = 131072 floor = yes modulo = 2 }
+yongle_world_religion_2_bit_18 = { value = var:yongle_world_score_religion_2 divide = 262144 floor = yes modulo = 2 }
+yongle_world_religion_2_bit_19 = { value = var:yongle_world_score_religion_2 divide = 524288 floor = yes modulo = 2 }
+yongle_world_religion_2_bit_20 = { value = var:yongle_world_score_religion_2 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_religion_2_bit_21 = { value = var:yongle_world_score_religion_2 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_religion_2_bit_22 = { value = var:yongle_world_score_religion_2 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_religion_2_bit_23 = { value = var:yongle_world_score_religion_2 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_religion_3_display = { value = yongle_world_reward_religion_3_recorded multiply = 0.02 }
+yongle_world_total_religion_3_display = { value = var:yongle_world_score_religion_3 multiply = 0.02 }
+yongle_world_religion_3_bit_0 = { value = var:yongle_world_score_religion_3 divide = 1 floor = yes modulo = 2 }
+yongle_world_religion_3_bit_1 = { value = var:yongle_world_score_religion_3 divide = 2 floor = yes modulo = 2 }
+yongle_world_religion_3_bit_2 = { value = var:yongle_world_score_religion_3 divide = 4 floor = yes modulo = 2 }
+yongle_world_religion_3_bit_3 = { value = var:yongle_world_score_religion_3 divide = 8 floor = yes modulo = 2 }
+yongle_world_religion_3_bit_4 = { value = var:yongle_world_score_religion_3 divide = 16 floor = yes modulo = 2 }
+yongle_world_religion_3_bit_5 = { value = var:yongle_world_score_religion_3 divide = 32 floor = yes modulo = 2 }
+yongle_world_religion_3_bit_6 = { value = var:yongle_world_score_religion_3 divide = 64 floor = yes modulo = 2 }
+yongle_world_religion_3_bit_7 = { value = var:yongle_world_score_religion_3 divide = 128 floor = yes modulo = 2 }
+yongle_world_religion_3_bit_8 = { value = var:yongle_world_score_religion_3 divide = 256 floor = yes modulo = 2 }
+yongle_world_religion_3_bit_9 = { value = var:yongle_world_score_religion_3 divide = 512 floor = yes modulo = 2 }
+yongle_world_religion_3_bit_10 = { value = var:yongle_world_score_religion_3 divide = 1024 floor = yes modulo = 2 }
+yongle_world_religion_3_bit_11 = { value = var:yongle_world_score_religion_3 divide = 2048 floor = yes modulo = 2 }
+yongle_world_religion_3_bit_12 = { value = var:yongle_world_score_religion_3 divide = 4096 floor = yes modulo = 2 }
+yongle_world_religion_3_bit_13 = { value = var:yongle_world_score_religion_3 divide = 8192 floor = yes modulo = 2 }
+yongle_world_religion_3_bit_14 = { value = var:yongle_world_score_religion_3 divide = 16384 floor = yes modulo = 2 }
+yongle_world_religion_3_bit_15 = { value = var:yongle_world_score_religion_3 divide = 32768 floor = yes modulo = 2 }
+yongle_world_religion_3_bit_16 = { value = var:yongle_world_score_religion_3 divide = 65536 floor = yes modulo = 2 }
+yongle_world_religion_3_bit_17 = { value = var:yongle_world_score_religion_3 divide = 131072 floor = yes modulo = 2 }
+yongle_world_religion_3_bit_18 = { value = var:yongle_world_score_religion_3 divide = 262144 floor = yes modulo = 2 }
+yongle_world_religion_3_bit_19 = { value = var:yongle_world_score_religion_3 divide = 524288 floor = yes modulo = 2 }
+yongle_world_religion_3_bit_20 = { value = var:yongle_world_score_religion_3 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_religion_3_bit_21 = { value = var:yongle_world_score_religion_3 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_religion_3_bit_22 = { value = var:yongle_world_score_religion_3 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_religion_3_bit_23 = { value = var:yongle_world_score_religion_3 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_religion_4_display = { value = yongle_world_reward_religion_4_recorded multiply = 0.02 }
+yongle_world_total_religion_4_display = { value = var:yongle_world_score_religion_4 multiply = 0.02 }
+yongle_world_religion_4_bit_0 = { value = var:yongle_world_score_religion_4 divide = 1 floor = yes modulo = 2 }
+yongle_world_religion_4_bit_1 = { value = var:yongle_world_score_religion_4 divide = 2 floor = yes modulo = 2 }
+yongle_world_religion_4_bit_2 = { value = var:yongle_world_score_religion_4 divide = 4 floor = yes modulo = 2 }
+yongle_world_religion_4_bit_3 = { value = var:yongle_world_score_religion_4 divide = 8 floor = yes modulo = 2 }
+yongle_world_religion_4_bit_4 = { value = var:yongle_world_score_religion_4 divide = 16 floor = yes modulo = 2 }
+yongle_world_religion_4_bit_5 = { value = var:yongle_world_score_religion_4 divide = 32 floor = yes modulo = 2 }
+yongle_world_religion_4_bit_6 = { value = var:yongle_world_score_religion_4 divide = 64 floor = yes modulo = 2 }
+yongle_world_religion_4_bit_7 = { value = var:yongle_world_score_religion_4 divide = 128 floor = yes modulo = 2 }
+yongle_world_religion_4_bit_8 = { value = var:yongle_world_score_religion_4 divide = 256 floor = yes modulo = 2 }
+yongle_world_religion_4_bit_9 = { value = var:yongle_world_score_religion_4 divide = 512 floor = yes modulo = 2 }
+yongle_world_religion_4_bit_10 = { value = var:yongle_world_score_religion_4 divide = 1024 floor = yes modulo = 2 }
+yongle_world_religion_4_bit_11 = { value = var:yongle_world_score_religion_4 divide = 2048 floor = yes modulo = 2 }
+yongle_world_religion_4_bit_12 = { value = var:yongle_world_score_religion_4 divide = 4096 floor = yes modulo = 2 }
+yongle_world_religion_4_bit_13 = { value = var:yongle_world_score_religion_4 divide = 8192 floor = yes modulo = 2 }
+yongle_world_religion_4_bit_14 = { value = var:yongle_world_score_religion_4 divide = 16384 floor = yes modulo = 2 }
+yongle_world_religion_4_bit_15 = { value = var:yongle_world_score_religion_4 divide = 32768 floor = yes modulo = 2 }
+yongle_world_religion_4_bit_16 = { value = var:yongle_world_score_religion_4 divide = 65536 floor = yes modulo = 2 }
+yongle_world_religion_4_bit_17 = { value = var:yongle_world_score_religion_4 divide = 131072 floor = yes modulo = 2 }
+yongle_world_religion_4_bit_18 = { value = var:yongle_world_score_religion_4 divide = 262144 floor = yes modulo = 2 }
+yongle_world_religion_4_bit_19 = { value = var:yongle_world_score_religion_4 divide = 524288 floor = yes modulo = 2 }
+yongle_world_religion_4_bit_20 = { value = var:yongle_world_score_religion_4 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_religion_4_bit_21 = { value = var:yongle_world_score_religion_4 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_religion_4_bit_22 = { value = var:yongle_world_score_religion_4 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_religion_4_bit_23 = { value = var:yongle_world_score_religion_4 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_heroes_0_display = { value = yongle_world_reward_heroes_0_recorded multiply = 0.02 }
+yongle_world_total_heroes_0_display = { value = var:yongle_world_score_heroes_0 multiply = 0.02 }
+yongle_world_heroes_0_bit_0 = { value = var:yongle_world_score_heroes_0 divide = 1 floor = yes modulo = 2 }
+yongle_world_heroes_0_bit_1 = { value = var:yongle_world_score_heroes_0 divide = 2 floor = yes modulo = 2 }
+yongle_world_heroes_0_bit_2 = { value = var:yongle_world_score_heroes_0 divide = 4 floor = yes modulo = 2 }
+yongle_world_heroes_0_bit_3 = { value = var:yongle_world_score_heroes_0 divide = 8 floor = yes modulo = 2 }
+yongle_world_heroes_0_bit_4 = { value = var:yongle_world_score_heroes_0 divide = 16 floor = yes modulo = 2 }
+yongle_world_heroes_0_bit_5 = { value = var:yongle_world_score_heroes_0 divide = 32 floor = yes modulo = 2 }
+yongle_world_heroes_0_bit_6 = { value = var:yongle_world_score_heroes_0 divide = 64 floor = yes modulo = 2 }
+yongle_world_heroes_0_bit_7 = { value = var:yongle_world_score_heroes_0 divide = 128 floor = yes modulo = 2 }
+yongle_world_heroes_0_bit_8 = { value = var:yongle_world_score_heroes_0 divide = 256 floor = yes modulo = 2 }
+yongle_world_heroes_0_bit_9 = { value = var:yongle_world_score_heroes_0 divide = 512 floor = yes modulo = 2 }
+yongle_world_heroes_0_bit_10 = { value = var:yongle_world_score_heroes_0 divide = 1024 floor = yes modulo = 2 }
+yongle_world_heroes_0_bit_11 = { value = var:yongle_world_score_heroes_0 divide = 2048 floor = yes modulo = 2 }
+yongle_world_heroes_0_bit_12 = { value = var:yongle_world_score_heroes_0 divide = 4096 floor = yes modulo = 2 }
+yongle_world_heroes_0_bit_13 = { value = var:yongle_world_score_heroes_0 divide = 8192 floor = yes modulo = 2 }
+yongle_world_heroes_0_bit_14 = { value = var:yongle_world_score_heroes_0 divide = 16384 floor = yes modulo = 2 }
+yongle_world_heroes_0_bit_15 = { value = var:yongle_world_score_heroes_0 divide = 32768 floor = yes modulo = 2 }
+yongle_world_heroes_0_bit_16 = { value = var:yongle_world_score_heroes_0 divide = 65536 floor = yes modulo = 2 }
+yongle_world_heroes_0_bit_17 = { value = var:yongle_world_score_heroes_0 divide = 131072 floor = yes modulo = 2 }
+yongle_world_heroes_0_bit_18 = { value = var:yongle_world_score_heroes_0 divide = 262144 floor = yes modulo = 2 }
+yongle_world_heroes_0_bit_19 = { value = var:yongle_world_score_heroes_0 divide = 524288 floor = yes modulo = 2 }
+yongle_world_heroes_0_bit_20 = { value = var:yongle_world_score_heroes_0 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_heroes_0_bit_21 = { value = var:yongle_world_score_heroes_0 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_heroes_0_bit_22 = { value = var:yongle_world_score_heroes_0 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_heroes_0_bit_23 = { value = var:yongle_world_score_heroes_0 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_heroes_1_display = { value = yongle_world_reward_heroes_1_recorded multiply = 0.02 }
+yongle_world_total_heroes_1_display = { value = var:yongle_world_score_heroes_1 multiply = 0.02 }
+yongle_world_heroes_1_bit_0 = { value = var:yongle_world_score_heroes_1 divide = 1 floor = yes modulo = 2 }
+yongle_world_heroes_1_bit_1 = { value = var:yongle_world_score_heroes_1 divide = 2 floor = yes modulo = 2 }
+yongle_world_heroes_1_bit_2 = { value = var:yongle_world_score_heroes_1 divide = 4 floor = yes modulo = 2 }
+yongle_world_heroes_1_bit_3 = { value = var:yongle_world_score_heroes_1 divide = 8 floor = yes modulo = 2 }
+yongle_world_heroes_1_bit_4 = { value = var:yongle_world_score_heroes_1 divide = 16 floor = yes modulo = 2 }
+yongle_world_heroes_1_bit_5 = { value = var:yongle_world_score_heroes_1 divide = 32 floor = yes modulo = 2 }
+yongle_world_heroes_1_bit_6 = { value = var:yongle_world_score_heroes_1 divide = 64 floor = yes modulo = 2 }
+yongle_world_heroes_1_bit_7 = { value = var:yongle_world_score_heroes_1 divide = 128 floor = yes modulo = 2 }
+yongle_world_heroes_1_bit_8 = { value = var:yongle_world_score_heroes_1 divide = 256 floor = yes modulo = 2 }
+yongle_world_heroes_1_bit_9 = { value = var:yongle_world_score_heroes_1 divide = 512 floor = yes modulo = 2 }
+yongle_world_heroes_1_bit_10 = { value = var:yongle_world_score_heroes_1 divide = 1024 floor = yes modulo = 2 }
+yongle_world_heroes_1_bit_11 = { value = var:yongle_world_score_heroes_1 divide = 2048 floor = yes modulo = 2 }
+yongle_world_heroes_1_bit_12 = { value = var:yongle_world_score_heroes_1 divide = 4096 floor = yes modulo = 2 }
+yongle_world_heroes_1_bit_13 = { value = var:yongle_world_score_heroes_1 divide = 8192 floor = yes modulo = 2 }
+yongle_world_heroes_1_bit_14 = { value = var:yongle_world_score_heroes_1 divide = 16384 floor = yes modulo = 2 }
+yongle_world_heroes_1_bit_15 = { value = var:yongle_world_score_heroes_1 divide = 32768 floor = yes modulo = 2 }
+yongle_world_heroes_1_bit_16 = { value = var:yongle_world_score_heroes_1 divide = 65536 floor = yes modulo = 2 }
+yongle_world_heroes_1_bit_17 = { value = var:yongle_world_score_heroes_1 divide = 131072 floor = yes modulo = 2 }
+yongle_world_heroes_1_bit_18 = { value = var:yongle_world_score_heroes_1 divide = 262144 floor = yes modulo = 2 }
+yongle_world_heroes_1_bit_19 = { value = var:yongle_world_score_heroes_1 divide = 524288 floor = yes modulo = 2 }
+yongle_world_heroes_1_bit_20 = { value = var:yongle_world_score_heroes_1 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_heroes_1_bit_21 = { value = var:yongle_world_score_heroes_1 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_heroes_1_bit_22 = { value = var:yongle_world_score_heroes_1 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_heroes_1_bit_23 = { value = var:yongle_world_score_heroes_1 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_heroes_2_display = { value = yongle_world_reward_heroes_2_recorded multiply = 0.02 }
+yongle_world_total_heroes_2_display = { value = var:yongle_world_score_heroes_2 multiply = 0.02 }
+yongle_world_heroes_2_bit_0 = { value = var:yongle_world_score_heroes_2 divide = 1 floor = yes modulo = 2 }
+yongle_world_heroes_2_bit_1 = { value = var:yongle_world_score_heroes_2 divide = 2 floor = yes modulo = 2 }
+yongle_world_heroes_2_bit_2 = { value = var:yongle_world_score_heroes_2 divide = 4 floor = yes modulo = 2 }
+yongle_world_heroes_2_bit_3 = { value = var:yongle_world_score_heroes_2 divide = 8 floor = yes modulo = 2 }
+yongle_world_heroes_2_bit_4 = { value = var:yongle_world_score_heroes_2 divide = 16 floor = yes modulo = 2 }
+yongle_world_heroes_2_bit_5 = { value = var:yongle_world_score_heroes_2 divide = 32 floor = yes modulo = 2 }
+yongle_world_heroes_2_bit_6 = { value = var:yongle_world_score_heroes_2 divide = 64 floor = yes modulo = 2 }
+yongle_world_heroes_2_bit_7 = { value = var:yongle_world_score_heroes_2 divide = 128 floor = yes modulo = 2 }
+yongle_world_heroes_2_bit_8 = { value = var:yongle_world_score_heroes_2 divide = 256 floor = yes modulo = 2 }
+yongle_world_heroes_2_bit_9 = { value = var:yongle_world_score_heroes_2 divide = 512 floor = yes modulo = 2 }
+yongle_world_heroes_2_bit_10 = { value = var:yongle_world_score_heroes_2 divide = 1024 floor = yes modulo = 2 }
+yongle_world_heroes_2_bit_11 = { value = var:yongle_world_score_heroes_2 divide = 2048 floor = yes modulo = 2 }
+yongle_world_heroes_2_bit_12 = { value = var:yongle_world_score_heroes_2 divide = 4096 floor = yes modulo = 2 }
+yongle_world_heroes_2_bit_13 = { value = var:yongle_world_score_heroes_2 divide = 8192 floor = yes modulo = 2 }
+yongle_world_heroes_2_bit_14 = { value = var:yongle_world_score_heroes_2 divide = 16384 floor = yes modulo = 2 }
+yongle_world_heroes_2_bit_15 = { value = var:yongle_world_score_heroes_2 divide = 32768 floor = yes modulo = 2 }
+yongle_world_heroes_2_bit_16 = { value = var:yongle_world_score_heroes_2 divide = 65536 floor = yes modulo = 2 }
+yongle_world_heroes_2_bit_17 = { value = var:yongle_world_score_heroes_2 divide = 131072 floor = yes modulo = 2 }
+yongle_world_heroes_2_bit_18 = { value = var:yongle_world_score_heroes_2 divide = 262144 floor = yes modulo = 2 }
+yongle_world_heroes_2_bit_19 = { value = var:yongle_world_score_heroes_2 divide = 524288 floor = yes modulo = 2 }
+yongle_world_heroes_2_bit_20 = { value = var:yongle_world_score_heroes_2 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_heroes_2_bit_21 = { value = var:yongle_world_score_heroes_2 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_heroes_2_bit_22 = { value = var:yongle_world_score_heroes_2 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_heroes_2_bit_23 = { value = var:yongle_world_score_heroes_2 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_heroes_3_display = { value = yongle_world_reward_heroes_3_recorded multiply = 0.02 }
+yongle_world_total_heroes_3_display = { value = var:yongle_world_score_heroes_3 multiply = 0.02 }
+yongle_world_heroes_3_bit_0 = { value = var:yongle_world_score_heroes_3 divide = 1 floor = yes modulo = 2 }
+yongle_world_heroes_3_bit_1 = { value = var:yongle_world_score_heroes_3 divide = 2 floor = yes modulo = 2 }
+yongle_world_heroes_3_bit_2 = { value = var:yongle_world_score_heroes_3 divide = 4 floor = yes modulo = 2 }
+yongle_world_heroes_3_bit_3 = { value = var:yongle_world_score_heroes_3 divide = 8 floor = yes modulo = 2 }
+yongle_world_heroes_3_bit_4 = { value = var:yongle_world_score_heroes_3 divide = 16 floor = yes modulo = 2 }
+yongle_world_heroes_3_bit_5 = { value = var:yongle_world_score_heroes_3 divide = 32 floor = yes modulo = 2 }
+yongle_world_heroes_3_bit_6 = { value = var:yongle_world_score_heroes_3 divide = 64 floor = yes modulo = 2 }
+yongle_world_heroes_3_bit_7 = { value = var:yongle_world_score_heroes_3 divide = 128 floor = yes modulo = 2 }
+yongle_world_heroes_3_bit_8 = { value = var:yongle_world_score_heroes_3 divide = 256 floor = yes modulo = 2 }
+yongle_world_heroes_3_bit_9 = { value = var:yongle_world_score_heroes_3 divide = 512 floor = yes modulo = 2 }
+yongle_world_heroes_3_bit_10 = { value = var:yongle_world_score_heroes_3 divide = 1024 floor = yes modulo = 2 }
+yongle_world_heroes_3_bit_11 = { value = var:yongle_world_score_heroes_3 divide = 2048 floor = yes modulo = 2 }
+yongle_world_heroes_3_bit_12 = { value = var:yongle_world_score_heroes_3 divide = 4096 floor = yes modulo = 2 }
+yongle_world_heroes_3_bit_13 = { value = var:yongle_world_score_heroes_3 divide = 8192 floor = yes modulo = 2 }
+yongle_world_heroes_3_bit_14 = { value = var:yongle_world_score_heroes_3 divide = 16384 floor = yes modulo = 2 }
+yongle_world_heroes_3_bit_15 = { value = var:yongle_world_score_heroes_3 divide = 32768 floor = yes modulo = 2 }
+yongle_world_heroes_3_bit_16 = { value = var:yongle_world_score_heroes_3 divide = 65536 floor = yes modulo = 2 }
+yongle_world_heroes_3_bit_17 = { value = var:yongle_world_score_heroes_3 divide = 131072 floor = yes modulo = 2 }
+yongle_world_heroes_3_bit_18 = { value = var:yongle_world_score_heroes_3 divide = 262144 floor = yes modulo = 2 }
+yongle_world_heroes_3_bit_19 = { value = var:yongle_world_score_heroes_3 divide = 524288 floor = yes modulo = 2 }
+yongle_world_heroes_3_bit_20 = { value = var:yongle_world_score_heroes_3 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_heroes_3_bit_21 = { value = var:yongle_world_score_heroes_3 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_heroes_3_bit_22 = { value = var:yongle_world_score_heroes_3 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_heroes_3_bit_23 = { value = var:yongle_world_score_heroes_3 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_heroes_4_display = { value = yongle_world_reward_heroes_4_recorded multiply = 0.02 }
+yongle_world_total_heroes_4_display = { value = var:yongle_world_score_heroes_4 multiply = 0.02 }
+yongle_world_heroes_4_bit_0 = { value = var:yongle_world_score_heroes_4 divide = 1 floor = yes modulo = 2 }
+yongle_world_heroes_4_bit_1 = { value = var:yongle_world_score_heroes_4 divide = 2 floor = yes modulo = 2 }
+yongle_world_heroes_4_bit_2 = { value = var:yongle_world_score_heroes_4 divide = 4 floor = yes modulo = 2 }
+yongle_world_heroes_4_bit_3 = { value = var:yongle_world_score_heroes_4 divide = 8 floor = yes modulo = 2 }
+yongle_world_heroes_4_bit_4 = { value = var:yongle_world_score_heroes_4 divide = 16 floor = yes modulo = 2 }
+yongle_world_heroes_4_bit_5 = { value = var:yongle_world_score_heroes_4 divide = 32 floor = yes modulo = 2 }
+yongle_world_heroes_4_bit_6 = { value = var:yongle_world_score_heroes_4 divide = 64 floor = yes modulo = 2 }
+yongle_world_heroes_4_bit_7 = { value = var:yongle_world_score_heroes_4 divide = 128 floor = yes modulo = 2 }
+yongle_world_heroes_4_bit_8 = { value = var:yongle_world_score_heroes_4 divide = 256 floor = yes modulo = 2 }
+yongle_world_heroes_4_bit_9 = { value = var:yongle_world_score_heroes_4 divide = 512 floor = yes modulo = 2 }
+yongle_world_heroes_4_bit_10 = { value = var:yongle_world_score_heroes_4 divide = 1024 floor = yes modulo = 2 }
+yongle_world_heroes_4_bit_11 = { value = var:yongle_world_score_heroes_4 divide = 2048 floor = yes modulo = 2 }
+yongle_world_heroes_4_bit_12 = { value = var:yongle_world_score_heroes_4 divide = 4096 floor = yes modulo = 2 }
+yongle_world_heroes_4_bit_13 = { value = var:yongle_world_score_heroes_4 divide = 8192 floor = yes modulo = 2 }
+yongle_world_heroes_4_bit_14 = { value = var:yongle_world_score_heroes_4 divide = 16384 floor = yes modulo = 2 }
+yongle_world_heroes_4_bit_15 = { value = var:yongle_world_score_heroes_4 divide = 32768 floor = yes modulo = 2 }
+yongle_world_heroes_4_bit_16 = { value = var:yongle_world_score_heroes_4 divide = 65536 floor = yes modulo = 2 }
+yongle_world_heroes_4_bit_17 = { value = var:yongle_world_score_heroes_4 divide = 131072 floor = yes modulo = 2 }
+yongle_world_heroes_4_bit_18 = { value = var:yongle_world_score_heroes_4 divide = 262144 floor = yes modulo = 2 }
+yongle_world_heroes_4_bit_19 = { value = var:yongle_world_score_heroes_4 divide = 524288 floor = yes modulo = 2 }
+yongle_world_heroes_4_bit_20 = { value = var:yongle_world_score_heroes_4 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_heroes_4_bit_21 = { value = var:yongle_world_score_heroes_4 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_heroes_4_bit_22 = { value = var:yongle_world_score_heroes_4 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_heroes_4_bit_23 = { value = var:yongle_world_score_heroes_4 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_scholars_0_display = { value = yongle_world_reward_scholars_0_recorded multiply = 0.02 }
+yongle_world_total_scholars_0_display = { value = var:yongle_world_score_scholars_0 multiply = 0.02 }
+yongle_world_scholars_0_bit_0 = { value = var:yongle_world_score_scholars_0 divide = 1 floor = yes modulo = 2 }
+yongle_world_scholars_0_bit_1 = { value = var:yongle_world_score_scholars_0 divide = 2 floor = yes modulo = 2 }
+yongle_world_scholars_0_bit_2 = { value = var:yongle_world_score_scholars_0 divide = 4 floor = yes modulo = 2 }
+yongle_world_scholars_0_bit_3 = { value = var:yongle_world_score_scholars_0 divide = 8 floor = yes modulo = 2 }
+yongle_world_scholars_0_bit_4 = { value = var:yongle_world_score_scholars_0 divide = 16 floor = yes modulo = 2 }
+yongle_world_scholars_0_bit_5 = { value = var:yongle_world_score_scholars_0 divide = 32 floor = yes modulo = 2 }
+yongle_world_scholars_0_bit_6 = { value = var:yongle_world_score_scholars_0 divide = 64 floor = yes modulo = 2 }
+yongle_world_scholars_0_bit_7 = { value = var:yongle_world_score_scholars_0 divide = 128 floor = yes modulo = 2 }
+yongle_world_scholars_0_bit_8 = { value = var:yongle_world_score_scholars_0 divide = 256 floor = yes modulo = 2 }
+yongle_world_scholars_0_bit_9 = { value = var:yongle_world_score_scholars_0 divide = 512 floor = yes modulo = 2 }
+yongle_world_scholars_0_bit_10 = { value = var:yongle_world_score_scholars_0 divide = 1024 floor = yes modulo = 2 }
+yongle_world_scholars_0_bit_11 = { value = var:yongle_world_score_scholars_0 divide = 2048 floor = yes modulo = 2 }
+yongle_world_scholars_0_bit_12 = { value = var:yongle_world_score_scholars_0 divide = 4096 floor = yes modulo = 2 }
+yongle_world_scholars_0_bit_13 = { value = var:yongle_world_score_scholars_0 divide = 8192 floor = yes modulo = 2 }
+yongle_world_scholars_0_bit_14 = { value = var:yongle_world_score_scholars_0 divide = 16384 floor = yes modulo = 2 }
+yongle_world_scholars_0_bit_15 = { value = var:yongle_world_score_scholars_0 divide = 32768 floor = yes modulo = 2 }
+yongle_world_scholars_0_bit_16 = { value = var:yongle_world_score_scholars_0 divide = 65536 floor = yes modulo = 2 }
+yongle_world_scholars_0_bit_17 = { value = var:yongle_world_score_scholars_0 divide = 131072 floor = yes modulo = 2 }
+yongle_world_scholars_0_bit_18 = { value = var:yongle_world_score_scholars_0 divide = 262144 floor = yes modulo = 2 }
+yongle_world_scholars_0_bit_19 = { value = var:yongle_world_score_scholars_0 divide = 524288 floor = yes modulo = 2 }
+yongle_world_scholars_0_bit_20 = { value = var:yongle_world_score_scholars_0 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_scholars_0_bit_21 = { value = var:yongle_world_score_scholars_0 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_scholars_0_bit_22 = { value = var:yongle_world_score_scholars_0 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_scholars_0_bit_23 = { value = var:yongle_world_score_scholars_0 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_scholars_1_display = { value = yongle_world_reward_scholars_1_recorded multiply = 0.02 }
+yongle_world_total_scholars_1_display = { value = var:yongle_world_score_scholars_1 multiply = 0.02 }
+yongle_world_scholars_1_bit_0 = { value = var:yongle_world_score_scholars_1 divide = 1 floor = yes modulo = 2 }
+yongle_world_scholars_1_bit_1 = { value = var:yongle_world_score_scholars_1 divide = 2 floor = yes modulo = 2 }
+yongle_world_scholars_1_bit_2 = { value = var:yongle_world_score_scholars_1 divide = 4 floor = yes modulo = 2 }
+yongle_world_scholars_1_bit_3 = { value = var:yongle_world_score_scholars_1 divide = 8 floor = yes modulo = 2 }
+yongle_world_scholars_1_bit_4 = { value = var:yongle_world_score_scholars_1 divide = 16 floor = yes modulo = 2 }
+yongle_world_scholars_1_bit_5 = { value = var:yongle_world_score_scholars_1 divide = 32 floor = yes modulo = 2 }
+yongle_world_scholars_1_bit_6 = { value = var:yongle_world_score_scholars_1 divide = 64 floor = yes modulo = 2 }
+yongle_world_scholars_1_bit_7 = { value = var:yongle_world_score_scholars_1 divide = 128 floor = yes modulo = 2 }
+yongle_world_scholars_1_bit_8 = { value = var:yongle_world_score_scholars_1 divide = 256 floor = yes modulo = 2 }
+yongle_world_scholars_1_bit_9 = { value = var:yongle_world_score_scholars_1 divide = 512 floor = yes modulo = 2 }
+yongle_world_scholars_1_bit_10 = { value = var:yongle_world_score_scholars_1 divide = 1024 floor = yes modulo = 2 }
+yongle_world_scholars_1_bit_11 = { value = var:yongle_world_score_scholars_1 divide = 2048 floor = yes modulo = 2 }
+yongle_world_scholars_1_bit_12 = { value = var:yongle_world_score_scholars_1 divide = 4096 floor = yes modulo = 2 }
+yongle_world_scholars_1_bit_13 = { value = var:yongle_world_score_scholars_1 divide = 8192 floor = yes modulo = 2 }
+yongle_world_scholars_1_bit_14 = { value = var:yongle_world_score_scholars_1 divide = 16384 floor = yes modulo = 2 }
+yongle_world_scholars_1_bit_15 = { value = var:yongle_world_score_scholars_1 divide = 32768 floor = yes modulo = 2 }
+yongle_world_scholars_1_bit_16 = { value = var:yongle_world_score_scholars_1 divide = 65536 floor = yes modulo = 2 }
+yongle_world_scholars_1_bit_17 = { value = var:yongle_world_score_scholars_1 divide = 131072 floor = yes modulo = 2 }
+yongle_world_scholars_1_bit_18 = { value = var:yongle_world_score_scholars_1 divide = 262144 floor = yes modulo = 2 }
+yongle_world_scholars_1_bit_19 = { value = var:yongle_world_score_scholars_1 divide = 524288 floor = yes modulo = 2 }
+yongle_world_scholars_1_bit_20 = { value = var:yongle_world_score_scholars_1 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_scholars_1_bit_21 = { value = var:yongle_world_score_scholars_1 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_scholars_1_bit_22 = { value = var:yongle_world_score_scholars_1 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_scholars_1_bit_23 = { value = var:yongle_world_score_scholars_1 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_scholars_2_display = { value = yongle_world_reward_scholars_2_recorded multiply = 0.02 }
+yongle_world_total_scholars_2_display = { value = var:yongle_world_score_scholars_2 multiply = 0.02 }
+yongle_world_scholars_2_bit_0 = { value = var:yongle_world_score_scholars_2 divide = 1 floor = yes modulo = 2 }
+yongle_world_scholars_2_bit_1 = { value = var:yongle_world_score_scholars_2 divide = 2 floor = yes modulo = 2 }
+yongle_world_scholars_2_bit_2 = { value = var:yongle_world_score_scholars_2 divide = 4 floor = yes modulo = 2 }
+yongle_world_scholars_2_bit_3 = { value = var:yongle_world_score_scholars_2 divide = 8 floor = yes modulo = 2 }
+yongle_world_scholars_2_bit_4 = { value = var:yongle_world_score_scholars_2 divide = 16 floor = yes modulo = 2 }
+yongle_world_scholars_2_bit_5 = { value = var:yongle_world_score_scholars_2 divide = 32 floor = yes modulo = 2 }
+yongle_world_scholars_2_bit_6 = { value = var:yongle_world_score_scholars_2 divide = 64 floor = yes modulo = 2 }
+yongle_world_scholars_2_bit_7 = { value = var:yongle_world_score_scholars_2 divide = 128 floor = yes modulo = 2 }
+yongle_world_scholars_2_bit_8 = { value = var:yongle_world_score_scholars_2 divide = 256 floor = yes modulo = 2 }
+yongle_world_scholars_2_bit_9 = { value = var:yongle_world_score_scholars_2 divide = 512 floor = yes modulo = 2 }
+yongle_world_scholars_2_bit_10 = { value = var:yongle_world_score_scholars_2 divide = 1024 floor = yes modulo = 2 }
+yongle_world_scholars_2_bit_11 = { value = var:yongle_world_score_scholars_2 divide = 2048 floor = yes modulo = 2 }
+yongle_world_scholars_2_bit_12 = { value = var:yongle_world_score_scholars_2 divide = 4096 floor = yes modulo = 2 }
+yongle_world_scholars_2_bit_13 = { value = var:yongle_world_score_scholars_2 divide = 8192 floor = yes modulo = 2 }
+yongle_world_scholars_2_bit_14 = { value = var:yongle_world_score_scholars_2 divide = 16384 floor = yes modulo = 2 }
+yongle_world_scholars_2_bit_15 = { value = var:yongle_world_score_scholars_2 divide = 32768 floor = yes modulo = 2 }
+yongle_world_scholars_2_bit_16 = { value = var:yongle_world_score_scholars_2 divide = 65536 floor = yes modulo = 2 }
+yongle_world_scholars_2_bit_17 = { value = var:yongle_world_score_scholars_2 divide = 131072 floor = yes modulo = 2 }
+yongle_world_scholars_2_bit_18 = { value = var:yongle_world_score_scholars_2 divide = 262144 floor = yes modulo = 2 }
+yongle_world_scholars_2_bit_19 = { value = var:yongle_world_score_scholars_2 divide = 524288 floor = yes modulo = 2 }
+yongle_world_scholars_2_bit_20 = { value = var:yongle_world_score_scholars_2 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_scholars_2_bit_21 = { value = var:yongle_world_score_scholars_2 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_scholars_2_bit_22 = { value = var:yongle_world_score_scholars_2 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_scholars_2_bit_23 = { value = var:yongle_world_score_scholars_2 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_scholars_3_display = { value = yongle_world_reward_scholars_3_recorded multiply = 0.02 }
+yongle_world_total_scholars_3_display = { value = var:yongle_world_score_scholars_3 multiply = 0.02 }
+yongle_world_scholars_3_bit_0 = { value = var:yongle_world_score_scholars_3 divide = 1 floor = yes modulo = 2 }
+yongle_world_scholars_3_bit_1 = { value = var:yongle_world_score_scholars_3 divide = 2 floor = yes modulo = 2 }
+yongle_world_scholars_3_bit_2 = { value = var:yongle_world_score_scholars_3 divide = 4 floor = yes modulo = 2 }
+yongle_world_scholars_3_bit_3 = { value = var:yongle_world_score_scholars_3 divide = 8 floor = yes modulo = 2 }
+yongle_world_scholars_3_bit_4 = { value = var:yongle_world_score_scholars_3 divide = 16 floor = yes modulo = 2 }
+yongle_world_scholars_3_bit_5 = { value = var:yongle_world_score_scholars_3 divide = 32 floor = yes modulo = 2 }
+yongle_world_scholars_3_bit_6 = { value = var:yongle_world_score_scholars_3 divide = 64 floor = yes modulo = 2 }
+yongle_world_scholars_3_bit_7 = { value = var:yongle_world_score_scholars_3 divide = 128 floor = yes modulo = 2 }
+yongle_world_scholars_3_bit_8 = { value = var:yongle_world_score_scholars_3 divide = 256 floor = yes modulo = 2 }
+yongle_world_scholars_3_bit_9 = { value = var:yongle_world_score_scholars_3 divide = 512 floor = yes modulo = 2 }
+yongle_world_scholars_3_bit_10 = { value = var:yongle_world_score_scholars_3 divide = 1024 floor = yes modulo = 2 }
+yongle_world_scholars_3_bit_11 = { value = var:yongle_world_score_scholars_3 divide = 2048 floor = yes modulo = 2 }
+yongle_world_scholars_3_bit_12 = { value = var:yongle_world_score_scholars_3 divide = 4096 floor = yes modulo = 2 }
+yongle_world_scholars_3_bit_13 = { value = var:yongle_world_score_scholars_3 divide = 8192 floor = yes modulo = 2 }
+yongle_world_scholars_3_bit_14 = { value = var:yongle_world_score_scholars_3 divide = 16384 floor = yes modulo = 2 }
+yongle_world_scholars_3_bit_15 = { value = var:yongle_world_score_scholars_3 divide = 32768 floor = yes modulo = 2 }
+yongle_world_scholars_3_bit_16 = { value = var:yongle_world_score_scholars_3 divide = 65536 floor = yes modulo = 2 }
+yongle_world_scholars_3_bit_17 = { value = var:yongle_world_score_scholars_3 divide = 131072 floor = yes modulo = 2 }
+yongle_world_scholars_3_bit_18 = { value = var:yongle_world_score_scholars_3 divide = 262144 floor = yes modulo = 2 }
+yongle_world_scholars_3_bit_19 = { value = var:yongle_world_score_scholars_3 divide = 524288 floor = yes modulo = 2 }
+yongle_world_scholars_3_bit_20 = { value = var:yongle_world_score_scholars_3 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_scholars_3_bit_21 = { value = var:yongle_world_score_scholars_3 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_scholars_3_bit_22 = { value = var:yongle_world_score_scholars_3 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_scholars_3_bit_23 = { value = var:yongle_world_score_scholars_3 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_scholars_4_display = { value = yongle_world_reward_scholars_4_recorded multiply = 0.02 }
+yongle_world_total_scholars_4_display = { value = var:yongle_world_score_scholars_4 multiply = 0.02 }
+yongle_world_scholars_4_bit_0 = { value = var:yongle_world_score_scholars_4 divide = 1 floor = yes modulo = 2 }
+yongle_world_scholars_4_bit_1 = { value = var:yongle_world_score_scholars_4 divide = 2 floor = yes modulo = 2 }
+yongle_world_scholars_4_bit_2 = { value = var:yongle_world_score_scholars_4 divide = 4 floor = yes modulo = 2 }
+yongle_world_scholars_4_bit_3 = { value = var:yongle_world_score_scholars_4 divide = 8 floor = yes modulo = 2 }
+yongle_world_scholars_4_bit_4 = { value = var:yongle_world_score_scholars_4 divide = 16 floor = yes modulo = 2 }
+yongle_world_scholars_4_bit_5 = { value = var:yongle_world_score_scholars_4 divide = 32 floor = yes modulo = 2 }
+yongle_world_scholars_4_bit_6 = { value = var:yongle_world_score_scholars_4 divide = 64 floor = yes modulo = 2 }
+yongle_world_scholars_4_bit_7 = { value = var:yongle_world_score_scholars_4 divide = 128 floor = yes modulo = 2 }
+yongle_world_scholars_4_bit_8 = { value = var:yongle_world_score_scholars_4 divide = 256 floor = yes modulo = 2 }
+yongle_world_scholars_4_bit_9 = { value = var:yongle_world_score_scholars_4 divide = 512 floor = yes modulo = 2 }
+yongle_world_scholars_4_bit_10 = { value = var:yongle_world_score_scholars_4 divide = 1024 floor = yes modulo = 2 }
+yongle_world_scholars_4_bit_11 = { value = var:yongle_world_score_scholars_4 divide = 2048 floor = yes modulo = 2 }
+yongle_world_scholars_4_bit_12 = { value = var:yongle_world_score_scholars_4 divide = 4096 floor = yes modulo = 2 }
+yongle_world_scholars_4_bit_13 = { value = var:yongle_world_score_scholars_4 divide = 8192 floor = yes modulo = 2 }
+yongle_world_scholars_4_bit_14 = { value = var:yongle_world_score_scholars_4 divide = 16384 floor = yes modulo = 2 }
+yongle_world_scholars_4_bit_15 = { value = var:yongle_world_score_scholars_4 divide = 32768 floor = yes modulo = 2 }
+yongle_world_scholars_4_bit_16 = { value = var:yongle_world_score_scholars_4 divide = 65536 floor = yes modulo = 2 }
+yongle_world_scholars_4_bit_17 = { value = var:yongle_world_score_scholars_4 divide = 131072 floor = yes modulo = 2 }
+yongle_world_scholars_4_bit_18 = { value = var:yongle_world_score_scholars_4 divide = 262144 floor = yes modulo = 2 }
+yongle_world_scholars_4_bit_19 = { value = var:yongle_world_score_scholars_4 divide = 524288 floor = yes modulo = 2 }
+yongle_world_scholars_4_bit_20 = { value = var:yongle_world_score_scholars_4 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_scholars_4_bit_21 = { value = var:yongle_world_score_scholars_4 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_scholars_4_bit_22 = { value = var:yongle_world_score_scholars_4 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_scholars_4_bit_23 = { value = var:yongle_world_score_scholars_4 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_wonders_0_display = { value = yongle_world_reward_wonders_0_recorded multiply = 0.02 }
+yongle_world_total_wonders_0_display = { value = var:yongle_world_score_wonders_0 multiply = 0.02 }
+yongle_world_wonders_0_bit_0 = { value = var:yongle_world_score_wonders_0 divide = 1 floor = yes modulo = 2 }
+yongle_world_wonders_0_bit_1 = { value = var:yongle_world_score_wonders_0 divide = 2 floor = yes modulo = 2 }
+yongle_world_wonders_0_bit_2 = { value = var:yongle_world_score_wonders_0 divide = 4 floor = yes modulo = 2 }
+yongle_world_wonders_0_bit_3 = { value = var:yongle_world_score_wonders_0 divide = 8 floor = yes modulo = 2 }
+yongle_world_wonders_0_bit_4 = { value = var:yongle_world_score_wonders_0 divide = 16 floor = yes modulo = 2 }
+yongle_world_wonders_0_bit_5 = { value = var:yongle_world_score_wonders_0 divide = 32 floor = yes modulo = 2 }
+yongle_world_wonders_0_bit_6 = { value = var:yongle_world_score_wonders_0 divide = 64 floor = yes modulo = 2 }
+yongle_world_wonders_0_bit_7 = { value = var:yongle_world_score_wonders_0 divide = 128 floor = yes modulo = 2 }
+yongle_world_wonders_0_bit_8 = { value = var:yongle_world_score_wonders_0 divide = 256 floor = yes modulo = 2 }
+yongle_world_wonders_0_bit_9 = { value = var:yongle_world_score_wonders_0 divide = 512 floor = yes modulo = 2 }
+yongle_world_wonders_0_bit_10 = { value = var:yongle_world_score_wonders_0 divide = 1024 floor = yes modulo = 2 }
+yongle_world_wonders_0_bit_11 = { value = var:yongle_world_score_wonders_0 divide = 2048 floor = yes modulo = 2 }
+yongle_world_wonders_0_bit_12 = { value = var:yongle_world_score_wonders_0 divide = 4096 floor = yes modulo = 2 }
+yongle_world_wonders_0_bit_13 = { value = var:yongle_world_score_wonders_0 divide = 8192 floor = yes modulo = 2 }
+yongle_world_wonders_0_bit_14 = { value = var:yongle_world_score_wonders_0 divide = 16384 floor = yes modulo = 2 }
+yongle_world_wonders_0_bit_15 = { value = var:yongle_world_score_wonders_0 divide = 32768 floor = yes modulo = 2 }
+yongle_world_wonders_0_bit_16 = { value = var:yongle_world_score_wonders_0 divide = 65536 floor = yes modulo = 2 }
+yongle_world_wonders_0_bit_17 = { value = var:yongle_world_score_wonders_0 divide = 131072 floor = yes modulo = 2 }
+yongle_world_wonders_0_bit_18 = { value = var:yongle_world_score_wonders_0 divide = 262144 floor = yes modulo = 2 }
+yongle_world_wonders_0_bit_19 = { value = var:yongle_world_score_wonders_0 divide = 524288 floor = yes modulo = 2 }
+yongle_world_wonders_0_bit_20 = { value = var:yongle_world_score_wonders_0 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_wonders_0_bit_21 = { value = var:yongle_world_score_wonders_0 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_wonders_0_bit_22 = { value = var:yongle_world_score_wonders_0 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_wonders_0_bit_23 = { value = var:yongle_world_score_wonders_0 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_wonders_1_display = { value = yongle_world_reward_wonders_1_recorded multiply = 0.02 }
+yongle_world_total_wonders_1_display = { value = var:yongle_world_score_wonders_1 multiply = 0.02 }
+yongle_world_wonders_1_bit_0 = { value = var:yongle_world_score_wonders_1 divide = 1 floor = yes modulo = 2 }
+yongle_world_wonders_1_bit_1 = { value = var:yongle_world_score_wonders_1 divide = 2 floor = yes modulo = 2 }
+yongle_world_wonders_1_bit_2 = { value = var:yongle_world_score_wonders_1 divide = 4 floor = yes modulo = 2 }
+yongle_world_wonders_1_bit_3 = { value = var:yongle_world_score_wonders_1 divide = 8 floor = yes modulo = 2 }
+yongle_world_wonders_1_bit_4 = { value = var:yongle_world_score_wonders_1 divide = 16 floor = yes modulo = 2 }
+yongle_world_wonders_1_bit_5 = { value = var:yongle_world_score_wonders_1 divide = 32 floor = yes modulo = 2 }
+yongle_world_wonders_1_bit_6 = { value = var:yongle_world_score_wonders_1 divide = 64 floor = yes modulo = 2 }
+yongle_world_wonders_1_bit_7 = { value = var:yongle_world_score_wonders_1 divide = 128 floor = yes modulo = 2 }
+yongle_world_wonders_1_bit_8 = { value = var:yongle_world_score_wonders_1 divide = 256 floor = yes modulo = 2 }
+yongle_world_wonders_1_bit_9 = { value = var:yongle_world_score_wonders_1 divide = 512 floor = yes modulo = 2 }
+yongle_world_wonders_1_bit_10 = { value = var:yongle_world_score_wonders_1 divide = 1024 floor = yes modulo = 2 }
+yongle_world_wonders_1_bit_11 = { value = var:yongle_world_score_wonders_1 divide = 2048 floor = yes modulo = 2 }
+yongle_world_wonders_1_bit_12 = { value = var:yongle_world_score_wonders_1 divide = 4096 floor = yes modulo = 2 }
+yongle_world_wonders_1_bit_13 = { value = var:yongle_world_score_wonders_1 divide = 8192 floor = yes modulo = 2 }
+yongle_world_wonders_1_bit_14 = { value = var:yongle_world_score_wonders_1 divide = 16384 floor = yes modulo = 2 }
+yongle_world_wonders_1_bit_15 = { value = var:yongle_world_score_wonders_1 divide = 32768 floor = yes modulo = 2 }
+yongle_world_wonders_1_bit_16 = { value = var:yongle_world_score_wonders_1 divide = 65536 floor = yes modulo = 2 }
+yongle_world_wonders_1_bit_17 = { value = var:yongle_world_score_wonders_1 divide = 131072 floor = yes modulo = 2 }
+yongle_world_wonders_1_bit_18 = { value = var:yongle_world_score_wonders_1 divide = 262144 floor = yes modulo = 2 }
+yongle_world_wonders_1_bit_19 = { value = var:yongle_world_score_wonders_1 divide = 524288 floor = yes modulo = 2 }
+yongle_world_wonders_1_bit_20 = { value = var:yongle_world_score_wonders_1 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_wonders_1_bit_21 = { value = var:yongle_world_score_wonders_1 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_wonders_1_bit_22 = { value = var:yongle_world_score_wonders_1 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_wonders_1_bit_23 = { value = var:yongle_world_score_wonders_1 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_wonders_2_display = { value = yongle_world_reward_wonders_2_recorded multiply = 0.02 }
+yongle_world_total_wonders_2_display = { value = var:yongle_world_score_wonders_2 multiply = 0.02 }
+yongle_world_wonders_2_bit_0 = { value = var:yongle_world_score_wonders_2 divide = 1 floor = yes modulo = 2 }
+yongle_world_wonders_2_bit_1 = { value = var:yongle_world_score_wonders_2 divide = 2 floor = yes modulo = 2 }
+yongle_world_wonders_2_bit_2 = { value = var:yongle_world_score_wonders_2 divide = 4 floor = yes modulo = 2 }
+yongle_world_wonders_2_bit_3 = { value = var:yongle_world_score_wonders_2 divide = 8 floor = yes modulo = 2 }
+yongle_world_wonders_2_bit_4 = { value = var:yongle_world_score_wonders_2 divide = 16 floor = yes modulo = 2 }
+yongle_world_wonders_2_bit_5 = { value = var:yongle_world_score_wonders_2 divide = 32 floor = yes modulo = 2 }
+yongle_world_wonders_2_bit_6 = { value = var:yongle_world_score_wonders_2 divide = 64 floor = yes modulo = 2 }
+yongle_world_wonders_2_bit_7 = { value = var:yongle_world_score_wonders_2 divide = 128 floor = yes modulo = 2 }
+yongle_world_wonders_2_bit_8 = { value = var:yongle_world_score_wonders_2 divide = 256 floor = yes modulo = 2 }
+yongle_world_wonders_2_bit_9 = { value = var:yongle_world_score_wonders_2 divide = 512 floor = yes modulo = 2 }
+yongle_world_wonders_2_bit_10 = { value = var:yongle_world_score_wonders_2 divide = 1024 floor = yes modulo = 2 }
+yongle_world_wonders_2_bit_11 = { value = var:yongle_world_score_wonders_2 divide = 2048 floor = yes modulo = 2 }
+yongle_world_wonders_2_bit_12 = { value = var:yongle_world_score_wonders_2 divide = 4096 floor = yes modulo = 2 }
+yongle_world_wonders_2_bit_13 = { value = var:yongle_world_score_wonders_2 divide = 8192 floor = yes modulo = 2 }
+yongle_world_wonders_2_bit_14 = { value = var:yongle_world_score_wonders_2 divide = 16384 floor = yes modulo = 2 }
+yongle_world_wonders_2_bit_15 = { value = var:yongle_world_score_wonders_2 divide = 32768 floor = yes modulo = 2 }
+yongle_world_wonders_2_bit_16 = { value = var:yongle_world_score_wonders_2 divide = 65536 floor = yes modulo = 2 }
+yongle_world_wonders_2_bit_17 = { value = var:yongle_world_score_wonders_2 divide = 131072 floor = yes modulo = 2 }
+yongle_world_wonders_2_bit_18 = { value = var:yongle_world_score_wonders_2 divide = 262144 floor = yes modulo = 2 }
+yongle_world_wonders_2_bit_19 = { value = var:yongle_world_score_wonders_2 divide = 524288 floor = yes modulo = 2 }
+yongle_world_wonders_2_bit_20 = { value = var:yongle_world_score_wonders_2 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_wonders_2_bit_21 = { value = var:yongle_world_score_wonders_2 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_wonders_2_bit_22 = { value = var:yongle_world_score_wonders_2 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_wonders_2_bit_23 = { value = var:yongle_world_score_wonders_2 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_wonders_3_display = { value = yongle_world_reward_wonders_3_recorded multiply = 0.02 }
+yongle_world_total_wonders_3_display = { value = var:yongle_world_score_wonders_3 multiply = 0.02 }
+yongle_world_wonders_3_bit_0 = { value = var:yongle_world_score_wonders_3 divide = 1 floor = yes modulo = 2 }
+yongle_world_wonders_3_bit_1 = { value = var:yongle_world_score_wonders_3 divide = 2 floor = yes modulo = 2 }
+yongle_world_wonders_3_bit_2 = { value = var:yongle_world_score_wonders_3 divide = 4 floor = yes modulo = 2 }
+yongle_world_wonders_3_bit_3 = { value = var:yongle_world_score_wonders_3 divide = 8 floor = yes modulo = 2 }
+yongle_world_wonders_3_bit_4 = { value = var:yongle_world_score_wonders_3 divide = 16 floor = yes modulo = 2 }
+yongle_world_wonders_3_bit_5 = { value = var:yongle_world_score_wonders_3 divide = 32 floor = yes modulo = 2 }
+yongle_world_wonders_3_bit_6 = { value = var:yongle_world_score_wonders_3 divide = 64 floor = yes modulo = 2 }
+yongle_world_wonders_3_bit_7 = { value = var:yongle_world_score_wonders_3 divide = 128 floor = yes modulo = 2 }
+yongle_world_wonders_3_bit_8 = { value = var:yongle_world_score_wonders_3 divide = 256 floor = yes modulo = 2 }
+yongle_world_wonders_3_bit_9 = { value = var:yongle_world_score_wonders_3 divide = 512 floor = yes modulo = 2 }
+yongle_world_wonders_3_bit_10 = { value = var:yongle_world_score_wonders_3 divide = 1024 floor = yes modulo = 2 }
+yongle_world_wonders_3_bit_11 = { value = var:yongle_world_score_wonders_3 divide = 2048 floor = yes modulo = 2 }
+yongle_world_wonders_3_bit_12 = { value = var:yongle_world_score_wonders_3 divide = 4096 floor = yes modulo = 2 }
+yongle_world_wonders_3_bit_13 = { value = var:yongle_world_score_wonders_3 divide = 8192 floor = yes modulo = 2 }
+yongle_world_wonders_3_bit_14 = { value = var:yongle_world_score_wonders_3 divide = 16384 floor = yes modulo = 2 }
+yongle_world_wonders_3_bit_15 = { value = var:yongle_world_score_wonders_3 divide = 32768 floor = yes modulo = 2 }
+yongle_world_wonders_3_bit_16 = { value = var:yongle_world_score_wonders_3 divide = 65536 floor = yes modulo = 2 }
+yongle_world_wonders_3_bit_17 = { value = var:yongle_world_score_wonders_3 divide = 131072 floor = yes modulo = 2 }
+yongle_world_wonders_3_bit_18 = { value = var:yongle_world_score_wonders_3 divide = 262144 floor = yes modulo = 2 }
+yongle_world_wonders_3_bit_19 = { value = var:yongle_world_score_wonders_3 divide = 524288 floor = yes modulo = 2 }
+yongle_world_wonders_3_bit_20 = { value = var:yongle_world_score_wonders_3 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_wonders_3_bit_21 = { value = var:yongle_world_score_wonders_3 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_wonders_3_bit_22 = { value = var:yongle_world_score_wonders_3 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_wonders_3_bit_23 = { value = var:yongle_world_score_wonders_3 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_wonders_4_display = { value = yongle_world_reward_wonders_4_recorded multiply = 0.02 }
+yongle_world_total_wonders_4_display = { value = var:yongle_world_score_wonders_4 multiply = 0.02 }
+yongle_world_wonders_4_bit_0 = { value = var:yongle_world_score_wonders_4 divide = 1 floor = yes modulo = 2 }
+yongle_world_wonders_4_bit_1 = { value = var:yongle_world_score_wonders_4 divide = 2 floor = yes modulo = 2 }
+yongle_world_wonders_4_bit_2 = { value = var:yongle_world_score_wonders_4 divide = 4 floor = yes modulo = 2 }
+yongle_world_wonders_4_bit_3 = { value = var:yongle_world_score_wonders_4 divide = 8 floor = yes modulo = 2 }
+yongle_world_wonders_4_bit_4 = { value = var:yongle_world_score_wonders_4 divide = 16 floor = yes modulo = 2 }
+yongle_world_wonders_4_bit_5 = { value = var:yongle_world_score_wonders_4 divide = 32 floor = yes modulo = 2 }
+yongle_world_wonders_4_bit_6 = { value = var:yongle_world_score_wonders_4 divide = 64 floor = yes modulo = 2 }
+yongle_world_wonders_4_bit_7 = { value = var:yongle_world_score_wonders_4 divide = 128 floor = yes modulo = 2 }
+yongle_world_wonders_4_bit_8 = { value = var:yongle_world_score_wonders_4 divide = 256 floor = yes modulo = 2 }
+yongle_world_wonders_4_bit_9 = { value = var:yongle_world_score_wonders_4 divide = 512 floor = yes modulo = 2 }
+yongle_world_wonders_4_bit_10 = { value = var:yongle_world_score_wonders_4 divide = 1024 floor = yes modulo = 2 }
+yongle_world_wonders_4_bit_11 = { value = var:yongle_world_score_wonders_4 divide = 2048 floor = yes modulo = 2 }
+yongle_world_wonders_4_bit_12 = { value = var:yongle_world_score_wonders_4 divide = 4096 floor = yes modulo = 2 }
+yongle_world_wonders_4_bit_13 = { value = var:yongle_world_score_wonders_4 divide = 8192 floor = yes modulo = 2 }
+yongle_world_wonders_4_bit_14 = { value = var:yongle_world_score_wonders_4 divide = 16384 floor = yes modulo = 2 }
+yongle_world_wonders_4_bit_15 = { value = var:yongle_world_score_wonders_4 divide = 32768 floor = yes modulo = 2 }
+yongle_world_wonders_4_bit_16 = { value = var:yongle_world_score_wonders_4 divide = 65536 floor = yes modulo = 2 }
+yongle_world_wonders_4_bit_17 = { value = var:yongle_world_score_wonders_4 divide = 131072 floor = yes modulo = 2 }
+yongle_world_wonders_4_bit_18 = { value = var:yongle_world_score_wonders_4 divide = 262144 floor = yes modulo = 2 }
+yongle_world_wonders_4_bit_19 = { value = var:yongle_world_score_wonders_4 divide = 524288 floor = yes modulo = 2 }
+yongle_world_wonders_4_bit_20 = { value = var:yongle_world_score_wonders_4 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_wonders_4_bit_21 = { value = var:yongle_world_score_wonders_4 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_wonders_4_bit_22 = { value = var:yongle_world_score_wonders_4 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_wonders_4_bit_23 = { value = var:yongle_world_score_wonders_4 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_rebels_0_display = { value = yongle_world_reward_rebels_0_recorded multiply = 0.02 }
+yongle_world_total_rebels_0_display = { value = var:yongle_world_score_rebels_0 multiply = 0.02 }
+yongle_world_rebels_0_bit_0 = { value = var:yongle_world_score_rebels_0 divide = 1 floor = yes modulo = 2 }
+yongle_world_rebels_0_bit_1 = { value = var:yongle_world_score_rebels_0 divide = 2 floor = yes modulo = 2 }
+yongle_world_rebels_0_bit_2 = { value = var:yongle_world_score_rebels_0 divide = 4 floor = yes modulo = 2 }
+yongle_world_rebels_0_bit_3 = { value = var:yongle_world_score_rebels_0 divide = 8 floor = yes modulo = 2 }
+yongle_world_rebels_0_bit_4 = { value = var:yongle_world_score_rebels_0 divide = 16 floor = yes modulo = 2 }
+yongle_world_rebels_0_bit_5 = { value = var:yongle_world_score_rebels_0 divide = 32 floor = yes modulo = 2 }
+yongle_world_rebels_0_bit_6 = { value = var:yongle_world_score_rebels_0 divide = 64 floor = yes modulo = 2 }
+yongle_world_rebels_0_bit_7 = { value = var:yongle_world_score_rebels_0 divide = 128 floor = yes modulo = 2 }
+yongle_world_rebels_0_bit_8 = { value = var:yongle_world_score_rebels_0 divide = 256 floor = yes modulo = 2 }
+yongle_world_rebels_0_bit_9 = { value = var:yongle_world_score_rebels_0 divide = 512 floor = yes modulo = 2 }
+yongle_world_rebels_0_bit_10 = { value = var:yongle_world_score_rebels_0 divide = 1024 floor = yes modulo = 2 }
+yongle_world_rebels_0_bit_11 = { value = var:yongle_world_score_rebels_0 divide = 2048 floor = yes modulo = 2 }
+yongle_world_rebels_0_bit_12 = { value = var:yongle_world_score_rebels_0 divide = 4096 floor = yes modulo = 2 }
+yongle_world_rebels_0_bit_13 = { value = var:yongle_world_score_rebels_0 divide = 8192 floor = yes modulo = 2 }
+yongle_world_rebels_0_bit_14 = { value = var:yongle_world_score_rebels_0 divide = 16384 floor = yes modulo = 2 }
+yongle_world_rebels_0_bit_15 = { value = var:yongle_world_score_rebels_0 divide = 32768 floor = yes modulo = 2 }
+yongle_world_rebels_0_bit_16 = { value = var:yongle_world_score_rebels_0 divide = 65536 floor = yes modulo = 2 }
+yongle_world_rebels_0_bit_17 = { value = var:yongle_world_score_rebels_0 divide = 131072 floor = yes modulo = 2 }
+yongle_world_rebels_0_bit_18 = { value = var:yongle_world_score_rebels_0 divide = 262144 floor = yes modulo = 2 }
+yongle_world_rebels_0_bit_19 = { value = var:yongle_world_score_rebels_0 divide = 524288 floor = yes modulo = 2 }
+yongle_world_rebels_0_bit_20 = { value = var:yongle_world_score_rebels_0 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_rebels_0_bit_21 = { value = var:yongle_world_score_rebels_0 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_rebels_0_bit_22 = { value = var:yongle_world_score_rebels_0 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_rebels_0_bit_23 = { value = var:yongle_world_score_rebels_0 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_rebels_1_display = { value = yongle_world_reward_rebels_1_recorded multiply = 0.02 }
+yongle_world_total_rebels_1_display = { value = var:yongle_world_score_rebels_1 multiply = 0.02 }
+yongle_world_rebels_1_bit_0 = { value = var:yongle_world_score_rebels_1 divide = 1 floor = yes modulo = 2 }
+yongle_world_rebels_1_bit_1 = { value = var:yongle_world_score_rebels_1 divide = 2 floor = yes modulo = 2 }
+yongle_world_rebels_1_bit_2 = { value = var:yongle_world_score_rebels_1 divide = 4 floor = yes modulo = 2 }
+yongle_world_rebels_1_bit_3 = { value = var:yongle_world_score_rebels_1 divide = 8 floor = yes modulo = 2 }
+yongle_world_rebels_1_bit_4 = { value = var:yongle_world_score_rebels_1 divide = 16 floor = yes modulo = 2 }
+yongle_world_rebels_1_bit_5 = { value = var:yongle_world_score_rebels_1 divide = 32 floor = yes modulo = 2 }
+yongle_world_rebels_1_bit_6 = { value = var:yongle_world_score_rebels_1 divide = 64 floor = yes modulo = 2 }
+yongle_world_rebels_1_bit_7 = { value = var:yongle_world_score_rebels_1 divide = 128 floor = yes modulo = 2 }
+yongle_world_rebels_1_bit_8 = { value = var:yongle_world_score_rebels_1 divide = 256 floor = yes modulo = 2 }
+yongle_world_rebels_1_bit_9 = { value = var:yongle_world_score_rebels_1 divide = 512 floor = yes modulo = 2 }
+yongle_world_rebels_1_bit_10 = { value = var:yongle_world_score_rebels_1 divide = 1024 floor = yes modulo = 2 }
+yongle_world_rebels_1_bit_11 = { value = var:yongle_world_score_rebels_1 divide = 2048 floor = yes modulo = 2 }
+yongle_world_rebels_1_bit_12 = { value = var:yongle_world_score_rebels_1 divide = 4096 floor = yes modulo = 2 }
+yongle_world_rebels_1_bit_13 = { value = var:yongle_world_score_rebels_1 divide = 8192 floor = yes modulo = 2 }
+yongle_world_rebels_1_bit_14 = { value = var:yongle_world_score_rebels_1 divide = 16384 floor = yes modulo = 2 }
+yongle_world_rebels_1_bit_15 = { value = var:yongle_world_score_rebels_1 divide = 32768 floor = yes modulo = 2 }
+yongle_world_rebels_1_bit_16 = { value = var:yongle_world_score_rebels_1 divide = 65536 floor = yes modulo = 2 }
+yongle_world_rebels_1_bit_17 = { value = var:yongle_world_score_rebels_1 divide = 131072 floor = yes modulo = 2 }
+yongle_world_rebels_1_bit_18 = { value = var:yongle_world_score_rebels_1 divide = 262144 floor = yes modulo = 2 }
+yongle_world_rebels_1_bit_19 = { value = var:yongle_world_score_rebels_1 divide = 524288 floor = yes modulo = 2 }
+yongle_world_rebels_1_bit_20 = { value = var:yongle_world_score_rebels_1 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_rebels_1_bit_21 = { value = var:yongle_world_score_rebels_1 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_rebels_1_bit_22 = { value = var:yongle_world_score_rebels_1 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_rebels_1_bit_23 = { value = var:yongle_world_score_rebels_1 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_rebels_2_display = { value = yongle_world_reward_rebels_2_recorded multiply = 0.02 }
+yongle_world_total_rebels_2_display = { value = var:yongle_world_score_rebels_2 multiply = 0.02 }
+yongle_world_rebels_2_bit_0 = { value = var:yongle_world_score_rebels_2 divide = 1 floor = yes modulo = 2 }
+yongle_world_rebels_2_bit_1 = { value = var:yongle_world_score_rebels_2 divide = 2 floor = yes modulo = 2 }
+yongle_world_rebels_2_bit_2 = { value = var:yongle_world_score_rebels_2 divide = 4 floor = yes modulo = 2 }
+yongle_world_rebels_2_bit_3 = { value = var:yongle_world_score_rebels_2 divide = 8 floor = yes modulo = 2 }
+yongle_world_rebels_2_bit_4 = { value = var:yongle_world_score_rebels_2 divide = 16 floor = yes modulo = 2 }
+yongle_world_rebels_2_bit_5 = { value = var:yongle_world_score_rebels_2 divide = 32 floor = yes modulo = 2 }
+yongle_world_rebels_2_bit_6 = { value = var:yongle_world_score_rebels_2 divide = 64 floor = yes modulo = 2 }
+yongle_world_rebels_2_bit_7 = { value = var:yongle_world_score_rebels_2 divide = 128 floor = yes modulo = 2 }
+yongle_world_rebels_2_bit_8 = { value = var:yongle_world_score_rebels_2 divide = 256 floor = yes modulo = 2 }
+yongle_world_rebels_2_bit_9 = { value = var:yongle_world_score_rebels_2 divide = 512 floor = yes modulo = 2 }
+yongle_world_rebels_2_bit_10 = { value = var:yongle_world_score_rebels_2 divide = 1024 floor = yes modulo = 2 }
+yongle_world_rebels_2_bit_11 = { value = var:yongle_world_score_rebels_2 divide = 2048 floor = yes modulo = 2 }
+yongle_world_rebels_2_bit_12 = { value = var:yongle_world_score_rebels_2 divide = 4096 floor = yes modulo = 2 }
+yongle_world_rebels_2_bit_13 = { value = var:yongle_world_score_rebels_2 divide = 8192 floor = yes modulo = 2 }
+yongle_world_rebels_2_bit_14 = { value = var:yongle_world_score_rebels_2 divide = 16384 floor = yes modulo = 2 }
+yongle_world_rebels_2_bit_15 = { value = var:yongle_world_score_rebels_2 divide = 32768 floor = yes modulo = 2 }
+yongle_world_rebels_2_bit_16 = { value = var:yongle_world_score_rebels_2 divide = 65536 floor = yes modulo = 2 }
+yongle_world_rebels_2_bit_17 = { value = var:yongle_world_score_rebels_2 divide = 131072 floor = yes modulo = 2 }
+yongle_world_rebels_2_bit_18 = { value = var:yongle_world_score_rebels_2 divide = 262144 floor = yes modulo = 2 }
+yongle_world_rebels_2_bit_19 = { value = var:yongle_world_score_rebels_2 divide = 524288 floor = yes modulo = 2 }
+yongle_world_rebels_2_bit_20 = { value = var:yongle_world_score_rebels_2 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_rebels_2_bit_21 = { value = var:yongle_world_score_rebels_2 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_rebels_2_bit_22 = { value = var:yongle_world_score_rebels_2 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_rebels_2_bit_23 = { value = var:yongle_world_score_rebels_2 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_rebels_3_display = { value = yongle_world_reward_rebels_3_recorded multiply = 0.02 }
+yongle_world_total_rebels_3_display = { value = var:yongle_world_score_rebels_3 multiply = 0.02 }
+yongle_world_rebels_3_bit_0 = { value = var:yongle_world_score_rebels_3 divide = 1 floor = yes modulo = 2 }
+yongle_world_rebels_3_bit_1 = { value = var:yongle_world_score_rebels_3 divide = 2 floor = yes modulo = 2 }
+yongle_world_rebels_3_bit_2 = { value = var:yongle_world_score_rebels_3 divide = 4 floor = yes modulo = 2 }
+yongle_world_rebels_3_bit_3 = { value = var:yongle_world_score_rebels_3 divide = 8 floor = yes modulo = 2 }
+yongle_world_rebels_3_bit_4 = { value = var:yongle_world_score_rebels_3 divide = 16 floor = yes modulo = 2 }
+yongle_world_rebels_3_bit_5 = { value = var:yongle_world_score_rebels_3 divide = 32 floor = yes modulo = 2 }
+yongle_world_rebels_3_bit_6 = { value = var:yongle_world_score_rebels_3 divide = 64 floor = yes modulo = 2 }
+yongle_world_rebels_3_bit_7 = { value = var:yongle_world_score_rebels_3 divide = 128 floor = yes modulo = 2 }
+yongle_world_rebels_3_bit_8 = { value = var:yongle_world_score_rebels_3 divide = 256 floor = yes modulo = 2 }
+yongle_world_rebels_3_bit_9 = { value = var:yongle_world_score_rebels_3 divide = 512 floor = yes modulo = 2 }
+yongle_world_rebels_3_bit_10 = { value = var:yongle_world_score_rebels_3 divide = 1024 floor = yes modulo = 2 }
+yongle_world_rebels_3_bit_11 = { value = var:yongle_world_score_rebels_3 divide = 2048 floor = yes modulo = 2 }
+yongle_world_rebels_3_bit_12 = { value = var:yongle_world_score_rebels_3 divide = 4096 floor = yes modulo = 2 }
+yongle_world_rebels_3_bit_13 = { value = var:yongle_world_score_rebels_3 divide = 8192 floor = yes modulo = 2 }
+yongle_world_rebels_3_bit_14 = { value = var:yongle_world_score_rebels_3 divide = 16384 floor = yes modulo = 2 }
+yongle_world_rebels_3_bit_15 = { value = var:yongle_world_score_rebels_3 divide = 32768 floor = yes modulo = 2 }
+yongle_world_rebels_3_bit_16 = { value = var:yongle_world_score_rebels_3 divide = 65536 floor = yes modulo = 2 }
+yongle_world_rebels_3_bit_17 = { value = var:yongle_world_score_rebels_3 divide = 131072 floor = yes modulo = 2 }
+yongle_world_rebels_3_bit_18 = { value = var:yongle_world_score_rebels_3 divide = 262144 floor = yes modulo = 2 }
+yongle_world_rebels_3_bit_19 = { value = var:yongle_world_score_rebels_3 divide = 524288 floor = yes modulo = 2 }
+yongle_world_rebels_3_bit_20 = { value = var:yongle_world_score_rebels_3 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_rebels_3_bit_21 = { value = var:yongle_world_score_rebels_3 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_rebels_3_bit_22 = { value = var:yongle_world_score_rebels_3 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_rebels_3_bit_23 = { value = var:yongle_world_score_rebels_3 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_rebels_4_display = { value = yongle_world_reward_rebels_4_recorded multiply = 0.02 }
+yongle_world_total_rebels_4_display = { value = var:yongle_world_score_rebels_4 multiply = 0.02 }
+yongle_world_rebels_4_bit_0 = { value = var:yongle_world_score_rebels_4 divide = 1 floor = yes modulo = 2 }
+yongle_world_rebels_4_bit_1 = { value = var:yongle_world_score_rebels_4 divide = 2 floor = yes modulo = 2 }
+yongle_world_rebels_4_bit_2 = { value = var:yongle_world_score_rebels_4 divide = 4 floor = yes modulo = 2 }
+yongle_world_rebels_4_bit_3 = { value = var:yongle_world_score_rebels_4 divide = 8 floor = yes modulo = 2 }
+yongle_world_rebels_4_bit_4 = { value = var:yongle_world_score_rebels_4 divide = 16 floor = yes modulo = 2 }
+yongle_world_rebels_4_bit_5 = { value = var:yongle_world_score_rebels_4 divide = 32 floor = yes modulo = 2 }
+yongle_world_rebels_4_bit_6 = { value = var:yongle_world_score_rebels_4 divide = 64 floor = yes modulo = 2 }
+yongle_world_rebels_4_bit_7 = { value = var:yongle_world_score_rebels_4 divide = 128 floor = yes modulo = 2 }
+yongle_world_rebels_4_bit_8 = { value = var:yongle_world_score_rebels_4 divide = 256 floor = yes modulo = 2 }
+yongle_world_rebels_4_bit_9 = { value = var:yongle_world_score_rebels_4 divide = 512 floor = yes modulo = 2 }
+yongle_world_rebels_4_bit_10 = { value = var:yongle_world_score_rebels_4 divide = 1024 floor = yes modulo = 2 }
+yongle_world_rebels_4_bit_11 = { value = var:yongle_world_score_rebels_4 divide = 2048 floor = yes modulo = 2 }
+yongle_world_rebels_4_bit_12 = { value = var:yongle_world_score_rebels_4 divide = 4096 floor = yes modulo = 2 }
+yongle_world_rebels_4_bit_13 = { value = var:yongle_world_score_rebels_4 divide = 8192 floor = yes modulo = 2 }
+yongle_world_rebels_4_bit_14 = { value = var:yongle_world_score_rebels_4 divide = 16384 floor = yes modulo = 2 }
+yongle_world_rebels_4_bit_15 = { value = var:yongle_world_score_rebels_4 divide = 32768 floor = yes modulo = 2 }
+yongle_world_rebels_4_bit_16 = { value = var:yongle_world_score_rebels_4 divide = 65536 floor = yes modulo = 2 }
+yongle_world_rebels_4_bit_17 = { value = var:yongle_world_score_rebels_4 divide = 131072 floor = yes modulo = 2 }
+yongle_world_rebels_4_bit_18 = { value = var:yongle_world_score_rebels_4 divide = 262144 floor = yes modulo = 2 }
+yongle_world_rebels_4_bit_19 = { value = var:yongle_world_score_rebels_4 divide = 524288 floor = yes modulo = 2 }
+yongle_world_rebels_4_bit_20 = { value = var:yongle_world_score_rebels_4 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_rebels_4_bit_21 = { value = var:yongle_world_score_rebels_4 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_rebels_4_bit_22 = { value = var:yongle_world_score_rebels_4 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_rebels_4_bit_23 = { value = var:yongle_world_score_rebels_4 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_stewards_0_display = { value = yongle_world_reward_stewards_0_recorded multiply = 0.02 }
+yongle_world_total_stewards_0_display = { value = var:yongle_world_score_stewards_0 multiply = 0.02 }
+yongle_world_stewards_0_bit_0 = { value = var:yongle_world_score_stewards_0 divide = 1 floor = yes modulo = 2 }
+yongle_world_stewards_0_bit_1 = { value = var:yongle_world_score_stewards_0 divide = 2 floor = yes modulo = 2 }
+yongle_world_stewards_0_bit_2 = { value = var:yongle_world_score_stewards_0 divide = 4 floor = yes modulo = 2 }
+yongle_world_stewards_0_bit_3 = { value = var:yongle_world_score_stewards_0 divide = 8 floor = yes modulo = 2 }
+yongle_world_stewards_0_bit_4 = { value = var:yongle_world_score_stewards_0 divide = 16 floor = yes modulo = 2 }
+yongle_world_stewards_0_bit_5 = { value = var:yongle_world_score_stewards_0 divide = 32 floor = yes modulo = 2 }
+yongle_world_stewards_0_bit_6 = { value = var:yongle_world_score_stewards_0 divide = 64 floor = yes modulo = 2 }
+yongle_world_stewards_0_bit_7 = { value = var:yongle_world_score_stewards_0 divide = 128 floor = yes modulo = 2 }
+yongle_world_stewards_0_bit_8 = { value = var:yongle_world_score_stewards_0 divide = 256 floor = yes modulo = 2 }
+yongle_world_stewards_0_bit_9 = { value = var:yongle_world_score_stewards_0 divide = 512 floor = yes modulo = 2 }
+yongle_world_stewards_0_bit_10 = { value = var:yongle_world_score_stewards_0 divide = 1024 floor = yes modulo = 2 }
+yongle_world_stewards_0_bit_11 = { value = var:yongle_world_score_stewards_0 divide = 2048 floor = yes modulo = 2 }
+yongle_world_stewards_0_bit_12 = { value = var:yongle_world_score_stewards_0 divide = 4096 floor = yes modulo = 2 }
+yongle_world_stewards_0_bit_13 = { value = var:yongle_world_score_stewards_0 divide = 8192 floor = yes modulo = 2 }
+yongle_world_stewards_0_bit_14 = { value = var:yongle_world_score_stewards_0 divide = 16384 floor = yes modulo = 2 }
+yongle_world_stewards_0_bit_15 = { value = var:yongle_world_score_stewards_0 divide = 32768 floor = yes modulo = 2 }
+yongle_world_stewards_0_bit_16 = { value = var:yongle_world_score_stewards_0 divide = 65536 floor = yes modulo = 2 }
+yongle_world_stewards_0_bit_17 = { value = var:yongle_world_score_stewards_0 divide = 131072 floor = yes modulo = 2 }
+yongle_world_stewards_0_bit_18 = { value = var:yongle_world_score_stewards_0 divide = 262144 floor = yes modulo = 2 }
+yongle_world_stewards_0_bit_19 = { value = var:yongle_world_score_stewards_0 divide = 524288 floor = yes modulo = 2 }
+yongle_world_stewards_0_bit_20 = { value = var:yongle_world_score_stewards_0 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_stewards_0_bit_21 = { value = var:yongle_world_score_stewards_0 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_stewards_0_bit_22 = { value = var:yongle_world_score_stewards_0 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_stewards_0_bit_23 = { value = var:yongle_world_score_stewards_0 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_stewards_1_display = { value = yongle_world_reward_stewards_1_recorded multiply = 0.02 }
+yongle_world_total_stewards_1_display = { value = var:yongle_world_score_stewards_1 multiply = 0.02 }
+yongle_world_stewards_1_bit_0 = { value = var:yongle_world_score_stewards_1 divide = 1 floor = yes modulo = 2 }
+yongle_world_stewards_1_bit_1 = { value = var:yongle_world_score_stewards_1 divide = 2 floor = yes modulo = 2 }
+yongle_world_stewards_1_bit_2 = { value = var:yongle_world_score_stewards_1 divide = 4 floor = yes modulo = 2 }
+yongle_world_stewards_1_bit_3 = { value = var:yongle_world_score_stewards_1 divide = 8 floor = yes modulo = 2 }
+yongle_world_stewards_1_bit_4 = { value = var:yongle_world_score_stewards_1 divide = 16 floor = yes modulo = 2 }
+yongle_world_stewards_1_bit_5 = { value = var:yongle_world_score_stewards_1 divide = 32 floor = yes modulo = 2 }
+yongle_world_stewards_1_bit_6 = { value = var:yongle_world_score_stewards_1 divide = 64 floor = yes modulo = 2 }
+yongle_world_stewards_1_bit_7 = { value = var:yongle_world_score_stewards_1 divide = 128 floor = yes modulo = 2 }
+yongle_world_stewards_1_bit_8 = { value = var:yongle_world_score_stewards_1 divide = 256 floor = yes modulo = 2 }
+yongle_world_stewards_1_bit_9 = { value = var:yongle_world_score_stewards_1 divide = 512 floor = yes modulo = 2 }
+yongle_world_stewards_1_bit_10 = { value = var:yongle_world_score_stewards_1 divide = 1024 floor = yes modulo = 2 }
+yongle_world_stewards_1_bit_11 = { value = var:yongle_world_score_stewards_1 divide = 2048 floor = yes modulo = 2 }
+yongle_world_stewards_1_bit_12 = { value = var:yongle_world_score_stewards_1 divide = 4096 floor = yes modulo = 2 }
+yongle_world_stewards_1_bit_13 = { value = var:yongle_world_score_stewards_1 divide = 8192 floor = yes modulo = 2 }
+yongle_world_stewards_1_bit_14 = { value = var:yongle_world_score_stewards_1 divide = 16384 floor = yes modulo = 2 }
+yongle_world_stewards_1_bit_15 = { value = var:yongle_world_score_stewards_1 divide = 32768 floor = yes modulo = 2 }
+yongle_world_stewards_1_bit_16 = { value = var:yongle_world_score_stewards_1 divide = 65536 floor = yes modulo = 2 }
+yongle_world_stewards_1_bit_17 = { value = var:yongle_world_score_stewards_1 divide = 131072 floor = yes modulo = 2 }
+yongle_world_stewards_1_bit_18 = { value = var:yongle_world_score_stewards_1 divide = 262144 floor = yes modulo = 2 }
+yongle_world_stewards_1_bit_19 = { value = var:yongle_world_score_stewards_1 divide = 524288 floor = yes modulo = 2 }
+yongle_world_stewards_1_bit_20 = { value = var:yongle_world_score_stewards_1 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_stewards_1_bit_21 = { value = var:yongle_world_score_stewards_1 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_stewards_1_bit_22 = { value = var:yongle_world_score_stewards_1 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_stewards_1_bit_23 = { value = var:yongle_world_score_stewards_1 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_stewards_2_display = { value = yongle_world_reward_stewards_2_recorded multiply = 0.02 }
+yongle_world_total_stewards_2_display = { value = var:yongle_world_score_stewards_2 multiply = 0.02 }
+yongle_world_stewards_2_bit_0 = { value = var:yongle_world_score_stewards_2 divide = 1 floor = yes modulo = 2 }
+yongle_world_stewards_2_bit_1 = { value = var:yongle_world_score_stewards_2 divide = 2 floor = yes modulo = 2 }
+yongle_world_stewards_2_bit_2 = { value = var:yongle_world_score_stewards_2 divide = 4 floor = yes modulo = 2 }
+yongle_world_stewards_2_bit_3 = { value = var:yongle_world_score_stewards_2 divide = 8 floor = yes modulo = 2 }
+yongle_world_stewards_2_bit_4 = { value = var:yongle_world_score_stewards_2 divide = 16 floor = yes modulo = 2 }
+yongle_world_stewards_2_bit_5 = { value = var:yongle_world_score_stewards_2 divide = 32 floor = yes modulo = 2 }
+yongle_world_stewards_2_bit_6 = { value = var:yongle_world_score_stewards_2 divide = 64 floor = yes modulo = 2 }
+yongle_world_stewards_2_bit_7 = { value = var:yongle_world_score_stewards_2 divide = 128 floor = yes modulo = 2 }
+yongle_world_stewards_2_bit_8 = { value = var:yongle_world_score_stewards_2 divide = 256 floor = yes modulo = 2 }
+yongle_world_stewards_2_bit_9 = { value = var:yongle_world_score_stewards_2 divide = 512 floor = yes modulo = 2 }
+yongle_world_stewards_2_bit_10 = { value = var:yongle_world_score_stewards_2 divide = 1024 floor = yes modulo = 2 }
+yongle_world_stewards_2_bit_11 = { value = var:yongle_world_score_stewards_2 divide = 2048 floor = yes modulo = 2 }
+yongle_world_stewards_2_bit_12 = { value = var:yongle_world_score_stewards_2 divide = 4096 floor = yes modulo = 2 }
+yongle_world_stewards_2_bit_13 = { value = var:yongle_world_score_stewards_2 divide = 8192 floor = yes modulo = 2 }
+yongle_world_stewards_2_bit_14 = { value = var:yongle_world_score_stewards_2 divide = 16384 floor = yes modulo = 2 }
+yongle_world_stewards_2_bit_15 = { value = var:yongle_world_score_stewards_2 divide = 32768 floor = yes modulo = 2 }
+yongle_world_stewards_2_bit_16 = { value = var:yongle_world_score_stewards_2 divide = 65536 floor = yes modulo = 2 }
+yongle_world_stewards_2_bit_17 = { value = var:yongle_world_score_stewards_2 divide = 131072 floor = yes modulo = 2 }
+yongle_world_stewards_2_bit_18 = { value = var:yongle_world_score_stewards_2 divide = 262144 floor = yes modulo = 2 }
+yongle_world_stewards_2_bit_19 = { value = var:yongle_world_score_stewards_2 divide = 524288 floor = yes modulo = 2 }
+yongle_world_stewards_2_bit_20 = { value = var:yongle_world_score_stewards_2 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_stewards_2_bit_21 = { value = var:yongle_world_score_stewards_2 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_stewards_2_bit_22 = { value = var:yongle_world_score_stewards_2 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_stewards_2_bit_23 = { value = var:yongle_world_score_stewards_2 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_stewards_3_display = { value = yongle_world_reward_stewards_3_recorded multiply = 0.02 }
+yongle_world_total_stewards_3_display = { value = var:yongle_world_score_stewards_3 multiply = 0.02 }
+yongle_world_stewards_3_bit_0 = { value = var:yongle_world_score_stewards_3 divide = 1 floor = yes modulo = 2 }
+yongle_world_stewards_3_bit_1 = { value = var:yongle_world_score_stewards_3 divide = 2 floor = yes modulo = 2 }
+yongle_world_stewards_3_bit_2 = { value = var:yongle_world_score_stewards_3 divide = 4 floor = yes modulo = 2 }
+yongle_world_stewards_3_bit_3 = { value = var:yongle_world_score_stewards_3 divide = 8 floor = yes modulo = 2 }
+yongle_world_stewards_3_bit_4 = { value = var:yongle_world_score_stewards_3 divide = 16 floor = yes modulo = 2 }
+yongle_world_stewards_3_bit_5 = { value = var:yongle_world_score_stewards_3 divide = 32 floor = yes modulo = 2 }
+yongle_world_stewards_3_bit_6 = { value = var:yongle_world_score_stewards_3 divide = 64 floor = yes modulo = 2 }
+yongle_world_stewards_3_bit_7 = { value = var:yongle_world_score_stewards_3 divide = 128 floor = yes modulo = 2 }
+yongle_world_stewards_3_bit_8 = { value = var:yongle_world_score_stewards_3 divide = 256 floor = yes modulo = 2 }
+yongle_world_stewards_3_bit_9 = { value = var:yongle_world_score_stewards_3 divide = 512 floor = yes modulo = 2 }
+yongle_world_stewards_3_bit_10 = { value = var:yongle_world_score_stewards_3 divide = 1024 floor = yes modulo = 2 }
+yongle_world_stewards_3_bit_11 = { value = var:yongle_world_score_stewards_3 divide = 2048 floor = yes modulo = 2 }
+yongle_world_stewards_3_bit_12 = { value = var:yongle_world_score_stewards_3 divide = 4096 floor = yes modulo = 2 }
+yongle_world_stewards_3_bit_13 = { value = var:yongle_world_score_stewards_3 divide = 8192 floor = yes modulo = 2 }
+yongle_world_stewards_3_bit_14 = { value = var:yongle_world_score_stewards_3 divide = 16384 floor = yes modulo = 2 }
+yongle_world_stewards_3_bit_15 = { value = var:yongle_world_score_stewards_3 divide = 32768 floor = yes modulo = 2 }
+yongle_world_stewards_3_bit_16 = { value = var:yongle_world_score_stewards_3 divide = 65536 floor = yes modulo = 2 }
+yongle_world_stewards_3_bit_17 = { value = var:yongle_world_score_stewards_3 divide = 131072 floor = yes modulo = 2 }
+yongle_world_stewards_3_bit_18 = { value = var:yongle_world_score_stewards_3 divide = 262144 floor = yes modulo = 2 }
+yongle_world_stewards_3_bit_19 = { value = var:yongle_world_score_stewards_3 divide = 524288 floor = yes modulo = 2 }
+yongle_world_stewards_3_bit_20 = { value = var:yongle_world_score_stewards_3 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_stewards_3_bit_21 = { value = var:yongle_world_score_stewards_3 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_stewards_3_bit_22 = { value = var:yongle_world_score_stewards_3 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_stewards_3_bit_23 = { value = var:yongle_world_score_stewards_3 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_stewards_4_display = { value = yongle_world_reward_stewards_4_recorded multiply = 0.02 }
+yongle_world_total_stewards_4_display = { value = var:yongle_world_score_stewards_4 multiply = 0.02 }
+yongle_world_stewards_4_bit_0 = { value = var:yongle_world_score_stewards_4 divide = 1 floor = yes modulo = 2 }
+yongle_world_stewards_4_bit_1 = { value = var:yongle_world_score_stewards_4 divide = 2 floor = yes modulo = 2 }
+yongle_world_stewards_4_bit_2 = { value = var:yongle_world_score_stewards_4 divide = 4 floor = yes modulo = 2 }
+yongle_world_stewards_4_bit_3 = { value = var:yongle_world_score_stewards_4 divide = 8 floor = yes modulo = 2 }
+yongle_world_stewards_4_bit_4 = { value = var:yongle_world_score_stewards_4 divide = 16 floor = yes modulo = 2 }
+yongle_world_stewards_4_bit_5 = { value = var:yongle_world_score_stewards_4 divide = 32 floor = yes modulo = 2 }
+yongle_world_stewards_4_bit_6 = { value = var:yongle_world_score_stewards_4 divide = 64 floor = yes modulo = 2 }
+yongle_world_stewards_4_bit_7 = { value = var:yongle_world_score_stewards_4 divide = 128 floor = yes modulo = 2 }
+yongle_world_stewards_4_bit_8 = { value = var:yongle_world_score_stewards_4 divide = 256 floor = yes modulo = 2 }
+yongle_world_stewards_4_bit_9 = { value = var:yongle_world_score_stewards_4 divide = 512 floor = yes modulo = 2 }
+yongle_world_stewards_4_bit_10 = { value = var:yongle_world_score_stewards_4 divide = 1024 floor = yes modulo = 2 }
+yongle_world_stewards_4_bit_11 = { value = var:yongle_world_score_stewards_4 divide = 2048 floor = yes modulo = 2 }
+yongle_world_stewards_4_bit_12 = { value = var:yongle_world_score_stewards_4 divide = 4096 floor = yes modulo = 2 }
+yongle_world_stewards_4_bit_13 = { value = var:yongle_world_score_stewards_4 divide = 8192 floor = yes modulo = 2 }
+yongle_world_stewards_4_bit_14 = { value = var:yongle_world_score_stewards_4 divide = 16384 floor = yes modulo = 2 }
+yongle_world_stewards_4_bit_15 = { value = var:yongle_world_score_stewards_4 divide = 32768 floor = yes modulo = 2 }
+yongle_world_stewards_4_bit_16 = { value = var:yongle_world_score_stewards_4 divide = 65536 floor = yes modulo = 2 }
+yongle_world_stewards_4_bit_17 = { value = var:yongle_world_score_stewards_4 divide = 131072 floor = yes modulo = 2 }
+yongle_world_stewards_4_bit_18 = { value = var:yongle_world_score_stewards_4 divide = 262144 floor = yes modulo = 2 }
+yongle_world_stewards_4_bit_19 = { value = var:yongle_world_score_stewards_4 divide = 524288 floor = yes modulo = 2 }
+yongle_world_stewards_4_bit_20 = { value = var:yongle_world_score_stewards_4 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_stewards_4_bit_21 = { value = var:yongle_world_score_stewards_4 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_stewards_4_bit_22 = { value = var:yongle_world_score_stewards_4 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_stewards_4_bit_23 = { value = var:yongle_world_score_stewards_4 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_stewards_5_display = { value = yongle_world_reward_stewards_5_recorded multiply = 0.02 }
+yongle_world_total_stewards_5_display = { value = var:yongle_world_score_stewards_5 multiply = 0.02 }
+yongle_world_stewards_5_bit_0 = { value = var:yongle_world_score_stewards_5 divide = 1 floor = yes modulo = 2 }
+yongle_world_stewards_5_bit_1 = { value = var:yongle_world_score_stewards_5 divide = 2 floor = yes modulo = 2 }
+yongle_world_stewards_5_bit_2 = { value = var:yongle_world_score_stewards_5 divide = 4 floor = yes modulo = 2 }
+yongle_world_stewards_5_bit_3 = { value = var:yongle_world_score_stewards_5 divide = 8 floor = yes modulo = 2 }
+yongle_world_stewards_5_bit_4 = { value = var:yongle_world_score_stewards_5 divide = 16 floor = yes modulo = 2 }
+yongle_world_stewards_5_bit_5 = { value = var:yongle_world_score_stewards_5 divide = 32 floor = yes modulo = 2 }
+yongle_world_stewards_5_bit_6 = { value = var:yongle_world_score_stewards_5 divide = 64 floor = yes modulo = 2 }
+yongle_world_stewards_5_bit_7 = { value = var:yongle_world_score_stewards_5 divide = 128 floor = yes modulo = 2 }
+yongle_world_stewards_5_bit_8 = { value = var:yongle_world_score_stewards_5 divide = 256 floor = yes modulo = 2 }
+yongle_world_stewards_5_bit_9 = { value = var:yongle_world_score_stewards_5 divide = 512 floor = yes modulo = 2 }
+yongle_world_stewards_5_bit_10 = { value = var:yongle_world_score_stewards_5 divide = 1024 floor = yes modulo = 2 }
+yongle_world_stewards_5_bit_11 = { value = var:yongle_world_score_stewards_5 divide = 2048 floor = yes modulo = 2 }
+yongle_world_stewards_5_bit_12 = { value = var:yongle_world_score_stewards_5 divide = 4096 floor = yes modulo = 2 }
+yongle_world_stewards_5_bit_13 = { value = var:yongle_world_score_stewards_5 divide = 8192 floor = yes modulo = 2 }
+yongle_world_stewards_5_bit_14 = { value = var:yongle_world_score_stewards_5 divide = 16384 floor = yes modulo = 2 }
+yongle_world_stewards_5_bit_15 = { value = var:yongle_world_score_stewards_5 divide = 32768 floor = yes modulo = 2 }
+yongle_world_stewards_5_bit_16 = { value = var:yongle_world_score_stewards_5 divide = 65536 floor = yes modulo = 2 }
+yongle_world_stewards_5_bit_17 = { value = var:yongle_world_score_stewards_5 divide = 131072 floor = yes modulo = 2 }
+yongle_world_stewards_5_bit_18 = { value = var:yongle_world_score_stewards_5 divide = 262144 floor = yes modulo = 2 }
+yongle_world_stewards_5_bit_19 = { value = var:yongle_world_score_stewards_5 divide = 524288 floor = yes modulo = 2 }
+yongle_world_stewards_5_bit_20 = { value = var:yongle_world_score_stewards_5 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_stewards_5_bit_21 = { value = var:yongle_world_score_stewards_5 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_stewards_5_bit_22 = { value = var:yongle_world_score_stewards_5 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_stewards_5_bit_23 = { value = var:yongle_world_score_stewards_5 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_stewards_6_display = { value = yongle_world_reward_stewards_6_recorded multiply = 0.02 }
+yongle_world_total_stewards_6_display = { value = var:yongle_world_score_stewards_6 multiply = 0.02 }
+yongle_world_stewards_6_bit_0 = { value = var:yongle_world_score_stewards_6 divide = 1 floor = yes modulo = 2 }
+yongle_world_stewards_6_bit_1 = { value = var:yongle_world_score_stewards_6 divide = 2 floor = yes modulo = 2 }
+yongle_world_stewards_6_bit_2 = { value = var:yongle_world_score_stewards_6 divide = 4 floor = yes modulo = 2 }
+yongle_world_stewards_6_bit_3 = { value = var:yongle_world_score_stewards_6 divide = 8 floor = yes modulo = 2 }
+yongle_world_stewards_6_bit_4 = { value = var:yongle_world_score_stewards_6 divide = 16 floor = yes modulo = 2 }
+yongle_world_stewards_6_bit_5 = { value = var:yongle_world_score_stewards_6 divide = 32 floor = yes modulo = 2 }
+yongle_world_stewards_6_bit_6 = { value = var:yongle_world_score_stewards_6 divide = 64 floor = yes modulo = 2 }
+yongle_world_stewards_6_bit_7 = { value = var:yongle_world_score_stewards_6 divide = 128 floor = yes modulo = 2 }
+yongle_world_stewards_6_bit_8 = { value = var:yongle_world_score_stewards_6 divide = 256 floor = yes modulo = 2 }
+yongle_world_stewards_6_bit_9 = { value = var:yongle_world_score_stewards_6 divide = 512 floor = yes modulo = 2 }
+yongle_world_stewards_6_bit_10 = { value = var:yongle_world_score_stewards_6 divide = 1024 floor = yes modulo = 2 }
+yongle_world_stewards_6_bit_11 = { value = var:yongle_world_score_stewards_6 divide = 2048 floor = yes modulo = 2 }
+yongle_world_stewards_6_bit_12 = { value = var:yongle_world_score_stewards_6 divide = 4096 floor = yes modulo = 2 }
+yongle_world_stewards_6_bit_13 = { value = var:yongle_world_score_stewards_6 divide = 8192 floor = yes modulo = 2 }
+yongle_world_stewards_6_bit_14 = { value = var:yongle_world_score_stewards_6 divide = 16384 floor = yes modulo = 2 }
+yongle_world_stewards_6_bit_15 = { value = var:yongle_world_score_stewards_6 divide = 32768 floor = yes modulo = 2 }
+yongle_world_stewards_6_bit_16 = { value = var:yongle_world_score_stewards_6 divide = 65536 floor = yes modulo = 2 }
+yongle_world_stewards_6_bit_17 = { value = var:yongle_world_score_stewards_6 divide = 131072 floor = yes modulo = 2 }
+yongle_world_stewards_6_bit_18 = { value = var:yongle_world_score_stewards_6 divide = 262144 floor = yes modulo = 2 }
+yongle_world_stewards_6_bit_19 = { value = var:yongle_world_score_stewards_6 divide = 524288 floor = yes modulo = 2 }
+yongle_world_stewards_6_bit_20 = { value = var:yongle_world_score_stewards_6 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_stewards_6_bit_21 = { value = var:yongle_world_score_stewards_6 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_stewards_6_bit_22 = { value = var:yongle_world_score_stewards_6 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_stewards_6_bit_23 = { value = var:yongle_world_score_stewards_6 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_schemers_0_display = { value = yongle_world_reward_schemers_0_recorded multiply = 0.02 }
+yongle_world_total_schemers_0_display = { value = var:yongle_world_score_schemers_0 multiply = 0.02 }
+yongle_world_schemers_0_bit_0 = { value = var:yongle_world_score_schemers_0 divide = 1 floor = yes modulo = 2 }
+yongle_world_schemers_0_bit_1 = { value = var:yongle_world_score_schemers_0 divide = 2 floor = yes modulo = 2 }
+yongle_world_schemers_0_bit_2 = { value = var:yongle_world_score_schemers_0 divide = 4 floor = yes modulo = 2 }
+yongle_world_schemers_0_bit_3 = { value = var:yongle_world_score_schemers_0 divide = 8 floor = yes modulo = 2 }
+yongle_world_schemers_0_bit_4 = { value = var:yongle_world_score_schemers_0 divide = 16 floor = yes modulo = 2 }
+yongle_world_schemers_0_bit_5 = { value = var:yongle_world_score_schemers_0 divide = 32 floor = yes modulo = 2 }
+yongle_world_schemers_0_bit_6 = { value = var:yongle_world_score_schemers_0 divide = 64 floor = yes modulo = 2 }
+yongle_world_schemers_0_bit_7 = { value = var:yongle_world_score_schemers_0 divide = 128 floor = yes modulo = 2 }
+yongle_world_schemers_0_bit_8 = { value = var:yongle_world_score_schemers_0 divide = 256 floor = yes modulo = 2 }
+yongle_world_schemers_0_bit_9 = { value = var:yongle_world_score_schemers_0 divide = 512 floor = yes modulo = 2 }
+yongle_world_schemers_0_bit_10 = { value = var:yongle_world_score_schemers_0 divide = 1024 floor = yes modulo = 2 }
+yongle_world_schemers_0_bit_11 = { value = var:yongle_world_score_schemers_0 divide = 2048 floor = yes modulo = 2 }
+yongle_world_schemers_0_bit_12 = { value = var:yongle_world_score_schemers_0 divide = 4096 floor = yes modulo = 2 }
+yongle_world_schemers_0_bit_13 = { value = var:yongle_world_score_schemers_0 divide = 8192 floor = yes modulo = 2 }
+yongle_world_schemers_0_bit_14 = { value = var:yongle_world_score_schemers_0 divide = 16384 floor = yes modulo = 2 }
+yongle_world_schemers_0_bit_15 = { value = var:yongle_world_score_schemers_0 divide = 32768 floor = yes modulo = 2 }
+yongle_world_schemers_0_bit_16 = { value = var:yongle_world_score_schemers_0 divide = 65536 floor = yes modulo = 2 }
+yongle_world_schemers_0_bit_17 = { value = var:yongle_world_score_schemers_0 divide = 131072 floor = yes modulo = 2 }
+yongle_world_schemers_0_bit_18 = { value = var:yongle_world_score_schemers_0 divide = 262144 floor = yes modulo = 2 }
+yongle_world_schemers_0_bit_19 = { value = var:yongle_world_score_schemers_0 divide = 524288 floor = yes modulo = 2 }
+yongle_world_schemers_0_bit_20 = { value = var:yongle_world_score_schemers_0 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_schemers_0_bit_21 = { value = var:yongle_world_score_schemers_0 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_schemers_0_bit_22 = { value = var:yongle_world_score_schemers_0 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_schemers_0_bit_23 = { value = var:yongle_world_score_schemers_0 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_schemers_1_display = { value = yongle_world_reward_schemers_1_recorded multiply = 0.02 }
+yongle_world_total_schemers_1_display = { value = var:yongle_world_score_schemers_1 multiply = 0.02 }
+yongle_world_schemers_1_bit_0 = { value = var:yongle_world_score_schemers_1 divide = 1 floor = yes modulo = 2 }
+yongle_world_schemers_1_bit_1 = { value = var:yongle_world_score_schemers_1 divide = 2 floor = yes modulo = 2 }
+yongle_world_schemers_1_bit_2 = { value = var:yongle_world_score_schemers_1 divide = 4 floor = yes modulo = 2 }
+yongle_world_schemers_1_bit_3 = { value = var:yongle_world_score_schemers_1 divide = 8 floor = yes modulo = 2 }
+yongle_world_schemers_1_bit_4 = { value = var:yongle_world_score_schemers_1 divide = 16 floor = yes modulo = 2 }
+yongle_world_schemers_1_bit_5 = { value = var:yongle_world_score_schemers_1 divide = 32 floor = yes modulo = 2 }
+yongle_world_schemers_1_bit_6 = { value = var:yongle_world_score_schemers_1 divide = 64 floor = yes modulo = 2 }
+yongle_world_schemers_1_bit_7 = { value = var:yongle_world_score_schemers_1 divide = 128 floor = yes modulo = 2 }
+yongle_world_schemers_1_bit_8 = { value = var:yongle_world_score_schemers_1 divide = 256 floor = yes modulo = 2 }
+yongle_world_schemers_1_bit_9 = { value = var:yongle_world_score_schemers_1 divide = 512 floor = yes modulo = 2 }
+yongle_world_schemers_1_bit_10 = { value = var:yongle_world_score_schemers_1 divide = 1024 floor = yes modulo = 2 }
+yongle_world_schemers_1_bit_11 = { value = var:yongle_world_score_schemers_1 divide = 2048 floor = yes modulo = 2 }
+yongle_world_schemers_1_bit_12 = { value = var:yongle_world_score_schemers_1 divide = 4096 floor = yes modulo = 2 }
+yongle_world_schemers_1_bit_13 = { value = var:yongle_world_score_schemers_1 divide = 8192 floor = yes modulo = 2 }
+yongle_world_schemers_1_bit_14 = { value = var:yongle_world_score_schemers_1 divide = 16384 floor = yes modulo = 2 }
+yongle_world_schemers_1_bit_15 = { value = var:yongle_world_score_schemers_1 divide = 32768 floor = yes modulo = 2 }
+yongle_world_schemers_1_bit_16 = { value = var:yongle_world_score_schemers_1 divide = 65536 floor = yes modulo = 2 }
+yongle_world_schemers_1_bit_17 = { value = var:yongle_world_score_schemers_1 divide = 131072 floor = yes modulo = 2 }
+yongle_world_schemers_1_bit_18 = { value = var:yongle_world_score_schemers_1 divide = 262144 floor = yes modulo = 2 }
+yongle_world_schemers_1_bit_19 = { value = var:yongle_world_score_schemers_1 divide = 524288 floor = yes modulo = 2 }
+yongle_world_schemers_1_bit_20 = { value = var:yongle_world_score_schemers_1 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_schemers_1_bit_21 = { value = var:yongle_world_score_schemers_1 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_schemers_1_bit_22 = { value = var:yongle_world_score_schemers_1 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_schemers_1_bit_23 = { value = var:yongle_world_score_schemers_1 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_schemers_2_display = { value = yongle_world_reward_schemers_2_recorded multiply = 0.02 }
+yongle_world_total_schemers_2_display = { value = var:yongle_world_score_schemers_2 multiply = 0.02 }
+yongle_world_schemers_2_bit_0 = { value = var:yongle_world_score_schemers_2 divide = 1 floor = yes modulo = 2 }
+yongle_world_schemers_2_bit_1 = { value = var:yongle_world_score_schemers_2 divide = 2 floor = yes modulo = 2 }
+yongle_world_schemers_2_bit_2 = { value = var:yongle_world_score_schemers_2 divide = 4 floor = yes modulo = 2 }
+yongle_world_schemers_2_bit_3 = { value = var:yongle_world_score_schemers_2 divide = 8 floor = yes modulo = 2 }
+yongle_world_schemers_2_bit_4 = { value = var:yongle_world_score_schemers_2 divide = 16 floor = yes modulo = 2 }
+yongle_world_schemers_2_bit_5 = { value = var:yongle_world_score_schemers_2 divide = 32 floor = yes modulo = 2 }
+yongle_world_schemers_2_bit_6 = { value = var:yongle_world_score_schemers_2 divide = 64 floor = yes modulo = 2 }
+yongle_world_schemers_2_bit_7 = { value = var:yongle_world_score_schemers_2 divide = 128 floor = yes modulo = 2 }
+yongle_world_schemers_2_bit_8 = { value = var:yongle_world_score_schemers_2 divide = 256 floor = yes modulo = 2 }
+yongle_world_schemers_2_bit_9 = { value = var:yongle_world_score_schemers_2 divide = 512 floor = yes modulo = 2 }
+yongle_world_schemers_2_bit_10 = { value = var:yongle_world_score_schemers_2 divide = 1024 floor = yes modulo = 2 }
+yongle_world_schemers_2_bit_11 = { value = var:yongle_world_score_schemers_2 divide = 2048 floor = yes modulo = 2 }
+yongle_world_schemers_2_bit_12 = { value = var:yongle_world_score_schemers_2 divide = 4096 floor = yes modulo = 2 }
+yongle_world_schemers_2_bit_13 = { value = var:yongle_world_score_schemers_2 divide = 8192 floor = yes modulo = 2 }
+yongle_world_schemers_2_bit_14 = { value = var:yongle_world_score_schemers_2 divide = 16384 floor = yes modulo = 2 }
+yongle_world_schemers_2_bit_15 = { value = var:yongle_world_score_schemers_2 divide = 32768 floor = yes modulo = 2 }
+yongle_world_schemers_2_bit_16 = { value = var:yongle_world_score_schemers_2 divide = 65536 floor = yes modulo = 2 }
+yongle_world_schemers_2_bit_17 = { value = var:yongle_world_score_schemers_2 divide = 131072 floor = yes modulo = 2 }
+yongle_world_schemers_2_bit_18 = { value = var:yongle_world_score_schemers_2 divide = 262144 floor = yes modulo = 2 }
+yongle_world_schemers_2_bit_19 = { value = var:yongle_world_score_schemers_2 divide = 524288 floor = yes modulo = 2 }
+yongle_world_schemers_2_bit_20 = { value = var:yongle_world_score_schemers_2 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_schemers_2_bit_21 = { value = var:yongle_world_score_schemers_2 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_schemers_2_bit_22 = { value = var:yongle_world_score_schemers_2 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_schemers_2_bit_23 = { value = var:yongle_world_score_schemers_2 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_schemers_3_display = { value = yongle_world_reward_schemers_3_recorded multiply = 0.02 }
+yongle_world_total_schemers_3_display = { value = var:yongle_world_score_schemers_3 multiply = 0.02 }
+yongle_world_schemers_3_bit_0 = { value = var:yongle_world_score_schemers_3 divide = 1 floor = yes modulo = 2 }
+yongle_world_schemers_3_bit_1 = { value = var:yongle_world_score_schemers_3 divide = 2 floor = yes modulo = 2 }
+yongle_world_schemers_3_bit_2 = { value = var:yongle_world_score_schemers_3 divide = 4 floor = yes modulo = 2 }
+yongle_world_schemers_3_bit_3 = { value = var:yongle_world_score_schemers_3 divide = 8 floor = yes modulo = 2 }
+yongle_world_schemers_3_bit_4 = { value = var:yongle_world_score_schemers_3 divide = 16 floor = yes modulo = 2 }
+yongle_world_schemers_3_bit_5 = { value = var:yongle_world_score_schemers_3 divide = 32 floor = yes modulo = 2 }
+yongle_world_schemers_3_bit_6 = { value = var:yongle_world_score_schemers_3 divide = 64 floor = yes modulo = 2 }
+yongle_world_schemers_3_bit_7 = { value = var:yongle_world_score_schemers_3 divide = 128 floor = yes modulo = 2 }
+yongle_world_schemers_3_bit_8 = { value = var:yongle_world_score_schemers_3 divide = 256 floor = yes modulo = 2 }
+yongle_world_schemers_3_bit_9 = { value = var:yongle_world_score_schemers_3 divide = 512 floor = yes modulo = 2 }
+yongle_world_schemers_3_bit_10 = { value = var:yongle_world_score_schemers_3 divide = 1024 floor = yes modulo = 2 }
+yongle_world_schemers_3_bit_11 = { value = var:yongle_world_score_schemers_3 divide = 2048 floor = yes modulo = 2 }
+yongle_world_schemers_3_bit_12 = { value = var:yongle_world_score_schemers_3 divide = 4096 floor = yes modulo = 2 }
+yongle_world_schemers_3_bit_13 = { value = var:yongle_world_score_schemers_3 divide = 8192 floor = yes modulo = 2 }
+yongle_world_schemers_3_bit_14 = { value = var:yongle_world_score_schemers_3 divide = 16384 floor = yes modulo = 2 }
+yongle_world_schemers_3_bit_15 = { value = var:yongle_world_score_schemers_3 divide = 32768 floor = yes modulo = 2 }
+yongle_world_schemers_3_bit_16 = { value = var:yongle_world_score_schemers_3 divide = 65536 floor = yes modulo = 2 }
+yongle_world_schemers_3_bit_17 = { value = var:yongle_world_score_schemers_3 divide = 131072 floor = yes modulo = 2 }
+yongle_world_schemers_3_bit_18 = { value = var:yongle_world_score_schemers_3 divide = 262144 floor = yes modulo = 2 }
+yongle_world_schemers_3_bit_19 = { value = var:yongle_world_score_schemers_3 divide = 524288 floor = yes modulo = 2 }
+yongle_world_schemers_3_bit_20 = { value = var:yongle_world_score_schemers_3 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_schemers_3_bit_21 = { value = var:yongle_world_score_schemers_3 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_schemers_3_bit_22 = { value = var:yongle_world_score_schemers_3 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_schemers_3_bit_23 = { value = var:yongle_world_score_schemers_3 divide = 8388608 floor = yes modulo = 2 }
+yongle_world_person_schemers_4_display = { value = yongle_world_reward_schemers_4_recorded multiply = 0.02 }
+yongle_world_total_schemers_4_display = { value = var:yongle_world_score_schemers_4 multiply = 0.02 }
+yongle_world_schemers_4_bit_0 = { value = var:yongle_world_score_schemers_4 divide = 1 floor = yes modulo = 2 }
+yongle_world_schemers_4_bit_1 = { value = var:yongle_world_score_schemers_4 divide = 2 floor = yes modulo = 2 }
+yongle_world_schemers_4_bit_2 = { value = var:yongle_world_score_schemers_4 divide = 4 floor = yes modulo = 2 }
+yongle_world_schemers_4_bit_3 = { value = var:yongle_world_score_schemers_4 divide = 8 floor = yes modulo = 2 }
+yongle_world_schemers_4_bit_4 = { value = var:yongle_world_score_schemers_4 divide = 16 floor = yes modulo = 2 }
+yongle_world_schemers_4_bit_5 = { value = var:yongle_world_score_schemers_4 divide = 32 floor = yes modulo = 2 }
+yongle_world_schemers_4_bit_6 = { value = var:yongle_world_score_schemers_4 divide = 64 floor = yes modulo = 2 }
+yongle_world_schemers_4_bit_7 = { value = var:yongle_world_score_schemers_4 divide = 128 floor = yes modulo = 2 }
+yongle_world_schemers_4_bit_8 = { value = var:yongle_world_score_schemers_4 divide = 256 floor = yes modulo = 2 }
+yongle_world_schemers_4_bit_9 = { value = var:yongle_world_score_schemers_4 divide = 512 floor = yes modulo = 2 }
+yongle_world_schemers_4_bit_10 = { value = var:yongle_world_score_schemers_4 divide = 1024 floor = yes modulo = 2 }
+yongle_world_schemers_4_bit_11 = { value = var:yongle_world_score_schemers_4 divide = 2048 floor = yes modulo = 2 }
+yongle_world_schemers_4_bit_12 = { value = var:yongle_world_score_schemers_4 divide = 4096 floor = yes modulo = 2 }
+yongle_world_schemers_4_bit_13 = { value = var:yongle_world_score_schemers_4 divide = 8192 floor = yes modulo = 2 }
+yongle_world_schemers_4_bit_14 = { value = var:yongle_world_score_schemers_4 divide = 16384 floor = yes modulo = 2 }
+yongle_world_schemers_4_bit_15 = { value = var:yongle_world_score_schemers_4 divide = 32768 floor = yes modulo = 2 }
+yongle_world_schemers_4_bit_16 = { value = var:yongle_world_score_schemers_4 divide = 65536 floor = yes modulo = 2 }
+yongle_world_schemers_4_bit_17 = { value = var:yongle_world_score_schemers_4 divide = 131072 floor = yes modulo = 2 }
+yongle_world_schemers_4_bit_18 = { value = var:yongle_world_score_schemers_4 divide = 262144 floor = yes modulo = 2 }
+yongle_world_schemers_4_bit_19 = { value = var:yongle_world_score_schemers_4 divide = 524288 floor = yes modulo = 2 }
+yongle_world_schemers_4_bit_20 = { value = var:yongle_world_score_schemers_4 divide = 1048576 floor = yes modulo = 2 }
+yongle_world_schemers_4_bit_21 = { value = var:yongle_world_score_schemers_4 divide = 2097152 floor = yes modulo = 2 }
+yongle_world_schemers_4_bit_22 = { value = var:yongle_world_score_schemers_4 divide = 4194304 floor = yes modulo = 2 }
+yongle_world_schemers_4_bit_23 = { value = var:yongle_world_score_schemers_4 divide = 8388608 floor = yes modulo = 2 }

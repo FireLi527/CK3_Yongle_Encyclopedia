@@ -1,0 +1,3218 @@
+﻿yongle_maa_longbowmen_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_longbowmen_third_reward } add = 1 }
+}
+yongle_maa_longbowmen_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_longbowmen_successes }
+        add = var:yongle_maa_longbowmen_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_longbowmen }
+        add = 1
+    }
+}
+yongle_maa_longbowmen_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_longbowmen_contribution } add = 1 } }
+yongle_maa_longbowmen_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_longbowmen_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_longbowmen_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_longbowmen_hills_study_3 } add = 1 }
+}
+yongle_maa_huscarl_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_huscarl_third_reward } add = 1 }
+}
+yongle_maa_huscarl_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_huscarl_successes }
+        add = var:yongle_maa_huscarl_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_huscarl }
+        add = 1
+    }
+}
+yongle_maa_huscarl_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_huscarl_contribution } add = 1 } }
+yongle_maa_huscarl_taiga_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_huscarl_taiga_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_huscarl_taiga_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_huscarl_taiga_study_3 } add = 1 }
+}
+yongle_maa_huscarl_forest_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_huscarl_forest_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_huscarl_forest_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_huscarl_forest_study_3 } add = 1 }
+}
+yongle_maa_cataphract_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_cataphract_third_reward } add = 1 }
+}
+yongle_maa_cataphract_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_cataphract_successes }
+        add = var:yongle_maa_cataphract_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_cataphract }
+        add = 1
+    }
+}
+yongle_maa_cataphract_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_cataphract_contribution } add = 1 } }
+yongle_maa_cataphract_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_cataphract_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_cataphract_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_cataphract_plains_study_3 } add = 1 }
+}
+yongle_maa_cataphract_drylands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_cataphract_drylands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_cataphract_drylands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_cataphract_drylands_study_3 } add = 1 }
+}
+yongle_maa_vigmen_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_vigmen_third_reward } add = 1 }
+}
+yongle_maa_vigmen_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_vigmen_successes }
+        add = var:yongle_maa_vigmen_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_vigmen }
+        add = 1
+    }
+}
+yongle_maa_vigmen_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_vigmen_contribution } add = 1 } }
+yongle_maa_vigmen_farmlands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_vigmen_farmlands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_vigmen_farmlands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_vigmen_farmlands_study_3 } add = 1 }
+}
+yongle_maa_vigmen_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_vigmen_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_vigmen_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_vigmen_plains_study_3 } add = 1 }
+}
+yongle_maa_vigmen_taiga_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_vigmen_taiga_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_vigmen_taiga_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_vigmen_taiga_study_3 } add = 1 }
+}
+yongle_maa_bondi_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_bondi_third_reward } add = 1 }
+}
+yongle_maa_bondi_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_bondi_successes }
+        add = var:yongle_maa_bondi_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_bondi }
+        add = 1
+    }
+}
+yongle_maa_bondi_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_bondi_contribution } add = 1 } }
+yongle_maa_bondi_farmlands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_bondi_farmlands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_bondi_farmlands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_bondi_farmlands_study_3 } add = 1 }
+}
+yongle_maa_bondi_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_bondi_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_bondi_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_bondi_plains_study_3 } add = 1 }
+}
+yongle_maa_varangian_veterans_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_varangian_veterans_third_reward } add = 1 }
+}
+yongle_maa_varangian_veterans_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_varangian_veterans_successes }
+        add = var:yongle_maa_varangian_veterans_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_varangian_veterans }
+        add = 1
+    }
+}
+yongle_maa_varangian_veterans_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_varangian_veterans_contribution } add = 1 } }
+yongle_maa_varangian_veterans_farmlands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_varangian_veterans_farmlands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_varangian_veterans_farmlands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_varangian_veterans_farmlands_study_3 } add = 1 }
+}
+yongle_maa_varangian_veterans_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_varangian_veterans_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_varangian_veterans_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_varangian_veterans_plains_study_3 } add = 1 }
+}
+yongle_maa_varangian_veterans_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_varangian_veterans_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_varangian_veterans_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_varangian_veterans_hills_study_3 } add = 1 }
+}
+yongle_maa_zhanmadao_infantry_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_zhanmadao_infantry_third_reward } add = 1 }
+}
+yongle_maa_zhanmadao_infantry_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_zhanmadao_infantry_successes }
+        add = var:yongle_maa_zhanmadao_infantry_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_zhanmadao_infantry }
+        add = 1
+    }
+}
+yongle_maa_zhanmadao_infantry_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_zhanmadao_infantry_contribution } add = 1 } }
+yongle_maa_zhanmadao_infantry_farmlands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_zhanmadao_infantry_farmlands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_zhanmadao_infantry_farmlands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_zhanmadao_infantry_farmlands_study_3 } add = 1 }
+}
+yongle_maa_zhanmadao_infantry_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_zhanmadao_infantry_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_zhanmadao_infantry_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_zhanmadao_infantry_plains_study_3 } add = 1 }
+}
+yongle_maa_zhanmadao_infantry_terraced_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_zhanmadao_infantry_terraced_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_zhanmadao_infantry_terraced_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_zhanmadao_infantry_terraced_hills_study_3 } add = 1 }
+}
+yongle_maa_burenjia_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_burenjia_third_reward } add = 1 }
+}
+yongle_maa_burenjia_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_burenjia_successes }
+        add = var:yongle_maa_burenjia_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_burenjia }
+        add = 1
+    }
+}
+yongle_maa_burenjia_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_burenjia_contribution } add = 1 } }
+yongle_maa_burenjia_farmlands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_burenjia_farmlands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_burenjia_farmlands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_burenjia_farmlands_study_3 } add = 1 }
+}
+yongle_maa_burenjia_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_burenjia_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_burenjia_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_burenjia_plains_study_3 } add = 1 }
+}
+yongle_maa_burenjia_terraced_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_burenjia_terraced_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_burenjia_terraced_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_burenjia_terraced_hills_study_3 } add = 1 }
+}
+yongle_maa_burenjia_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_burenjia_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_burenjia_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_burenjia_hills_study_3 } add = 1 }
+}
+yongle_maa_black_armor_cavalry_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_black_armor_cavalry_third_reward } add = 1 }
+}
+yongle_maa_black_armor_cavalry_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_black_armor_cavalry_successes }
+        add = var:yongle_maa_black_armor_cavalry_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_black_armor_cavalry }
+        add = 1
+    }
+}
+yongle_maa_black_armor_cavalry_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_black_armor_cavalry_contribution } add = 1 } }
+yongle_maa_black_armor_cavalry_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_black_armor_cavalry_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_black_armor_cavalry_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_black_armor_cavalry_plains_study_3 } add = 1 }
+}
+yongle_maa_black_armor_cavalry_drylands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_black_armor_cavalry_drylands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_black_armor_cavalry_drylands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_black_armor_cavalry_drylands_study_3 } add = 1 }
+}
+yongle_maa_shenbigong_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_shenbigong_third_reward } add = 1 }
+}
+yongle_maa_shenbigong_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_shenbigong_successes }
+        add = var:yongle_maa_shenbigong_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_shenbigong }
+        add = 1
+    }
+}
+yongle_maa_shenbigong_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_shenbigong_contribution } add = 1 } }
+yongle_maa_shenbigong_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_shenbigong_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_shenbigong_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_shenbigong_hills_study_3 } add = 1 }
+}
+yongle_maa_shenbigong_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_shenbigong_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_shenbigong_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_shenbigong_mountains_study_3 } add = 1 }
+}
+yongle_maa_fire_lancers_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_fire_lancers_third_reward } add = 1 }
+}
+yongle_maa_fire_lancers_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_fire_lancers_successes }
+        add = var:yongle_maa_fire_lancers_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_fire_lancers }
+        add = 1
+    }
+}
+yongle_maa_fire_lancers_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_fire_lancers_contribution } add = 1 } }
+yongle_maa_rocket_carts_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_rocket_carts_third_reward } add = 1 }
+}
+yongle_maa_rocket_carts_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_rocket_carts_successes }
+        add = var:yongle_maa_rocket_carts_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_rocket_carts }
+        add = 1
+    }
+}
+yongle_maa_rocket_carts_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_rocket_carts_contribution } add = 1 } }
+yongle_maa_rocket_carts_farmlands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_rocket_carts_farmlands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_rocket_carts_farmlands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_rocket_carts_farmlands_study_3 } add = 1 }
+}
+yongle_maa_rocket_carts_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_rocket_carts_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_rocket_carts_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_rocket_carts_plains_study_3 } add = 1 }
+}
+yongle_maa_rocket_carts_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_rocket_carts_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_rocket_carts_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_rocket_carts_hills_study_3 } add = 1 }
+}
+yongle_maa_rocket_carts_terraced_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_rocket_carts_terraced_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_rocket_carts_terraced_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_rocket_carts_terraced_hills_study_3 } add = 1 }
+}
+yongle_maa_landsknecht_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_landsknecht_third_reward } add = 1 }
+}
+yongle_maa_landsknecht_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_landsknecht_successes }
+        add = var:yongle_maa_landsknecht_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_landsknecht }
+        add = 1
+    }
+}
+yongle_maa_landsknecht_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_landsknecht_contribution } add = 1 } }
+yongle_maa_landsknecht_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_landsknecht_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_landsknecht_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_landsknecht_mountains_study_3 } add = 1 }
+}
+yongle_maa_landsknecht_desert_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_landsknecht_desert_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_landsknecht_desert_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_landsknecht_desert_mountains_study_3 } add = 1 }
+}
+yongle_maa_landsknecht_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_landsknecht_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_landsknecht_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_landsknecht_hills_study_3 } add = 1 }
+}
+yongle_maa_goedendag_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_goedendag_third_reward } add = 1 }
+}
+yongle_maa_goedendag_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_goedendag_successes }
+        add = var:yongle_maa_goedendag_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_goedendag }
+        add = 1
+    }
+}
+yongle_maa_goedendag_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_goedendag_contribution } add = 1 } }
+yongle_maa_gendarme_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_gendarme_third_reward } add = 1 }
+}
+yongle_maa_gendarme_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_gendarme_successes }
+        add = var:yongle_maa_gendarme_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_gendarme }
+        add = 1
+    }
+}
+yongle_maa_gendarme_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_gendarme_contribution } add = 1 } }
+yongle_maa_gendarme_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_gendarme_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_gendarme_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_gendarme_plains_study_3 } add = 1 }
+}
+yongle_maa_gendarme_drylands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_gendarme_drylands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_gendarme_drylands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_gendarme_drylands_study_3 } add = 1 }
+}
+yongle_maa_chasseur_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_chasseur_third_reward } add = 1 }
+}
+yongle_maa_chasseur_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_chasseur_successes }
+        add = var:yongle_maa_chasseur_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_chasseur }
+        add = 1
+    }
+}
+yongle_maa_chasseur_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_chasseur_contribution } add = 1 } }
+yongle_maa_chasseur_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_chasseur_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_chasseur_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_chasseur_plains_study_3 } add = 1 }
+}
+yongle_maa_chasseur_drylands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_chasseur_drylands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_chasseur_drylands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_chasseur_drylands_study_3 } add = 1 }
+}
+yongle_maa_chasseur_desert_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_chasseur_desert_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_chasseur_desert_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_chasseur_desert_study_3 } add = 1 }
+}
+yongle_maa_picchieri_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_picchieri_third_reward } add = 1 }
+}
+yongle_maa_picchieri_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_picchieri_successes }
+        add = var:yongle_maa_picchieri_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_picchieri }
+        add = 1
+    }
+}
+yongle_maa_picchieri_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_picchieri_contribution } add = 1 } }
+yongle_maa_picchieri_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_picchieri_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_picchieri_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_picchieri_mountains_study_3 } add = 1 }
+}
+yongle_maa_picchieri_desert_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_picchieri_desert_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_picchieri_desert_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_picchieri_desert_mountains_study_3 } add = 1 }
+}
+yongle_maa_picchieri_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_picchieri_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_picchieri_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_picchieri_hills_study_3 } add = 1 }
+}
+yongle_maa_condottieri_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_condottieri_third_reward } add = 1 }
+}
+yongle_maa_condottieri_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_condottieri_successes }
+        add = var:yongle_maa_condottieri_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_condottieri }
+        add = 1
+    }
+}
+yongle_maa_condottieri_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_condottieri_contribution } add = 1 } }
+yongle_maa_condottieri_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_condottieri_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_condottieri_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_condottieri_plains_study_3 } add = 1 }
+}
+yongle_maa_condottieri_drylands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_condottieri_drylands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_condottieri_drylands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_condottieri_drylands_study_3 } add = 1 }
+}
+yongle_maa_praetorian_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_praetorian_third_reward } add = 1 }
+}
+yongle_maa_praetorian_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_praetorian_successes }
+        add = var:yongle_maa_praetorian_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_praetorian }
+        add = 1
+    }
+}
+yongle_maa_praetorian_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_praetorian_contribution } add = 1 } }
+yongle_maa_caballero_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_caballero_third_reward } add = 1 }
+}
+yongle_maa_caballero_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_caballero_successes }
+        add = var:yongle_maa_caballero_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_caballero }
+        add = 1
+    }
+}
+yongle_maa_caballero_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_caballero_contribution } add = 1 } }
+yongle_maa_caballero_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_caballero_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_caballero_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_caballero_hills_study_3 } add = 1 }
+}
+yongle_maa_caballero_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_caballero_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_caballero_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_caballero_plains_study_3 } add = 1 }
+}
+yongle_maa_caballero_drylands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_caballero_drylands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_caballero_drylands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_caballero_drylands_study_3 } add = 1 }
+}
+yongle_maa_monaspa_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_monaspa_third_reward } add = 1 }
+}
+yongle_maa_monaspa_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_monaspa_successes }
+        add = var:yongle_maa_monaspa_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_monaspa }
+        add = 1
+    }
+}
+yongle_maa_monaspa_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_monaspa_contribution } add = 1 } }
+yongle_maa_monaspa_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_monaspa_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_monaspa_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_monaspa_hills_study_3 } add = 1 }
+}
+yongle_maa_monaspa_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_monaspa_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_monaspa_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_monaspa_mountains_study_3 } add = 1 }
+}
+yongle_maa_hobelar_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_hobelar_third_reward } add = 1 }
+}
+yongle_maa_hobelar_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_hobelar_successes }
+        add = var:yongle_maa_hobelar_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_hobelar }
+        add = 1
+    }
+}
+yongle_maa_hobelar_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_hobelar_contribution } add = 1 } }
+yongle_maa_hobelar_forest_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_hobelar_forest_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_hobelar_forest_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_hobelar_forest_study_3 } add = 1 }
+}
+yongle_maa_hobelar_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_hobelar_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_hobelar_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_hobelar_hills_study_3 } add = 1 }
+}
+yongle_maa_schiltron_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_schiltron_third_reward } add = 1 }
+}
+yongle_maa_schiltron_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_schiltron_successes }
+        add = var:yongle_maa_schiltron_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_schiltron }
+        add = 1
+    }
+}
+yongle_maa_schiltron_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_schiltron_contribution } add = 1 } }
+yongle_maa_schiltron_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_schiltron_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_schiltron_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_schiltron_mountains_study_3 } add = 1 }
+}
+yongle_maa_schiltron_desert_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_schiltron_desert_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_schiltron_desert_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_schiltron_desert_mountains_study_3 } add = 1 }
+}
+yongle_maa_schiltron_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_schiltron_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_schiltron_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_schiltron_hills_study_3 } add = 1 }
+}
+yongle_maa_schiltron_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_schiltron_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_schiltron_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_schiltron_plains_study_3 } add = 1 }
+}
+yongle_maa_metsanvartija_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_metsanvartija_third_reward } add = 1 }
+}
+yongle_maa_metsanvartija_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_metsanvartija_successes }
+        add = var:yongle_maa_metsanvartija_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_metsanvartija }
+        add = 1
+    }
+}
+yongle_maa_metsanvartija_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_metsanvartija_contribution } add = 1 } }
+yongle_maa_metsanvartija_forest_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_metsanvartija_forest_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_metsanvartija_forest_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_metsanvartija_forest_study_3 } add = 1 }
+}
+yongle_maa_metsanvartija_taiga_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_metsanvartija_taiga_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_metsanvartija_taiga_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_metsanvartija_taiga_study_3 } add = 1 }
+}
+yongle_maa_horse_archers_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_horse_archers_third_reward } add = 1 }
+}
+yongle_maa_horse_archers_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_horse_archers_successes }
+        add = var:yongle_maa_horse_archers_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_horse_archers }
+        add = 1
+    }
+}
+yongle_maa_horse_archers_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_horse_archers_contribution } add = 1 } }
+yongle_maa_horse_archers_steppe_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_horse_archers_steppe_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_horse_archers_steppe_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_horse_archers_steppe_study_3 } add = 1 }
+}
+yongle_maa_horse_archers_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_horse_archers_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_horse_archers_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_horse_archers_plains_study_3 } add = 1 }
+}
+yongle_maa_horse_archers_drylands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_horse_archers_drylands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_horse_archers_drylands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_horse_archers_drylands_study_3 } add = 1 }
+}
+yongle_maa_ayyar_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_ayyar_third_reward } add = 1 }
+}
+yongle_maa_ayyar_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_ayyar_successes }
+        add = var:yongle_maa_ayyar_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_ayyar }
+        add = 1
+    }
+}
+yongle_maa_ayyar_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_ayyar_contribution } add = 1 } }
+yongle_maa_mubarizun_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_mubarizun_third_reward } add = 1 }
+}
+yongle_maa_mubarizun_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_mubarizun_successes }
+        add = var:yongle_maa_mubarizun_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_mubarizun }
+        add = 1
+    }
+}
+yongle_maa_mubarizun_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_mubarizun_contribution } add = 1 } }
+yongle_maa_mulaththamun_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_mulaththamun_third_reward } add = 1 }
+}
+yongle_maa_mulaththamun_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_mulaththamun_successes }
+        add = var:yongle_maa_mulaththamun_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_mulaththamun }
+        add = 1
+    }
+}
+yongle_maa_mulaththamun_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_mulaththamun_contribution } add = 1 } }
+yongle_maa_mulaththamun_drylands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_mulaththamun_drylands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_mulaththamun_drylands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_mulaththamun_drylands_study_3 } add = 1 }
+}
+yongle_maa_mulaththamun_desert_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_mulaththamun_desert_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_mulaththamun_desert_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_mulaththamun_desert_study_3 } add = 1 }
+}
+yongle_maa_mulaththamun_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_mulaththamun_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_mulaththamun_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_mulaththamun_plains_study_3 } add = 1 }
+}
+yongle_maa_mulaththamun_oasis_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_mulaththamun_oasis_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_mulaththamun_oasis_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_mulaththamun_oasis_study_3 } add = 1 }
+}
+yongle_maa_archers_of_the_nile_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_archers_of_the_nile_third_reward } add = 1 }
+}
+yongle_maa_archers_of_the_nile_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_archers_of_the_nile_successes }
+        add = var:yongle_maa_archers_of_the_nile_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_archers_of_the_nile }
+        add = 1
+    }
+}
+yongle_maa_archers_of_the_nile_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_archers_of_the_nile_contribution } add = 1 } }
+yongle_maa_archers_of_the_nile_floodplains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_archers_of_the_nile_floodplains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_archers_of_the_nile_floodplains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_archers_of_the_nile_floodplains_study_3 } add = 1 }
+}
+yongle_maa_archers_of_the_nile_oasis_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_archers_of_the_nile_oasis_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_archers_of_the_nile_oasis_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_archers_of_the_nile_oasis_study_3 } add = 1 }
+}
+yongle_maa_archers_of_the_nile_drylands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_archers_of_the_nile_drylands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_archers_of_the_nile_drylands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_archers_of_the_nile_drylands_study_3 } add = 1 }
+}
+yongle_maa_paiks_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_paiks_third_reward } add = 1 }
+}
+yongle_maa_paiks_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_paiks_successes }
+        add = var:yongle_maa_paiks_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_paiks }
+        add = 1
+    }
+}
+yongle_maa_paiks_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_paiks_contribution } add = 1 } }
+yongle_maa_paiks_jungle_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_paiks_jungle_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_paiks_jungle_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_paiks_jungle_study_3 } add = 1 }
+}
+yongle_maa_paiks_forest_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_paiks_forest_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_paiks_forest_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_paiks_forest_study_3 } add = 1 }
+}
+yongle_maa_paiks_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_paiks_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_paiks_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_paiks_hills_study_3 } add = 1 }
+}
+yongle_maa_druzhina_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_druzhina_third_reward } add = 1 }
+}
+yongle_maa_druzhina_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_druzhina_successes }
+        add = var:yongle_maa_druzhina_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_druzhina }
+        add = 1
+    }
+}
+yongle_maa_druzhina_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_druzhina_contribution } add = 1 } }
+yongle_maa_hussar_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_hussar_third_reward } add = 1 }
+}
+yongle_maa_hussar_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_hussar_successes }
+        add = var:yongle_maa_hussar_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_hussar }
+        add = 1
+    }
+}
+yongle_maa_hussar_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_hussar_contribution } add = 1 } }
+yongle_maa_hussar_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_hussar_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_hussar_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_hussar_plains_study_3 } add = 1 }
+}
+yongle_maa_hussar_drylands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_hussar_drylands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_hussar_drylands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_hussar_drylands_study_3 } add = 1 }
+}
+yongle_maa_horn_warrior_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_horn_warrior_third_reward } add = 1 }
+}
+yongle_maa_horn_warrior_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_horn_warrior_successes }
+        add = var:yongle_maa_horn_warrior_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_horn_warrior }
+        add = 1
+    }
+}
+yongle_maa_horn_warrior_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_horn_warrior_contribution } add = 1 } }
+yongle_maa_horn_warrior_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_horn_warrior_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_horn_warrior_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_horn_warrior_mountains_study_3 } add = 1 }
+}
+yongle_maa_horn_warrior_desert_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_horn_warrior_desert_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_horn_warrior_desert_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_horn_warrior_desert_mountains_study_3 } add = 1 }
+}
+yongle_maa_horn_warrior_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_horn_warrior_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_horn_warrior_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_horn_warrior_hills_study_3 } add = 1 }
+}
+yongle_maa_bush_hunter_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_bush_hunter_third_reward } add = 1 }
+}
+yongle_maa_bush_hunter_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_bush_hunter_successes }
+        add = var:yongle_maa_bush_hunter_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_bush_hunter }
+        add = 1
+    }
+}
+yongle_maa_bush_hunter_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_bush_hunter_contribution } add = 1 } }
+yongle_maa_bush_hunter_jungle_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_bush_hunter_jungle_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_bush_hunter_jungle_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_bush_hunter_jungle_study_3 } add = 1 }
+}
+yongle_maa_bush_hunter_forest_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_bush_hunter_forest_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_bush_hunter_forest_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_bush_hunter_forest_study_3 } add = 1 }
+}
+yongle_maa_bush_hunter_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_bush_hunter_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_bush_hunter_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_bush_hunter_hills_study_3 } add = 1 }
+}
+yongle_maa_shomer_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_shomer_third_reward } add = 1 }
+}
+yongle_maa_shomer_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_shomer_successes }
+        add = var:yongle_maa_shomer_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_shomer }
+        add = 1
+    }
+}
+yongle_maa_shomer_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_shomer_contribution } add = 1 } }
+yongle_maa_garudas_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_garudas_third_reward } add = 1 }
+}
+yongle_maa_garudas_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_garudas_successes }
+        add = var:yongle_maa_garudas_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_garudas }
+        add = 1
+    }
+}
+yongle_maa_garudas_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_garudas_contribution } add = 1 } }
+yongle_maa_garudas_jungle_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_garudas_jungle_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_garudas_jungle_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_garudas_jungle_study_3 } add = 1 }
+}
+yongle_maa_garudas_forest_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_garudas_forest_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_garudas_forest_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_garudas_forest_study_3 } add = 1 }
+}
+yongle_maa_khandayat_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_khandayat_third_reward } add = 1 }
+}
+yongle_maa_khandayat_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_khandayat_successes }
+        add = var:yongle_maa_khandayat_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_khandayat }
+        add = 1
+    }
+}
+yongle_maa_khandayat_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_khandayat_contribution } add = 1 } }
+yongle_maa_khandayat_jungle_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_khandayat_jungle_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_khandayat_jungle_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_khandayat_jungle_study_3 } add = 1 }
+}
+yongle_maa_mountaineer_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_mountaineer_third_reward } add = 1 }
+}
+yongle_maa_mountaineer_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_mountaineer_successes }
+        add = var:yongle_maa_mountaineer_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_mountaineer }
+        add = 1
+    }
+}
+yongle_maa_mountaineer_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_mountaineer_contribution } add = 1 } }
+yongle_maa_mountaineer_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_mountaineer_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_mountaineer_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_mountaineer_mountains_study_3 } add = 1 }
+}
+yongle_maa_mountaineer_desert_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_mountaineer_desert_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_mountaineer_desert_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_mountaineer_desert_mountains_study_3 } add = 1 }
+}
+yongle_maa_sahel_horsemen_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_sahel_horsemen_third_reward } add = 1 }
+}
+yongle_maa_sahel_horsemen_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_sahel_horsemen_successes }
+        add = var:yongle_maa_sahel_horsemen_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_sahel_horsemen }
+        add = 1
+    }
+}
+yongle_maa_sahel_horsemen_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_sahel_horsemen_contribution } add = 1 } }
+yongle_maa_sahel_horsemen_drylands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_sahel_horsemen_drylands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_sahel_horsemen_drylands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_sahel_horsemen_drylands_study_3 } add = 1 }
+}
+yongle_maa_sahel_horsemen_floodplains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_sahel_horsemen_floodplains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_sahel_horsemen_floodplains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_sahel_horsemen_floodplains_study_3 } add = 1 }
+}
+yongle_maa_sahel_horsemen_desert_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_sahel_horsemen_desert_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_sahel_horsemen_desert_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_sahel_horsemen_desert_study_3 } add = 1 }
+}
+yongle_maa_sahel_horsemen_oasis_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_sahel_horsemen_oasis_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_sahel_horsemen_oasis_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_sahel_horsemen_oasis_study_3 } add = 1 }
+}
+yongle_maa_guinea_warrior_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_guinea_warrior_third_reward } add = 1 }
+}
+yongle_maa_guinea_warrior_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_guinea_warrior_successes }
+        add = var:yongle_maa_guinea_warrior_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_guinea_warrior }
+        add = 1
+    }
+}
+yongle_maa_guinea_warrior_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_guinea_warrior_contribution } add = 1 } }
+yongle_maa_guinea_warrior_forest_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_guinea_warrior_forest_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_guinea_warrior_forest_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_guinea_warrior_forest_study_3 } add = 1 }
+}
+yongle_maa_guinea_warrior_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_guinea_warrior_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_guinea_warrior_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_guinea_warrior_hills_study_3 } add = 1 }
+}
+yongle_maa_guinea_warrior_drylands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_guinea_warrior_drylands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_guinea_warrior_drylands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_guinea_warrior_drylands_study_3 } add = 1 }
+}
+yongle_maa_sarawit_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_sarawit_third_reward } add = 1 }
+}
+yongle_maa_sarawit_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_sarawit_successes }
+        add = var:yongle_maa_sarawit_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_sarawit }
+        add = 1
+    }
+}
+yongle_maa_sarawit_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_sarawit_contribution } add = 1 } }
+yongle_maa_sarawit_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_sarawit_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_sarawit_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_sarawit_mountains_study_3 } add = 1 }
+}
+yongle_maa_sarawit_desert_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_sarawit_desert_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_sarawit_desert_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_sarawit_desert_mountains_study_3 } add = 1 }
+}
+yongle_maa_sarawit_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_sarawit_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_sarawit_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_sarawit_hills_study_3 } add = 1 }
+}
+yongle_maa_abudrar_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_abudrar_third_reward } add = 1 }
+}
+yongle_maa_abudrar_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_abudrar_successes }
+        add = var:yongle_maa_abudrar_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_abudrar }
+        add = 1
+    }
+}
+yongle_maa_abudrar_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_abudrar_contribution } add = 1 } }
+yongle_maa_abudrar_desert_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_abudrar_desert_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_abudrar_desert_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_abudrar_desert_mountains_study_3 } add = 1 }
+}
+yongle_maa_abudrar_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_abudrar_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_abudrar_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_abudrar_mountains_study_3 } add = 1 }
+}
+yongle_maa_abudrar_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_abudrar_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_abudrar_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_abudrar_hills_study_3 } add = 1 }
+}
+yongle_maa_zbrojnosh_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_zbrojnosh_third_reward } add = 1 }
+}
+yongle_maa_zbrojnosh_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_zbrojnosh_successes }
+        add = var:yongle_maa_zbrojnosh_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_zbrojnosh }
+        add = 1
+    }
+}
+yongle_maa_zbrojnosh_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_zbrojnosh_contribution } add = 1 } }
+yongle_maa_zbrojnosh_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_zbrojnosh_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_zbrojnosh_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_zbrojnosh_hills_study_3 } add = 1 }
+}
+yongle_maa_zbrojnosh_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_zbrojnosh_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_zbrojnosh_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_zbrojnosh_mountains_study_3 } add = 1 }
+}
+yongle_maa_zbrojnosh_forest_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_zbrojnosh_forest_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_zbrojnosh_forest_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_zbrojnosh_forest_study_3 } add = 1 }
+}
+yongle_maa_palace_guards_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_palace_guards_third_reward } add = 1 }
+}
+yongle_maa_palace_guards_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_palace_guards_successes }
+        add = var:yongle_maa_palace_guards_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_palace_guards }
+        add = 1
+    }
+}
+yongle_maa_palace_guards_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_palace_guards_contribution } add = 1 } }
+yongle_maa_palace_guards_jungle_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_palace_guards_jungle_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_palace_guards_jungle_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_palace_guards_jungle_study_3 } add = 1 }
+}
+yongle_maa_palace_guards_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_palace_guards_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_palace_guards_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_palace_guards_hills_study_3 } add = 1 }
+}
+yongle_maa_guanch_vaulter_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_guanch_vaulter_third_reward } add = 1 }
+}
+yongle_maa_guanch_vaulter_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_guanch_vaulter_successes }
+        add = var:yongle_maa_guanch_vaulter_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_guanch_vaulter }
+        add = 1
+    }
+}
+yongle_maa_guanch_vaulter_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_guanch_vaulter_contribution } add = 1 } }
+yongle_maa_guanch_vaulter_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_guanch_vaulter_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_guanch_vaulter_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_guanch_vaulter_hills_study_3 } add = 1 }
+}
+yongle_maa_guanch_vaulter_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_guanch_vaulter_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_guanch_vaulter_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_guanch_vaulter_mountains_study_3 } add = 1 }
+}
+yongle_maa_guanch_vaulter_desert_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_guanch_vaulter_desert_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_guanch_vaulter_desert_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_guanch_vaulter_desert_mountains_study_3 } add = 1 }
+}
+yongle_maa_guanch_vaulter_wetlands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_guanch_vaulter_wetlands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_guanch_vaulter_wetlands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_guanch_vaulter_wetlands_study_3 } add = 1 }
+}
+yongle_maa_teulu_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_teulu_third_reward } add = 1 }
+}
+yongle_maa_teulu_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_teulu_successes }
+        add = var:yongle_maa_teulu_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_teulu }
+        add = 1
+    }
+}
+yongle_maa_teulu_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_teulu_contribution } add = 1 } }
+yongle_maa_teulu_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_teulu_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_teulu_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_teulu_hills_study_3 } add = 1 }
+}
+yongle_maa_teulu_forest_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_teulu_forest_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_teulu_forest_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_teulu_forest_study_3 } add = 1 }
+}
+yongle_maa_teulu_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_teulu_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_teulu_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_teulu_plains_study_3 } add = 1 }
+}
+yongle_maa_asawira_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_asawira_third_reward } add = 1 }
+}
+yongle_maa_asawira_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_asawira_successes }
+        add = var:yongle_maa_asawira_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_asawira }
+        add = 1
+    }
+}
+yongle_maa_asawira_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_asawira_contribution } add = 1 } }
+yongle_maa_asawira_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_asawira_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_asawira_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_asawira_plains_study_3 } add = 1 }
+}
+yongle_maa_asawira_drylands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_asawira_drylands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_asawira_drylands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_asawira_drylands_study_3 } add = 1 }
+}
+yongle_maa_asawira_desert_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_asawira_desert_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_asawira_desert_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_asawira_desert_mountains_study_3 } add = 1 }
+}
+yongle_maa_tarkhan_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_tarkhan_third_reward } add = 1 }
+}
+yongle_maa_tarkhan_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_tarkhan_successes }
+        add = var:yongle_maa_tarkhan_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_tarkhan }
+        add = 1
+    }
+}
+yongle_maa_tarkhan_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_tarkhan_contribution } add = 1 } }
+yongle_maa_tarkhan_oasis_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_tarkhan_oasis_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_tarkhan_oasis_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_tarkhan_oasis_study_3 } add = 1 }
+}
+yongle_maa_tarkhan_drylands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_tarkhan_drylands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_tarkhan_drylands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_tarkhan_drylands_study_3 } add = 1 }
+}
+yongle_maa_tarkhan_desert_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_tarkhan_desert_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_tarkhan_desert_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_tarkhan_desert_study_3 } add = 1 }
+}
+yongle_maa_zupin_warrior_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_zupin_warrior_third_reward } add = 1 }
+}
+yongle_maa_zupin_warrior_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_zupin_warrior_successes }
+        add = var:yongle_maa_zupin_warrior_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_zupin_warrior }
+        add = 1
+    }
+}
+yongle_maa_zupin_warrior_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_zupin_warrior_contribution } add = 1 } }
+yongle_maa_zupin_warrior_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_zupin_warrior_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_zupin_warrior_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_zupin_warrior_mountains_study_3 } add = 1 }
+}
+yongle_maa_zupin_warrior_desert_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_zupin_warrior_desert_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_zupin_warrior_desert_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_zupin_warrior_desert_mountains_study_3 } add = 1 }
+}
+yongle_maa_zupin_warrior_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_zupin_warrior_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_zupin_warrior_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_zupin_warrior_hills_study_3 } add = 1 }
+}
+yongle_maa_zupin_warrior_forest_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_zupin_warrior_forest_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_zupin_warrior_forest_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_zupin_warrior_forest_study_3 } add = 1 }
+}
+yongle_maa_tawashi_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_tawashi_third_reward } add = 1 }
+}
+yongle_maa_tawashi_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_tawashi_successes }
+        add = var:yongle_maa_tawashi_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_tawashi }
+        add = 1
+    }
+}
+yongle_maa_tawashi_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_tawashi_contribution } add = 1 } }
+yongle_maa_tawashi_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_tawashi_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_tawashi_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_tawashi_plains_study_3 } add = 1 }
+}
+yongle_maa_tawashi_drylands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_tawashi_drylands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_tawashi_drylands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_tawashi_drylands_study_3 } add = 1 }
+}
+yongle_maa_tawashi_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_tawashi_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_tawashi_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_tawashi_hills_study_3 } add = 1 }
+}
+yongle_maa_tawashi_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_tawashi_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_tawashi_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_tawashi_mountains_study_3 } add = 1 }
+}
+yongle_maa_tawashi_desert_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_tawashi_desert_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_tawashi_desert_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_tawashi_desert_mountains_study_3 } add = 1 }
+}
+yongle_maa_light_footmen_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_light_footmen_third_reward } add = 1 }
+}
+yongle_maa_light_footmen_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_light_footmen_successes }
+        add = var:yongle_maa_light_footmen_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_light_footmen }
+        add = 1
+    }
+}
+yongle_maa_light_footmen_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_light_footmen_contribution } add = 1 } }
+yongle_maa_light_footmen_forest_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_light_footmen_forest_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_light_footmen_forest_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_light_footmen_forest_study_3 } add = 1 }
+}
+yongle_maa_light_footmen_taiga_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_light_footmen_taiga_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_light_footmen_taiga_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_light_footmen_taiga_study_3 } add = 1 }
+}
+yongle_maa_light_footmen_jungle_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_light_footmen_jungle_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_light_footmen_jungle_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_light_footmen_jungle_study_3 } add = 1 }
+}
+yongle_maa_bowmen_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_bowmen_third_reward } add = 1 }
+}
+yongle_maa_bowmen_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_bowmen_successes }
+        add = var:yongle_maa_bowmen_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_bowmen }
+        add = 1
+    }
+}
+yongle_maa_bowmen_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_bowmen_contribution } add = 1 } }
+yongle_maa_bowmen_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_bowmen_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_bowmen_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_bowmen_hills_study_3 } add = 1 }
+}
+yongle_maa_bowmen_forest_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_bowmen_forest_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_bowmen_forest_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_bowmen_forest_study_3 } add = 1 }
+}
+yongle_maa_bowmen_taiga_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_bowmen_taiga_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_bowmen_taiga_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_bowmen_taiga_study_3 } add = 1 }
+}
+yongle_maa_light_horsemen_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_light_horsemen_third_reward } add = 1 }
+}
+yongle_maa_light_horsemen_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_light_horsemen_successes }
+        add = var:yongle_maa_light_horsemen_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_light_horsemen }
+        add = 1
+    }
+}
+yongle_maa_light_horsemen_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_light_horsemen_contribution } add = 1 } }
+yongle_maa_light_horsemen_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_light_horsemen_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_light_horsemen_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_light_horsemen_plains_study_3 } add = 1 }
+}
+yongle_maa_light_horsemen_drylands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_light_horsemen_drylands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_light_horsemen_drylands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_light_horsemen_drylands_study_3 } add = 1 }
+}
+yongle_maa_pikemen_unit_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_pikemen_unit_third_reward } add = 1 }
+}
+yongle_maa_pikemen_unit_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_pikemen_unit_successes }
+        add = var:yongle_maa_pikemen_unit_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_pikemen_unit }
+        add = 1
+    }
+}
+yongle_maa_pikemen_unit_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_pikemen_unit_contribution } add = 1 } }
+yongle_maa_pikemen_unit_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_pikemen_unit_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_pikemen_unit_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_pikemen_unit_mountains_study_3 } add = 1 }
+}
+yongle_maa_pikemen_unit_desert_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_pikemen_unit_desert_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_pikemen_unit_desert_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_pikemen_unit_desert_mountains_study_3 } add = 1 }
+}
+yongle_maa_pikemen_unit_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_pikemen_unit_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_pikemen_unit_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_pikemen_unit_hills_study_3 } add = 1 }
+}
+yongle_maa_armored_footmen_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_armored_footmen_third_reward } add = 1 }
+}
+yongle_maa_armored_footmen_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_armored_footmen_successes }
+        add = var:yongle_maa_armored_footmen_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_armored_footmen }
+        add = 1
+    }
+}
+yongle_maa_armored_footmen_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_armored_footmen_contribution } add = 1 } }
+yongle_maa_onager_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_onager_third_reward } add = 1 }
+}
+yongle_maa_onager_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_onager_successes }
+        add = var:yongle_maa_onager_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_onager }
+        add = 1
+    }
+}
+yongle_maa_onager_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_onager_contribution } add = 1 } }
+yongle_maa_armored_horsemen_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_armored_horsemen_third_reward } add = 1 }
+}
+yongle_maa_armored_horsemen_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_armored_horsemen_successes }
+        add = var:yongle_maa_armored_horsemen_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_armored_horsemen }
+        add = 1
+    }
+}
+yongle_maa_armored_horsemen_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_armored_horsemen_contribution } add = 1 } }
+yongle_maa_armored_horsemen_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_armored_horsemen_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_armored_horsemen_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_armored_horsemen_plains_study_3 } add = 1 }
+}
+yongle_maa_armored_horsemen_drylands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_armored_horsemen_drylands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_armored_horsemen_drylands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_armored_horsemen_drylands_study_3 } add = 1 }
+}
+yongle_maa_mangonel_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_mangonel_third_reward } add = 1 }
+}
+yongle_maa_mangonel_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_mangonel_successes }
+        add = var:yongle_maa_mangonel_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_mangonel }
+        add = 1
+    }
+}
+yongle_maa_mangonel_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_mangonel_contribution } add = 1 } }
+yongle_maa_crossbowmen_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_crossbowmen_third_reward } add = 1 }
+}
+yongle_maa_crossbowmen_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_crossbowmen_successes }
+        add = var:yongle_maa_crossbowmen_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_crossbowmen }
+        add = 1
+    }
+}
+yongle_maa_crossbowmen_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_crossbowmen_contribution } add = 1 } }
+yongle_maa_crossbowmen_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_crossbowmen_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_crossbowmen_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_crossbowmen_hills_study_3 } add = 1 }
+}
+yongle_maa_trebuchet_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_trebuchet_third_reward } add = 1 }
+}
+yongle_maa_trebuchet_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_trebuchet_successes }
+        add = var:yongle_maa_trebuchet_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_trebuchet }
+        add = 1
+    }
+}
+yongle_maa_trebuchet_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_trebuchet_contribution } add = 1 } }
+yongle_maa_bombard_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_bombard_third_reward } add = 1 }
+}
+yongle_maa_bombard_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_bombard_successes }
+        add = var:yongle_maa_bombard_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_bombard }
+        add = 1
+    }
+}
+yongle_maa_bombard_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_bombard_contribution } add = 1 } }
+yongle_maa_handgunners_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_handgunners_third_reward } add = 1 }
+}
+yongle_maa_handgunners_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_handgunners_successes }
+        add = var:yongle_maa_handgunners_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_handgunners }
+        add = 1
+    }
+}
+yongle_maa_handgunners_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_handgunners_contribution } add = 1 } }
+yongle_maa_house_guard_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_house_guard_third_reward } add = 1 }
+}
+yongle_maa_house_guard_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_house_guard_successes }
+        add = var:yongle_maa_house_guard_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_house_guard }
+        add = 1
+    }
+}
+yongle_maa_house_guard_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_house_guard_contribution } add = 1 } }
+yongle_maa_camel_rider_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_camel_rider_third_reward } add = 1 }
+}
+yongle_maa_camel_rider_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_camel_rider_successes }
+        add = var:yongle_maa_camel_rider_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_camel_rider }
+        add = 1
+    }
+}
+yongle_maa_camel_rider_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_camel_rider_contribution } add = 1 } }
+yongle_maa_camel_rider_desert_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_camel_rider_desert_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_camel_rider_desert_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_camel_rider_desert_study_3 } add = 1 }
+}
+yongle_maa_camel_rider_drylands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_camel_rider_drylands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_camel_rider_drylands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_camel_rider_drylands_study_3 } add = 1 }
+}
+yongle_maa_camel_rider_oasis_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_camel_rider_oasis_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_camel_rider_oasis_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_camel_rider_oasis_study_3 } add = 1 }
+}
+yongle_maa_camel_rider_floodplains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_camel_rider_floodplains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_camel_rider_floodplains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_camel_rider_floodplains_study_3 } add = 1 }
+}
+yongle_maa_war_elephant_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_war_elephant_third_reward } add = 1 }
+}
+yongle_maa_war_elephant_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_war_elephant_successes }
+        add = var:yongle_maa_war_elephant_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_war_elephant }
+        add = 1
+    }
+}
+yongle_maa_war_elephant_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_war_elephant_contribution } add = 1 } }
+yongle_maa_war_elephant_jungle_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_war_elephant_jungle_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_war_elephant_jungle_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_war_elephant_jungle_study_3 } add = 1 }
+}
+yongle_maa_war_elephant_terraced_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_war_elephant_terraced_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_war_elephant_terraced_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_war_elephant_terraced_hills_study_3 } add = 1 }
+}
+yongle_maa_accolade_maa_archers_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_archers_third_reward } add = 1 }
+}
+yongle_maa_accolade_maa_archers_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_accolade_maa_archers_successes }
+        add = var:yongle_maa_accolade_maa_archers_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_accolade_maa_archers }
+        add = 1
+    }
+}
+yongle_maa_accolade_maa_archers_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_archers_contribution } add = 1 } }
+yongle_maa_accolade_maa_archers_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_archers_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_archers_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_archers_hills_study_3 } add = 1 }
+}
+yongle_maa_accolade_maa_archers_forest_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_archers_forest_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_archers_forest_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_archers_forest_study_3 } add = 1 }
+}
+yongle_maa_accolade_maa_archers_taiga_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_archers_taiga_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_archers_taiga_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_archers_taiga_study_3 } add = 1 }
+}
+yongle_maa_accolade_maa_skirmishers_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_skirmishers_third_reward } add = 1 }
+}
+yongle_maa_accolade_maa_skirmishers_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_accolade_maa_skirmishers_successes }
+        add = var:yongle_maa_accolade_maa_skirmishers_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_accolade_maa_skirmishers }
+        add = 1
+    }
+}
+yongle_maa_accolade_maa_skirmishers_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_skirmishers_contribution } add = 1 } }
+yongle_maa_accolade_maa_skirmishers_forest_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_skirmishers_forest_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_skirmishers_forest_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_skirmishers_forest_study_3 } add = 1 }
+}
+yongle_maa_accolade_maa_skirmishers_taiga_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_skirmishers_taiga_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_skirmishers_taiga_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_skirmishers_taiga_study_3 } add = 1 }
+}
+yongle_maa_accolade_maa_skirmishers_jungle_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_skirmishers_jungle_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_skirmishers_jungle_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_skirmishers_jungle_study_3 } add = 1 }
+}
+yongle_maa_accolade_maa_pikes_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_pikes_third_reward } add = 1 }
+}
+yongle_maa_accolade_maa_pikes_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_accolade_maa_pikes_successes }
+        add = var:yongle_maa_accolade_maa_pikes_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_accolade_maa_pikes }
+        add = 1
+    }
+}
+yongle_maa_accolade_maa_pikes_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_pikes_contribution } add = 1 } }
+yongle_maa_accolade_maa_pikes_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_pikes_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_pikes_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_pikes_mountains_study_3 } add = 1 }
+}
+yongle_maa_accolade_maa_pikes_desert_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_pikes_desert_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_pikes_desert_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_pikes_desert_mountains_study_3 } add = 1 }
+}
+yongle_maa_accolade_maa_pikes_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_pikes_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_pikes_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_pikes_hills_study_3 } add = 1 }
+}
+yongle_maa_accolade_maa_outriders_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_outriders_third_reward } add = 1 }
+}
+yongle_maa_accolade_maa_outriders_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_accolade_maa_outriders_successes }
+        add = var:yongle_maa_accolade_maa_outriders_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_accolade_maa_outriders }
+        add = 1
+    }
+}
+yongle_maa_accolade_maa_outriders_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_outriders_contribution } add = 1 } }
+yongle_maa_accolade_maa_outriders_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_outriders_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_outriders_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_outriders_plains_study_3 } add = 1 }
+}
+yongle_maa_accolade_maa_outriders_drylands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_outriders_drylands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_outriders_drylands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_outriders_drylands_study_3 } add = 1 }
+}
+yongle_maa_accolade_maa_vanguards_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_vanguards_third_reward } add = 1 }
+}
+yongle_maa_accolade_maa_vanguards_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_accolade_maa_vanguards_successes }
+        add = var:yongle_maa_accolade_maa_vanguards_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_accolade_maa_vanguards }
+        add = 1
+    }
+}
+yongle_maa_accolade_maa_vanguards_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_vanguards_contribution } add = 1 } }
+yongle_maa_accolade_maa_lancers_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_lancers_third_reward } add = 1 }
+}
+yongle_maa_accolade_maa_lancers_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_accolade_maa_lancers_successes }
+        add = var:yongle_maa_accolade_maa_lancers_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_accolade_maa_lancers }
+        add = 1
+    }
+}
+yongle_maa_accolade_maa_lancers_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_lancers_contribution } add = 1 } }
+yongle_maa_accolade_maa_lancers_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_lancers_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_lancers_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_lancers_plains_study_3 } add = 1 }
+}
+yongle_maa_accolade_maa_lancers_drylands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_lancers_drylands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_lancers_drylands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_lancers_drylands_study_3 } add = 1 }
+}
+yongle_maa_accolade_maa_crossbowers_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_crossbowers_third_reward } add = 1 }
+}
+yongle_maa_accolade_maa_crossbowers_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_accolade_maa_crossbowers_successes }
+        add = var:yongle_maa_accolade_maa_crossbowers_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_accolade_maa_crossbowers }
+        add = 1
+    }
+}
+yongle_maa_accolade_maa_crossbowers_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_crossbowers_contribution } add = 1 } }
+yongle_maa_accolade_maa_crossbowers_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_crossbowers_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_crossbowers_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_crossbowers_hills_study_3 } add = 1 }
+}
+yongle_maa_accolade_maa_cameliers_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_cameliers_third_reward } add = 1 }
+}
+yongle_maa_accolade_maa_cameliers_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_accolade_maa_cameliers_successes }
+        add = var:yongle_maa_accolade_maa_cameliers_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_accolade_maa_cameliers }
+        add = 1
+    }
+}
+yongle_maa_accolade_maa_cameliers_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_cameliers_contribution } add = 1 } }
+yongle_maa_accolade_maa_cameliers_desert_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_cameliers_desert_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_cameliers_desert_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_cameliers_desert_study_3 } add = 1 }
+}
+yongle_maa_accolade_maa_cameliers_drylands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_cameliers_drylands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_cameliers_drylands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_cameliers_drylands_study_3 } add = 1 }
+}
+yongle_maa_accolade_maa_cameliers_oasis_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_cameliers_oasis_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_cameliers_oasis_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_cameliers_oasis_study_3 } add = 1 }
+}
+yongle_maa_accolade_maa_cameliers_floodplains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_cameliers_floodplains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_cameliers_floodplains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_cameliers_floodplains_study_3 } add = 1 }
+}
+yongle_maa_accolade_maa_elephantiers_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_elephantiers_third_reward } add = 1 }
+}
+yongle_maa_accolade_maa_elephantiers_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_accolade_maa_elephantiers_successes }
+        add = var:yongle_maa_accolade_maa_elephantiers_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_accolade_maa_elephantiers }
+        add = 1
+    }
+}
+yongle_maa_accolade_maa_elephantiers_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_elephantiers_contribution } add = 1 } }
+yongle_maa_accolade_maa_elephantiers_jungle_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_elephantiers_jungle_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_elephantiers_jungle_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_elephantiers_jungle_study_3 } add = 1 }
+}
+yongle_maa_accolade_maa_elephantiers_terraced_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_elephantiers_terraced_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_elephantiers_terraced_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_elephantiers_terraced_hills_study_3 } add = 1 }
+}
+yongle_maa_accolade_maa_horse_archers_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_horse_archers_third_reward } add = 1 }
+}
+yongle_maa_accolade_maa_horse_archers_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_accolade_maa_horse_archers_successes }
+        add = var:yongle_maa_accolade_maa_horse_archers_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_accolade_maa_horse_archers }
+        add = 1
+    }
+}
+yongle_maa_accolade_maa_horse_archers_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_horse_archers_contribution } add = 1 } }
+yongle_maa_accolade_maa_horse_archers_steppe_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_horse_archers_steppe_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_horse_archers_steppe_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_horse_archers_steppe_study_3 } add = 1 }
+}
+yongle_maa_accolade_maa_horse_archers_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_horse_archers_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_horse_archers_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_horse_archers_plains_study_3 } add = 1 }
+}
+yongle_maa_accolade_maa_horse_archers_drylands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_horse_archers_drylands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_horse_archers_drylands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_horse_archers_drylands_study_3 } add = 1 }
+}
+yongle_maa_accolade_maa_handgunners_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_handgunners_third_reward } add = 1 }
+}
+yongle_maa_accolade_maa_handgunners_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_accolade_maa_handgunners_successes }
+        add = var:yongle_maa_accolade_maa_handgunners_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_accolade_maa_handgunners }
+        add = 1
+    }
+}
+yongle_maa_accolade_maa_handgunners_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_accolade_maa_handgunners_contribution } add = 1 } }
+yongle_maa_ayrudzi_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_ayrudzi_third_reward } add = 1 }
+}
+yongle_maa_ayrudzi_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_ayrudzi_successes }
+        add = var:yongle_maa_ayrudzi_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_ayrudzi }
+        add = 1
+    }
+}
+yongle_maa_ayrudzi_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_ayrudzi_contribution } add = 1 } }
+yongle_maa_ayrudzi_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_ayrudzi_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_ayrudzi_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_ayrudzi_hills_study_3 } add = 1 }
+}
+yongle_maa_ayrudzi_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_ayrudzi_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_ayrudzi_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_ayrudzi_mountains_study_3 } add = 1 }
+}
+yongle_maa_ayrudzi_drylands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_ayrudzi_drylands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_ayrudzi_drylands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_ayrudzi_drylands_study_3 } add = 1 }
+}
+yongle_maa_ayrudzi_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_ayrudzi_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_ayrudzi_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_ayrudzi_plains_study_3 } add = 1 }
+}
+yongle_maa_conrois_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_conrois_third_reward } add = 1 }
+}
+yongle_maa_conrois_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_conrois_successes }
+        add = var:yongle_maa_conrois_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_conrois }
+        add = 1
+    }
+}
+yongle_maa_conrois_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_conrois_contribution } add = 1 } }
+yongle_maa_conrois_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_conrois_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_conrois_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_conrois_plains_study_3 } add = 1 }
+}
+yongle_maa_conrois_drylands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_conrois_drylands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_conrois_drylands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_conrois_drylands_study_3 } add = 1 }
+}
+yongle_maa_conrois_farmlands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_conrois_farmlands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_conrois_farmlands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_conrois_farmlands_study_3 } add = 1 }
+}
+yongle_maa_akritai_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_akritai_third_reward } add = 1 }
+}
+yongle_maa_akritai_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_akritai_successes }
+        add = var:yongle_maa_akritai_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_akritai }
+        add = 1
+    }
+}
+yongle_maa_akritai_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_akritai_contribution } add = 1 } }
+yongle_maa_akritai_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_akritai_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_akritai_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_akritai_mountains_study_3 } add = 1 }
+}
+yongle_maa_akritai_desert_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_akritai_desert_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_akritai_desert_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_akritai_desert_mountains_study_3 } add = 1 }
+}
+yongle_maa_akritai_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_akritai_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_akritai_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_akritai_hills_study_3 } add = 1 }
+}
+yongle_maa_akritai_forest_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_akritai_forest_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_akritai_forest_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_akritai_forest_study_3 } add = 1 }
+}
+yongle_maa_akritai_wetlands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_akritai_wetlands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_akritai_wetlands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_akritai_wetlands_study_3 } add = 1 }
+}
+yongle_maa_ballistrai_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_ballistrai_third_reward } add = 1 }
+}
+yongle_maa_ballistrai_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_ballistrai_successes }
+        add = var:yongle_maa_ballistrai_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_ballistrai }
+        add = 1
+    }
+}
+yongle_maa_ballistrai_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_ballistrai_contribution } add = 1 } }
+yongle_maa_ballistrai_farmlands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_ballistrai_farmlands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_ballistrai_farmlands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_ballistrai_farmlands_study_3 } add = 1 }
+}
+yongle_maa_ballistrai_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_ballistrai_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_ballistrai_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_ballistrai_plains_study_3 } add = 1 }
+}
+yongle_maa_ballistrai_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_ballistrai_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_ballistrai_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_ballistrai_hills_study_3 } add = 1 }
+}
+yongle_maa_skoutatoi_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_skoutatoi_third_reward } add = 1 }
+}
+yongle_maa_skoutatoi_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_skoutatoi_successes }
+        add = var:yongle_maa_skoutatoi_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_skoutatoi }
+        add = 1
+    }
+}
+yongle_maa_skoutatoi_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_skoutatoi_contribution } add = 1 } }
+yongle_maa_skoutatoi_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_skoutatoi_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_skoutatoi_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_skoutatoi_mountains_study_3 } add = 1 }
+}
+yongle_maa_skoutatoi_desert_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_skoutatoi_desert_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_skoutatoi_desert_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_skoutatoi_desert_mountains_study_3 } add = 1 }
+}
+yongle_maa_skoutatoi_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_skoutatoi_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_skoutatoi_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_skoutatoi_hills_study_3 } add = 1 }
+}
+yongle_maa_skoutatoi_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_skoutatoi_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_skoutatoi_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_skoutatoi_plains_study_3 } add = 1 }
+}
+yongle_maa_varangian_guards_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_varangian_guards_third_reward } add = 1 }
+}
+yongle_maa_varangian_guards_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_varangian_guards_successes }
+        add = var:yongle_maa_varangian_guards_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_varangian_guards }
+        add = 1
+    }
+}
+yongle_maa_varangian_guards_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_varangian_guards_contribution } add = 1 } }
+yongle_maa_varangian_guards_farmlands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_varangian_guards_farmlands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_varangian_guards_farmlands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_varangian_guards_farmlands_study_3 } add = 1 }
+}
+yongle_maa_varangian_guards_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_varangian_guards_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_varangian_guards_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_varangian_guards_plains_study_3 } add = 1 }
+}
+yongle_maa_varangian_guards_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_varangian_guards_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_varangian_guards_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_varangian_guards_hills_study_3 } add = 1 }
+}
+yongle_maa_handpicked_faithful_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_handpicked_faithful_third_reward } add = 1 }
+}
+yongle_maa_handpicked_faithful_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_handpicked_faithful_successes }
+        add = var:yongle_maa_handpicked_faithful_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_handpicked_faithful }
+        add = 1
+    }
+}
+yongle_maa_handpicked_faithful_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_handpicked_faithful_contribution } add = 1 } }
+yongle_maa_handpicked_faithful_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_handpicked_faithful_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_handpicked_faithful_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_handpicked_faithful_hills_study_3 } add = 1 }
+}
+yongle_maa_handpicked_faithful_forest_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_handpicked_faithful_forest_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_handpicked_faithful_forest_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_handpicked_faithful_forest_study_3 } add = 1 }
+}
+yongle_maa_handpicked_faithful_jungle_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_handpicked_faithful_jungle_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_handpicked_faithful_jungle_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_handpicked_faithful_jungle_study_3 } add = 1 }
+}
+yongle_maa_torch_bearers_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_torch_bearers_third_reward } add = 1 }
+}
+yongle_maa_torch_bearers_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_torch_bearers_successes }
+        add = var:yongle_maa_torch_bearers_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_torch_bearers }
+        add = 1
+    }
+}
+yongle_maa_torch_bearers_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_torch_bearers_contribution } add = 1 } }
+yongle_maa_kheshig_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_kheshig_third_reward } add = 1 }
+}
+yongle_maa_kheshig_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_kheshig_successes }
+        add = var:yongle_maa_kheshig_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_kheshig }
+        add = 1
+    }
+}
+yongle_maa_kheshig_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_kheshig_contribution } add = 1 } }
+yongle_maa_kheshig_steppe_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_kheshig_steppe_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_kheshig_steppe_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_kheshig_steppe_study_3 } add = 1 }
+}
+yongle_maa_kheshig_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_kheshig_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_kheshig_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_kheshig_plains_study_3 } add = 1 }
+}
+yongle_maa_kheshig_drylands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_kheshig_drylands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_kheshig_drylands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_kheshig_drylands_study_3 } add = 1 }
+}
+yongle_maa_steppe_raiders_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_steppe_raiders_third_reward } add = 1 }
+}
+yongle_maa_steppe_raiders_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_steppe_raiders_successes }
+        add = var:yongle_maa_steppe_raiders_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_steppe_raiders }
+        add = 1
+    }
+}
+yongle_maa_steppe_raiders_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_steppe_raiders_contribution } add = 1 } }
+yongle_maa_steppe_raiders_steppe_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_steppe_raiders_steppe_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_steppe_raiders_steppe_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_steppe_raiders_steppe_study_3 } add = 1 }
+}
+yongle_maa_steppe_raiders_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_steppe_raiders_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_steppe_raiders_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_steppe_raiders_plains_study_3 } add = 1 }
+}
+yongle_maa_steppe_raiders_drylands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_steppe_raiders_drylands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_steppe_raiders_drylands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_steppe_raiders_drylands_study_3 } add = 1 }
+}
+yongle_maa_steppe_raiders_desert_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_steppe_raiders_desert_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_steppe_raiders_desert_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_steppe_raiders_desert_study_3 } add = 1 }
+}
+yongle_maa_steppe_raiders_forest_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_steppe_raiders_forest_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_steppe_raiders_forest_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_steppe_raiders_forest_study_3 } add = 1 }
+}
+yongle_maa_steppe_raiders_taiga_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_steppe_raiders_taiga_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_steppe_raiders_taiga_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_steppe_raiders_taiga_study_3 } add = 1 }
+}
+yongle_maa_heavy_horse_archers_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_heavy_horse_archers_third_reward } add = 1 }
+}
+yongle_maa_heavy_horse_archers_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_heavy_horse_archers_successes }
+        add = var:yongle_maa_heavy_horse_archers_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_heavy_horse_archers }
+        add = 1
+    }
+}
+yongle_maa_heavy_horse_archers_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_heavy_horse_archers_contribution } add = 1 } }
+yongle_maa_heavy_horse_archers_steppe_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_heavy_horse_archers_steppe_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_heavy_horse_archers_steppe_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_heavy_horse_archers_steppe_study_3 } add = 1 }
+}
+yongle_maa_heavy_horse_archers_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_heavy_horse_archers_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_heavy_horse_archers_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_heavy_horse_archers_plains_study_3 } add = 1 }
+}
+yongle_maa_nomad_lancers_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_nomad_lancers_third_reward } add = 1 }
+}
+yongle_maa_nomad_lancers_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_nomad_lancers_successes }
+        add = var:yongle_maa_nomad_lancers_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_nomad_lancers }
+        add = 1
+    }
+}
+yongle_maa_nomad_lancers_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_nomad_lancers_contribution } add = 1 } }
+yongle_maa_nomad_lancers_steppe_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_nomad_lancers_steppe_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_nomad_lancers_steppe_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_nomad_lancers_steppe_study_3 } add = 1 }
+}
+yongle_maa_nomad_lancers_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_nomad_lancers_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_nomad_lancers_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_nomad_lancers_plains_study_3 } add = 1 }
+}
+yongle_maa_nomad_lancers_drylands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_nomad_lancers_drylands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_nomad_lancers_drylands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_nomad_lancers_drylands_study_3 } add = 1 }
+}
+yongle_maa_mangudai_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_mangudai_third_reward } add = 1 }
+}
+yongle_maa_mangudai_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_mangudai_successes }
+        add = var:yongle_maa_mangudai_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_mangudai }
+        add = 1
+    }
+}
+yongle_maa_mangudai_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_mangudai_contribution } add = 1 } }
+yongle_maa_mangudai_steppe_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_mangudai_steppe_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_mangudai_steppe_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_mangudai_steppe_study_3 } add = 1 }
+}
+yongle_maa_mangudai_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_mangudai_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_mangudai_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_mangudai_plains_study_3 } add = 1 }
+}
+yongle_maa_mangudai_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_mangudai_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_mangudai_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_mangudai_hills_study_3 } add = 1 }
+}
+yongle_maa_cataphract_archers_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_cataphract_archers_third_reward } add = 1 }
+}
+yongle_maa_cataphract_archers_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_cataphract_archers_successes }
+        add = var:yongle_maa_cataphract_archers_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_cataphract_archers }
+        add = 1
+    }
+}
+yongle_maa_cataphract_archers_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_cataphract_archers_contribution } add = 1 } }
+yongle_maa_cataphract_archers_steppe_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_cataphract_archers_steppe_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_cataphract_archers_steppe_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_cataphract_archers_steppe_study_3 } add = 1 }
+}
+yongle_maa_cataphract_archers_drylands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_cataphract_archers_drylands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_cataphract_archers_drylands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_cataphract_archers_drylands_study_3 } add = 1 }
+}
+yongle_maa_cataphract_archers_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_cataphract_archers_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_cataphract_archers_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_cataphract_archers_plains_study_3 } add = 1 }
+}
+yongle_maa_maturkan_warriors_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_maturkan_warriors_third_reward } add = 1 }
+}
+yongle_maa_maturkan_warriors_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_maturkan_warriors_successes }
+        add = var:yongle_maa_maturkan_warriors_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_maturkan_warriors }
+        add = 1
+    }
+}
+yongle_maa_maturkan_warriors_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_maturkan_warriors_contribution } add = 1 } }
+yongle_maa_maturkan_warriors_taiga_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_maturkan_warriors_taiga_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_maturkan_warriors_taiga_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_maturkan_warriors_taiga_study_3 } add = 1 }
+}
+yongle_maa_maturkan_warriors_forest_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_maturkan_warriors_forest_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_maturkan_warriors_forest_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_maturkan_warriors_forest_study_3 } add = 1 }
+}
+yongle_maa_maturkan_warriors_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_maturkan_warriors_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_maturkan_warriors_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_maturkan_warriors_hills_study_3 } add = 1 }
+}
+yongle_maa_maturkan_warriors_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_maturkan_warriors_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_maturkan_warriors_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_maturkan_warriors_mountains_study_3 } add = 1 }
+}
+yongle_maa_emishi_horse_archers_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_emishi_horse_archers_third_reward } add = 1 }
+}
+yongle_maa_emishi_horse_archers_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_emishi_horse_archers_successes }
+        add = var:yongle_maa_emishi_horse_archers_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_emishi_horse_archers }
+        add = 1
+    }
+}
+yongle_maa_emishi_horse_archers_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_emishi_horse_archers_contribution } add = 1 } }
+yongle_maa_emishi_horse_archers_forest_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_emishi_horse_archers_forest_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_emishi_horse_archers_forest_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_emishi_horse_archers_forest_study_3 } add = 1 }
+}
+yongle_maa_emishi_horse_archers_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_emishi_horse_archers_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_emishi_horse_archers_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_emishi_horse_archers_plains_study_3 } add = 1 }
+}
+yongle_maa_emishi_horse_archers_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_emishi_horse_archers_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_emishi_horse_archers_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_emishi_horse_archers_hills_study_3 } add = 1 }
+}
+yongle_maa_emishi_horse_archers_terraced_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_emishi_horse_archers_terraced_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_emishi_horse_archers_terraced_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_emishi_horse_archers_terraced_hills_study_3 } add = 1 }
+}
+yongle_maa_emishi_horse_archers_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_emishi_horse_archers_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_emishi_horse_archers_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_emishi_horse_archers_mountains_study_3 } add = 1 }
+}
+yongle_maa_japanese_horse_archers_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_japanese_horse_archers_third_reward } add = 1 }
+}
+yongle_maa_japanese_horse_archers_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_japanese_horse_archers_successes }
+        add = var:yongle_maa_japanese_horse_archers_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_japanese_horse_archers }
+        add = 1
+    }
+}
+yongle_maa_japanese_horse_archers_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_japanese_horse_archers_contribution } add = 1 } }
+yongle_maa_japanese_horse_archers_steppe_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_japanese_horse_archers_steppe_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_japanese_horse_archers_steppe_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_japanese_horse_archers_steppe_study_3 } add = 1 }
+}
+yongle_maa_japanese_horse_archers_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_japanese_horse_archers_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_japanese_horse_archers_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_japanese_horse_archers_plains_study_3 } add = 1 }
+}
+yongle_maa_japanese_horse_archers_drylands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_japanese_horse_archers_drylands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_japanese_horse_archers_drylands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_japanese_horse_archers_drylands_study_3 } add = 1 }
+}
+yongle_maa_warrior_monks_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_warrior_monks_third_reward } add = 1 }
+}
+yongle_maa_warrior_monks_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_warrior_monks_successes }
+        add = var:yongle_maa_warrior_monks_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_warrior_monks }
+        add = 1
+    }
+}
+yongle_maa_warrior_monks_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_warrior_monks_contribution } add = 1 } }
+yongle_maa_warrior_monks_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_warrior_monks_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_warrior_monks_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_warrior_monks_mountains_study_3 } add = 1 }
+}
+yongle_maa_warrior_monks_desert_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_warrior_monks_desert_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_warrior_monks_desert_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_warrior_monks_desert_mountains_study_3 } add = 1 }
+}
+yongle_maa_warrior_monks_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_warrior_monks_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_warrior_monks_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_warrior_monks_hills_study_3 } add = 1 }
+}
+yongle_maa_warrior_monks_terraced_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_warrior_monks_terraced_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_warrior_monks_terraced_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_warrior_monks_terraced_hills_study_3 } add = 1 }
+}
+yongle_maa_warrior_monks_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_warrior_monks_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_warrior_monks_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_warrior_monks_plains_study_3 } add = 1 }
+}
+yongle_maa_gakgung_archers_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_gakgung_archers_third_reward } add = 1 }
+}
+yongle_maa_gakgung_archers_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_gakgung_archers_successes }
+        add = var:yongle_maa_gakgung_archers_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_gakgung_archers }
+        add = 1
+    }
+}
+yongle_maa_gakgung_archers_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_gakgung_archers_contribution } add = 1 } }
+yongle_maa_gakgung_archers_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_gakgung_archers_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_gakgung_archers_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_gakgung_archers_hills_study_3 } add = 1 }
+}
+yongle_maa_gakgung_archers_terraced_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_gakgung_archers_terraced_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_gakgung_archers_terraced_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_gakgung_archers_terraced_hills_study_3 } add = 1 }
+}
+yongle_maa_gakgung_archers_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_gakgung_archers_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_gakgung_archers_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_gakgung_archers_mountains_study_3 } add = 1 }
+}
+yongle_maa_gakgung_archers_forest_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_gakgung_archers_forest_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_gakgung_archers_forest_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_gakgung_archers_forest_study_3 } add = 1 }
+}
+yongle_maa_ballista_elephant_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_ballista_elephant_third_reward } add = 1 }
+}
+yongle_maa_ballista_elephant_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_ballista_elephant_successes }
+        add = var:yongle_maa_ballista_elephant_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_ballista_elephant }
+        add = 1
+    }
+}
+yongle_maa_ballista_elephant_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_ballista_elephant_contribution } add = 1 } }
+yongle_maa_ballista_elephant_jungle_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_ballista_elephant_jungle_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_ballista_elephant_jungle_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_ballista_elephant_jungle_study_3 } add = 1 }
+}
+yongle_maa_pesilat_warriors_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_pesilat_warriors_third_reward } add = 1 }
+}
+yongle_maa_pesilat_warriors_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_pesilat_warriors_successes }
+        add = var:yongle_maa_pesilat_warriors_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_pesilat_warriors }
+        add = 1
+    }
+}
+yongle_maa_pesilat_warriors_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_pesilat_warriors_contribution } add = 1 } }
+yongle_maa_pesilat_warriors_jungle_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_pesilat_warriors_jungle_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_pesilat_warriors_jungle_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_pesilat_warriors_jungle_study_3 } add = 1 }
+}
+yongle_maa_pesilat_warriors_terraced_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_pesilat_warriors_terraced_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_pesilat_warriors_terraced_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_pesilat_warriors_terraced_hills_study_3 } add = 1 }
+}
+yongle_maa_pesilat_warriors_wetlands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_pesilat_warriors_wetlands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_pesilat_warriors_wetlands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_pesilat_warriors_wetlands_study_3 } add = 1 }
+}
+yongle_maa_samurai_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_samurai_third_reward } add = 1 }
+}
+yongle_maa_samurai_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_samurai_successes }
+        add = var:yongle_maa_samurai_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_samurai }
+        add = 1
+    }
+}
+yongle_maa_samurai_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_samurai_contribution } add = 1 } }
+yongle_maa_samurai_farmlands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_samurai_farmlands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_samurai_farmlands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_samurai_farmlands_study_3 } add = 1 }
+}
+yongle_maa_samurai_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_samurai_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_samurai_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_samurai_plains_study_3 } add = 1 }
+}
+yongle_maa_samurai_terraced_hills_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_samurai_terraced_hills_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_samurai_terraced_hills_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_samurai_terraced_hills_study_3 } add = 1 }
+}
+yongle_maa_samurai_mountains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_samurai_mountains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_samurai_mountains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_samurai_mountains_study_3 } add = 1 }
+}
+yongle_maa_tiefutu_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_tiefutu_third_reward } add = 1 }
+}
+yongle_maa_tiefutu_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_tiefutu_successes }
+        add = var:yongle_maa_tiefutu_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_tiefutu }
+        add = 1
+    }
+}
+yongle_maa_tiefutu_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_tiefutu_contribution } add = 1 } }
+yongle_maa_tiefutu_plains_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_tiefutu_plains_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_tiefutu_plains_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_tiefutu_plains_study_3 } add = 1 }
+}
+yongle_maa_tiefutu_drylands_terrain_total = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_tiefutu_drylands_study_1 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_tiefutu_drylands_study_2 } add = 1 }
+    if = { limit = { has_artifact_modifier = yongle_maa_tiefutu_drylands_study_3 } add = 1 }
+}
+yongle_maa_ballista_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_ballista_third_reward } add = 1 }
+}
+yongle_maa_ballista_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_ballista_successes }
+        add = var:yongle_maa_ballista_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_ballista }
+        add = 1
+    }
+}
+yongle_maa_ballista_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_ballista_contribution } add = 1 } }
+yongle_maa_cloud_ladder_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_cloud_ladder_third_reward } add = 1 }
+}
+yongle_maa_cloud_ladder_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_cloud_ladder_successes }
+        add = var:yongle_maa_cloud_ladder_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_cloud_ladder }
+        add = 1
+    }
+}
+yongle_maa_cloud_ladder_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_cloud_ladder_contribution } add = 1 } }
+yongle_maa_siege_tower_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_siege_tower_third_reward } add = 1 }
+}
+yongle_maa_siege_tower_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_siege_tower_successes }
+        add = var:yongle_maa_siege_tower_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_siege_tower }
+        add = 1
+    }
+}
+yongle_maa_siege_tower_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_siege_tower_contribution } add = 1 } }
+yongle_maa_cannon_third_reward_applied = {
+    value = 0
+    if = { limit = { has_artifact_modifier = yongle_maa_cannon_third_reward } add = 1 }
+}
+yongle_maa_cannon_rank = {
+    value = 0
+    if = {
+        limit = { has_variable = yongle_maa_cannon_successes }
+        add = var:yongle_maa_cannon_successes
+    }
+    else_if = {
+        limit = { has_variable = yongle_maa_cannon }
+        add = 1
+    }
+}
+yongle_maa_cannon_contribution_applied = { value = 0 if = { limit = { has_artifact_modifier = yongle_maa_cannon_contribution } add = 1 } }
+yongle_maa_count_archers = {
+    value = 0
+    if = { limit = { has_variable = yongle_maa_longbowmen } add = 1 }
+    if = { limit = { has_variable = yongle_maa_vigmen } add = 1 }
+    if = { limit = { has_variable = yongle_maa_shenbigong } add = 1 }
+    if = { limit = { has_variable = yongle_maa_rocket_carts } add = 1 }
+    if = { limit = { has_variable = yongle_maa_metsanvartija } add = 1 }
+    if = { limit = { has_variable = yongle_maa_archers_of_the_nile } add = 1 }
+    if = { limit = { has_variable = yongle_maa_paiks } add = 1 }
+    if = { limit = { has_variable = yongle_maa_bush_hunter } add = 1 }
+    if = { limit = { has_variable = yongle_maa_bowmen } add = 1 }
+    if = { limit = { has_variable = yongle_maa_crossbowmen } add = 1 }
+    if = { limit = { has_variable = yongle_maa_accolade_maa_archers } add = 1 }
+    if = { limit = { has_variable = yongle_maa_accolade_maa_crossbowers } add = 1 }
+    if = { limit = { has_variable = yongle_maa_ballistrai } add = 1 }
+    if = { limit = { has_variable = yongle_maa_maturkan_warriors } add = 1 }
+    if = { limit = { has_variable = yongle_maa_gakgung_archers } add = 1 }
+}
+yongle_maa_count_heavy_infantry = {
+    value = 0
+    if = { limit = { has_variable = yongle_maa_huscarl } add = 1 }
+    if = { limit = { has_variable = yongle_maa_varangian_veterans } add = 1 }
+    if = { limit = { has_variable = yongle_maa_zhanmadao_infantry } add = 1 }
+    if = { limit = { has_variable = yongle_maa_burenjia } add = 1 }
+    if = { limit = { has_variable = yongle_maa_praetorian } add = 1 }
+    if = { limit = { has_variable = yongle_maa_ayyar } add = 1 }
+    if = { limit = { has_variable = yongle_maa_mubarizun } add = 1 }
+    if = { limit = { has_variable = yongle_maa_druzhina } add = 1 }
+    if = { limit = { has_variable = yongle_maa_garudas } add = 1 }
+    if = { limit = { has_variable = yongle_maa_khandayat } add = 1 }
+    if = { limit = { has_variable = yongle_maa_mountaineer } add = 1 }
+    if = { limit = { has_variable = yongle_maa_sarawit } add = 1 }
+    if = { limit = { has_variable = yongle_maa_zbrojnosh } add = 1 }
+    if = { limit = { has_variable = yongle_maa_palace_guards } add = 1 }
+    if = { limit = { has_variable = yongle_maa_armored_footmen } add = 1 }
+    if = { limit = { has_variable = yongle_maa_house_guard } add = 1 }
+    if = { limit = { has_variable = yongle_maa_accolade_maa_vanguards } add = 1 }
+    if = { limit = { has_variable = yongle_maa_varangian_guards } add = 1 }
+    if = { limit = { has_variable = yongle_maa_handpicked_faithful } add = 1 }
+    if = { limit = { has_variable = yongle_maa_samurai } add = 1 }
+}
+yongle_maa_count_heavy_cavalry = {
+    value = 0
+    if = { limit = { has_variable = yongle_maa_cataphract } add = 1 }
+    if = { limit = { has_variable = yongle_maa_black_armor_cavalry } add = 1 }
+    if = { limit = { has_variable = yongle_maa_gendarme } add = 1 }
+    if = { limit = { has_variable = yongle_maa_condottieri } add = 1 }
+    if = { limit = { has_variable = yongle_maa_monaspa } add = 1 }
+    if = { limit = { has_variable = yongle_maa_tarkhan } add = 1 }
+    if = { limit = { has_variable = yongle_maa_armored_horsemen } add = 1 }
+    if = { limit = { has_variable = yongle_maa_accolade_maa_lancers } add = 1 }
+    if = { limit = { has_variable = yongle_maa_conrois } add = 1 }
+    if = { limit = { has_variable = yongle_maa_nomad_lancers } add = 1 }
+    if = { limit = { has_variable = yongle_maa_cataphract_archers } add = 1 }
+    if = { limit = { has_variable = yongle_maa_tiefutu } add = 1 }
+}
+yongle_maa_count_pikemen = {
+    value = 0
+    if = { limit = { has_variable = yongle_maa_bondi } add = 1 }
+    if = { limit = { has_variable = yongle_maa_landsknecht } add = 1 }
+    if = { limit = { has_variable = yongle_maa_picchieri } add = 1 }
+    if = { limit = { has_variable = yongle_maa_schiltron } add = 1 }
+    if = { limit = { has_variable = yongle_maa_zupin_warrior } add = 1 }
+    if = { limit = { has_variable = yongle_maa_pikemen_unit } add = 1 }
+    if = { limit = { has_variable = yongle_maa_accolade_maa_pikes } add = 1 }
+    if = { limit = { has_variable = yongle_maa_skoutatoi } add = 1 }
+    if = { limit = { has_variable = yongle_maa_warrior_monks } add = 1 }
+}
+yongle_maa_count_gunpowder = {
+    value = 0
+    if = { limit = { has_variable = yongle_maa_fire_lancers } add = 1 }
+    if = { limit = { has_variable = yongle_maa_handgunners } add = 1 }
+    if = { limit = { has_variable = yongle_maa_accolade_maa_handgunners } add = 1 }
+}
+yongle_maa_count_light_cavalry = {
+    value = 0
+    if = { limit = { has_variable = yongle_maa_chasseur } add = 1 }
+    if = { limit = { has_variable = yongle_maa_caballero } add = 1 }
+    if = { limit = { has_variable = yongle_maa_hobelar } add = 1 }
+    if = { limit = { has_variable = yongle_maa_mulaththamun } add = 1 }
+    if = { limit = { has_variable = yongle_maa_hussar } add = 1 }
+    if = { limit = { has_variable = yongle_maa_sahel_horsemen } add = 1 }
+    if = { limit = { has_variable = yongle_maa_teulu } add = 1 }
+    if = { limit = { has_variable = yongle_maa_tawashi } add = 1 }
+    if = { limit = { has_variable = yongle_maa_light_horsemen } add = 1 }
+    if = { limit = { has_variable = yongle_maa_accolade_maa_outriders } add = 1 }
+    if = { limit = { has_variable = yongle_maa_ayrudzi } add = 1 }
+    if = { limit = { has_variable = yongle_maa_steppe_raiders } add = 1 }
+}
+yongle_maa_count_skirmishers = {
+    value = 0
+    if = { limit = { has_variable = yongle_maa_goedendag } add = 1 }
+    if = { limit = { has_variable = yongle_maa_horn_warrior } add = 1 }
+    if = { limit = { has_variable = yongle_maa_shomer } add = 1 }
+    if = { limit = { has_variable = yongle_maa_guinea_warrior } add = 1 }
+    if = { limit = { has_variable = yongle_maa_abudrar } add = 1 }
+    if = { limit = { has_variable = yongle_maa_guanch_vaulter } add = 1 }
+    if = { limit = { has_variable = yongle_maa_light_footmen } add = 1 }
+    if = { limit = { has_variable = yongle_maa_accolade_maa_skirmishers } add = 1 }
+    if = { limit = { has_variable = yongle_maa_akritai } add = 1 }
+    if = { limit = { has_variable = yongle_maa_pesilat_warriors } add = 1 }
+}
+yongle_maa_count_siege_weapon = {
+    value = 0
+    if = { limit = { has_variable = yongle_maa_onager } add = 1 }
+    if = { limit = { has_variable = yongle_maa_mangonel } add = 1 }
+    if = { limit = { has_variable = yongle_maa_trebuchet } add = 1 }
+    if = { limit = { has_variable = yongle_maa_bombard } add = 1 }
+    if = { limit = { has_variable = yongle_maa_torch_bearers } add = 1 }
+    if = { limit = { has_variable = yongle_maa_ballista } add = 1 }
+    if = { limit = { has_variable = yongle_maa_cloud_ladder } add = 1 }
+    if = { limit = { has_variable = yongle_maa_siege_tower } add = 1 }
+    if = { limit = { has_variable = yongle_maa_cannon } add = 1 }
+}
+yongle_maa_count_archer_cavalry = {
+    value = 0
+    if = { limit = { has_variable = yongle_maa_horse_archers } add = 1 }
+    if = { limit = { has_variable = yongle_maa_asawira } add = 1 }
+    if = { limit = { has_variable = yongle_maa_accolade_maa_horse_archers } add = 1 }
+    if = { limit = { has_variable = yongle_maa_kheshig } add = 1 }
+    if = { limit = { has_variable = yongle_maa_heavy_horse_archers } add = 1 }
+    if = { limit = { has_variable = yongle_maa_mangudai } add = 1 }
+    if = { limit = { has_variable = yongle_maa_emishi_horse_archers } add = 1 }
+    if = { limit = { has_variable = yongle_maa_japanese_horse_archers } add = 1 }
+}
+yongle_maa_count_elephant_cavalry = {
+    value = 0
+    if = { limit = { has_variable = yongle_maa_war_elephant } add = 1 }
+    if = { limit = { has_variable = yongle_maa_accolade_maa_elephantiers } add = 1 }
+    if = { limit = { has_variable = yongle_maa_ballista_elephant } add = 1 }
+}
+yongle_maa_count_camel_cavalry = {
+    value = 0
+    if = { limit = { has_variable = yongle_maa_camel_rider } add = 1 }
+    if = { limit = { has_variable = yongle_maa_accolade_maa_cameliers } add = 1 }
+}

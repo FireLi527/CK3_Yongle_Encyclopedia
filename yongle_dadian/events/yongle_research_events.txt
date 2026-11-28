@@ -1,0 +1,798 @@
+﻿namespace = yongle_research
+yongle_research.0001 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    title = yongle_research_court_title
+    desc = yongle_research_court_desc
+    theme = learning
+    left_portrait = root
+    right_portrait = scope:yongle_scholar
+    option = {
+        name = yongle_research_pay
+        trigger = { yongle_can_finish_research_trigger = yes }
+        show_as_unavailable = { always = yes }
+        yongle_pay_and_record_effect = yes
+    }
+    option = { name = yongle_research_cancel yongle_cancel_research_effect = yes }
+}
+
+yongle_research.0002 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    title = yongle_research_letter_opening
+    desc = yongle_research_letter_desc
+    theme = learning
+    left_portrait = root
+    right_portrait = scope:yongle_scholar
+    option = {
+        name = yongle_research_pay
+        trigger = { yongle_can_finish_research_trigger = yes }
+        show_as_unavailable = { always = yes }
+        yongle_pay_and_record_effect = yes
+    }
+    option = { name = yongle_research_cancel yongle_cancel_research_effect = yes }
+}
+
+yongle_research.0003 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    title = yongle_research_fail_title
+    desc = {
+        desc = yongle_research_fail_intro
+        triggered_desc = {
+            trigger = { exists = scope:yongle_required_house }
+            desc = yongle_hint_house
+        }
+        triggered_desc = {
+            trigger = { exists = scope:yongle_required_dynasty }
+            desc = yongle_hint_dynasty
+        }
+        triggered_desc = {
+            trigger = { exists = scope:yongle_required_religion }
+            desc = yongle_hint_religion
+        }
+        triggered_desc = {
+            trigger = { scope:yongle_food = { has_variable = pope_hat } }
+            desc = yongle_hint_papal
+        }
+        triggered_desc = {
+            trigger = { scope:yongle_food = { has_variable = reichskrone } }
+            desc = yongle_hint_reichskrone
+        }
+        triggered_desc = {
+            trigger = {
+                scope:yongle_food = {
+                    OR = {
+                        has_variable = crown_of_justinian
+                        has_artifact_modifier = nikephoros_crown_modifier
+                    }
+                }
+            }
+            desc = yongle_hint_byzantine
+        }
+        triggered_desc = {
+            trigger = {
+                scope:yongle_food = {
+                    OR = { has_variable = babr_e_bayan has_variable = cup_jamshid }
+                }
+            }
+            desc = yongle_hint_iranian
+        }
+        desc = yongle_research_fail_footer
+    }
+    theme = learning
+    left_portrait = root
+    # This unavailable option exposes the engine's full original benefit trigger
+    # breakdown on hover, covering unrecognized/modded/language requirements.
+    option = {
+        name = yongle_research_requirements
+        trigger = { can_benefit_from_artifact = scope:yongle_food }
+        show_as_unavailable = { always = yes }
+    }
+    option = { name = yongle_research_find_someone yongle_cancel_research_effect = yes }
+}
+
+yongle_research.0031 = {
+    type = character_event
+    title = yongle_helper_success_title
+    desc = yongle_helper_success_desc
+    theme = learning
+    left_portrait = root
+    right_portrait = scope:yongle_scholar
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+ yongle_helper_still_valid_trigger = yes }
+    option = {
+        name = yongle_compile_begin
+        trigger = { yongle_helper_still_valid_trigger = yes }
+        custom_tooltip = yongle_helper_burden_tt
+        show_as_unavailable = { always = yes }
+        yongle_complete_helper_effect = yes
+    }
+    option = { name = yongle_research_cancel yongle_cancel_research_effect = yes }
+}
+yongle_research.0032 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    title = yongle_helper_failure_title
+    desc = yongle_helper_failure_desc
+    theme = learning
+    left_portrait = root
+    right_portrait = scope:yongle_scholar
+    option = {
+        name = yongle_helper_retry
+        trigger = { yongle_helper_still_valid_trigger = yes }
+        show_as_unavailable = { always = yes }
+        hidden_effect = {
+            remove_character_flag = yongle_research_busy
+            add_character_flag = { flag = yongle_research_busy days = 30 }
+            set_variable = { name = yongle_research_due value = yes days = 2 }
+            trigger_event = { id = yongle_auto.1004 days = 2 }
+        }
+    }
+    option = {
+        name = yongle_helper_replace
+        trigger = { yongle_job_valid_trigger = yes }
+        hidden_effect = {
+            remove_character_flag = yongle_research_busy
+            add_character_flag = { flag = yongle_research_busy days = 30 }
+            set_variable = { name = yongle_research_due value = yes days = 3 }
+            trigger_event = { id = yongle_research.0026 days = 3 }
+        }
+    }
+}
+yongle_research.0004 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    title = yongle_research_court_title
+    desc = yongle_helper_retry_desc
+    theme = learning
+    left_portrait = root
+    right_portrait = scope:yongle_scholar
+    option = {
+        name = yongle_helper_second_payment
+        trigger = { yongle_can_finish_research_trigger = yes }
+        show_as_unavailable = { always = yes }
+        yongle_pay_and_record_effect = yes
+    }
+    option = { name = yongle_research_cancel yongle_cancel_research_effect = yes }
+}
+yongle_research.0010 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    title = yongle_research_start_title
+    desc = yongle_research_start_desc
+    theme = learning
+    left_portrait = root
+    option = {
+        name = yongle_research_self
+        trigger = { yongle_job_valid_trigger = yes }
+        custom_tooltip = yongle_research_week_tt
+        set_variable = { name = yongle_research_due value = yes days = 7 }
+        if = {
+            limit = { yongle_auto_artifact_notices_allowed_trigger = yes }
+            yongle_save_notification_object_effect = yes
+            if = {
+                limit = { exists = scope:yongle_notification_artifact }
+                send_interface_message = {
+                    type = yongle_notice_message
+                    title = yongle_research_started_title
+                    right_icon = scope:yongle_notification_artifact
+                    desc = yongle_self_started_desc_with_artifact
+                }
+            }
+            else = {
+                send_interface_message = {
+                    type = yongle_notice_message
+                    title = yongle_research_started_title
+
+                    desc = yongle_self_started_desc
+                }
+            }
+        }
+        duel = {
+            skill = learning
+            value = yongle_research_difficulty
+            50 = {
+                desc = yongle_research_success_chance
+                compare_modifier = { value = scope:duel_value multiplier = 3 }
+                trigger_event = { id = yongle_research.0111 days = 7 }
+            }
+            50 = {
+                desc = yongle_research_failure_chance
+                compare_modifier = { value = scope:duel_value multiplier = -3 }
+                trigger_event = { id = yongle_research.0112 days = 7 }
+            }
+        }
+    }
+    option = {
+        name = yongle_research_seek_help
+        trigger = { yongle_job_valid_trigger = yes }
+        hidden_effect = {
+            remove_character_flag = yongle_research_busy
+            add_character_flag = { flag = yongle_research_busy days = 30 }
+            set_variable = { name = yongle_research_due value = yes days = 3 }
+            trigger_event = { id = yongle_research.0026 days = 3 }
+        }
+    }
+    option = { name = yongle_research_cancel yongle_clear_research_effect = yes }
+}
+yongle_research.0011 = {
+    type = character_event
+    title = yongle_research_success_title
+    desc = yongle_research_success_desc
+    theme = learning
+    left_portrait = root
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+ yongle_job_valid_trigger = yes }
+    option = {
+        name = yongle_compile_begin
+        trigger = { yongle_job_valid_trigger = yes }
+        custom_tooltip = yongle_self_burden_tt
+        hidden_effect = { trigger_event = yongle_research.0014 }
+    }
+    option = { name = yongle_research_cancel yongle_clear_research_effect = yes }
+}
+# Execute only after confirmation; previews do not persist the self-record flag.
+yongle_research.0014 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    hidden = yes
+    type = character_event
+    immediate = {
+        if = {
+            limit = { yongle_job_valid_trigger = yes }
+            add_character_flag = yongle_self_record
+            yongle_start_compilation_effect = yes
+        }
+        else = { yongle_cancel_research_effect = yes }
+    }
+}
+yongle_research.0012 = {
+    immediate = { add_character_flag = yongle_self_failed }
+    type = character_event
+    title = yongle_research_failure_title
+    desc = yongle_research_failure_desc
+    theme = learning
+    left_portrait = root
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+ yongle_job_valid_trigger = yes }
+    option = {
+        name = yongle_research_seek_help
+        hidden_effect = {
+            remove_character_flag = yongle_research_busy
+            add_character_flag = { flag = yongle_research_busy days = 30 }
+            set_variable = { name = yongle_research_due value = yes days = 3 }
+            trigger_event = { id = yongle_research.0026 days = 3 }
+        }
+    }
+    option = {
+        name = yongle_research_abandon
+        custom_tooltip = yongle_month_cooldown_tt
+        yongle_abandon_research_effect = yes
+    }
+}
+
+
+
+
+
+
+yongle_research.0013 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    title = yongle_research_interrupted_title
+    desc = yongle_research_interrupted_desc
+    theme = learning
+    left_portrait = root
+    immediate = { yongle_clear_research_effect = yes }
+    option = { name = yongle_close }
+}
+yongle_research.0040 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    hidden = yes
+    type = character_event
+    immediate = {
+        if = { limit = { has_character_flag = yongle_auto_job } yongle_auto_restore_job_effect = yes }
+        if = {
+            limit = {
+                yongle_job_valid_trigger = yes
+                OR = {
+                    has_character_flag = yongle_self_record
+                    yongle_helper_still_valid_trigger = yes
+                }
+            }
+            trigger_event = yongle_auto.1041
+        }
+        else = { trigger_event = yongle_auto.1013 }
+    }
+}
+yongle_research.0041 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    title = yongle_compile_done_title
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { exists = scope:yongle_notification_artifact }
+                desc = yongle_compile_done_desc_with_artifact
+            }
+            desc = yongle_compile_done_desc
+        }
+    }
+    theme = learning
+    left_portrait = root
+    right_portrait = {
+        trigger = {
+            exists = scope:yongle_compiler
+            NOT = { scope:yongle_compiler = root }
+        }
+        character = scope:yongle_compiler
+    }
+    option = { name = yongle_research_done custom_tooltip = yongle_compiler_burden_tt }
+}
+
+yongle_research.0111 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    hidden = yes
+    type = character_event
+    immediate = {
+        if = { limit = { has_character_flag = yongle_auto_job } yongle_auto_restore_job_effect = yes }
+        if = {
+            limit = { yongle_job_valid_trigger = yes }
+            trigger_event = yongle_auto.1011
+        }
+        else = { trigger_event = yongle_auto.1013 }
+    }
+}
+
+yongle_research.0112 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    hidden = yes
+    type = character_event
+    immediate = {
+        if = { limit = { has_character_flag = yongle_auto_job } yongle_auto_restore_job_effect = yes }
+        if = {
+            limit = { yongle_job_valid_trigger = yes }
+            trigger_event = yongle_auto.1012
+        }
+        else = { trigger_event = yongle_auto.1013 }
+    }
+}
+
+yongle_research.0020 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    title = yongle_research_help_title
+    desc = {
+        triggered_desc = {
+            trigger = { any_in_list = { list = yongle_local_choices always = yes } }
+            desc = yongle_research_local_rumour
+        }
+        triggered_desc = {
+            trigger = { any_vassal_or_below = { always = yes } }
+            desc = yongle_research_remote_rumour
+        }
+    }
+    theme = learning
+    left_portrait = root
+    option = {
+        name = yongle_research_visit_court
+        trigger = { any_in_list = { list = yongle_local_choices always = yes } }
+        hidden_effect = {
+            remove_character_flag = yongle_research_busy
+            add_character_flag = { flag = yongle_research_busy days = 30 }
+            set_variable = { name = yongle_research_due value = yes days = 2 }
+            trigger_event = { id = yongle_research.0021 days = 2 }
+        }
+    }
+    option = {
+        name = yongle_research_write_abroad
+        trigger = { any_vassal_or_below = { always = yes } }
+        hidden_effect = {
+            remove_character_flag = yongle_research_busy
+            add_character_flag = { flag = yongle_research_busy days = 30 }
+            set_variable = { name = yongle_research_due value = yes days = 5 }
+            trigger_event = { id = yongle_research.0027 days = 5 }
+        }
+    }
+    option = { name = yongle_research_abandon yongle_abandon_research_effect = yes }
+}
+yongle_research.0023 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    hidden = yes
+    immediate = { yongle_search_remote_batch_effect = yes }
+}
+yongle_research.0025 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    hidden = yes
+    immediate = { yongle_show_local_search_effect = yes }
+}
+
+yongle_research.0021 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    title = yongle_research_choose_title
+    desc = yongle_research_choose_desc
+    theme = learning
+    left_portrait = root
+    immediate = {
+        clear_saved_scope = yongle_candidate_1
+        ordered_in_list = {
+            list = yongle_local_choices
+            limit = { is_alive = yes }
+            order_by = learning
+            max = 1
+            save_scope_as = yongle_candidate_1
+            remove_from_list = yongle_local_choices
+        }
+        clear_saved_scope = yongle_candidate_2
+        ordered_in_list = {
+            list = yongle_local_choices
+            limit = { is_alive = yes }
+            order_by = learning
+            max = 1
+            save_scope_as = yongle_candidate_2
+            remove_from_list = yongle_local_choices
+        }
+        clear_saved_scope = yongle_candidate_3
+        ordered_in_list = {
+            list = yongle_local_choices
+            limit = { is_alive = yes }
+            order_by = learning
+            max = 1
+            save_scope_as = yongle_candidate_3
+            remove_from_list = yongle_local_choices
+        }
+    }
+    option = {
+        name = yongle_research_choose_1
+        trigger = { exists = scope:yongle_candidate_1 }
+        scope:yongle_candidate_1 = { save_scope_as = yongle_scholar }
+        hidden_effect = {
+            remove_character_flag = yongle_research_busy
+            add_character_flag = { flag = yongle_research_busy days = 30 }
+            set_variable = { name = yongle_research_due value = yes days = 2 }
+            trigger_event = { id = yongle_research.0101 days = 2 }
+        }
+    }
+    option = {
+        name = yongle_research_choose_2
+        trigger = { exists = scope:yongle_candidate_2 }
+        scope:yongle_candidate_2 = { save_scope_as = yongle_scholar }
+        hidden_effect = {
+            remove_character_flag = yongle_research_busy
+            add_character_flag = { flag = yongle_research_busy days = 30 }
+            set_variable = { name = yongle_research_due value = yes days = 2 }
+            trigger_event = { id = yongle_research.0101 days = 2 }
+        }
+    }
+    option = {
+        name = yongle_research_choose_3
+        trigger = { exists = scope:yongle_candidate_3 }
+        scope:yongle_candidate_3 = { save_scope_as = yongle_scholar }
+        hidden_effect = {
+            remove_character_flag = yongle_research_busy
+            add_character_flag = { flag = yongle_research_busy days = 30 }
+            set_variable = { name = yongle_research_due value = yes days = 2 }
+            trigger_event = { id = yongle_research.0101 days = 2 }
+        }
+    }
+    option = { name = yongle_research_back
+        hidden_effect = {
+            scope:yongle_candidate_1 ?= { add_to_list = yongle_local_choices }
+            scope:yongle_candidate_2 ?= { add_to_list = yongle_local_choices }
+            scope:yongle_candidate_3 ?= { add_to_list = yongle_local_choices }
+        }
+        trigger_event = yongle_research.0020
+    }
+}
+
+yongle_research.0022 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    title = yongle_research_choose_title
+    desc = yongle_research_choose_desc
+    theme = learning
+    left_portrait = root
+    immediate = {
+        clear_saved_scope = yongle_candidate_1
+        ordered_in_list = {
+            list = yongle_remote_choices
+            limit = { is_alive = yes }
+            order_by = learning
+            max = 1
+            save_scope_as = yongle_candidate_1
+            remove_from_list = yongle_remote_choices
+        }
+        clear_saved_scope = yongle_candidate_2
+        ordered_in_list = {
+            list = yongle_remote_choices
+            limit = { is_alive = yes }
+            order_by = learning
+            max = 1
+            save_scope_as = yongle_candidate_2
+            remove_from_list = yongle_remote_choices
+        }
+        clear_saved_scope = yongle_candidate_3
+        ordered_in_list = {
+            list = yongle_remote_choices
+            limit = { is_alive = yes }
+            order_by = learning
+            max = 1
+            save_scope_as = yongle_candidate_3
+            remove_from_list = yongle_remote_choices
+        }
+    }
+    option = {
+        name = yongle_research_choose_1
+        trigger = { exists = scope:yongle_candidate_1 }
+        scope:yongle_candidate_1 = { save_scope_as = yongle_scholar }
+        hidden_effect = {
+            remove_character_flag = yongle_research_busy
+            add_character_flag = { flag = yongle_research_busy days = 30 }
+            set_variable = { name = yongle_research_due value = yes days = 5 }
+            trigger_event = { id = yongle_research.0102 days = 5 }
+        }
+    }
+    option = {
+        name = yongle_research_choose_2
+        trigger = { exists = scope:yongle_candidate_2 }
+        scope:yongle_candidate_2 = { save_scope_as = yongle_scholar }
+        hidden_effect = {
+            remove_character_flag = yongle_research_busy
+            add_character_flag = { flag = yongle_research_busy days = 30 }
+            set_variable = { name = yongle_research_due value = yes days = 5 }
+            trigger_event = { id = yongle_research.0102 days = 5 }
+        }
+    }
+    option = {
+        name = yongle_research_choose_3
+        trigger = { exists = scope:yongle_candidate_3 }
+        scope:yongle_candidate_3 = { save_scope_as = yongle_scholar }
+        hidden_effect = {
+            remove_character_flag = yongle_research_busy
+            add_character_flag = { flag = yongle_research_busy days = 30 }
+            set_variable = { name = yongle_research_due value = yes days = 5 }
+            trigger_event = { id = yongle_research.0102 days = 5 }
+        }
+    }
+    option = { name = yongle_research_back
+        hidden_effect = {
+            scope:yongle_candidate_1 ?= { add_to_list = yongle_remote_choices }
+            scope:yongle_candidate_2 ?= { add_to_list = yongle_remote_choices }
+            scope:yongle_candidate_3 ?= { add_to_list = yongle_remote_choices }
+        }
+        trigger_event = yongle_research.0020
+    }
+}
+
+yongle_research.0026 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    hidden = yes
+    immediate = {
+        if = {
+            limit = { yongle_job_valid_trigger = yes }
+            yongle_find_scholars_effect = yes
+        }
+        else = { trigger_event = yongle_auto.1013 }
+    }
+}
+yongle_research.0027 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    hidden = yes
+    immediate = {
+        if = {
+            limit = { yongle_job_valid_trigger = yes }
+            yongle_begin_remote_search_effect = yes
+        }
+        else = { trigger_event = yongle_auto.1013 }
+    }
+}
+
+yongle_research.0101 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    hidden = yes
+    immediate = {
+        if = {
+            limit = {
+                yongle_job_valid_trigger = yes
+                exists = scope:yongle_scholar
+                scope:yongle_scholar = { is_alive = yes }
+            }
+            trigger_event = yongle_research.0001
+        }
+        else = { trigger_event = yongle_auto.1013 }
+    }
+}
+
+yongle_research.0102 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    hidden = yes
+    immediate = {
+        if = {
+            limit = {
+                yongle_job_valid_trigger = yes
+                exists = scope:yongle_scholar
+                scope:yongle_scholar = { is_alive = yes }
+            }
+            trigger_event = yongle_research.0002
+        }
+        else = { trigger_event = yongle_auto.1013 }
+    }
+}
+
+yongle_research.0131 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    hidden = yes
+    immediate = {
+        if = { limit = { has_character_flag = yongle_auto_job } yongle_auto_restore_job_effect = yes }
+        if = {
+            limit = {
+                yongle_helper_still_valid_trigger = yes
+                exists = scope:yongle_scholar
+                scope:yongle_scholar = { is_alive = yes }
+            }
+            trigger_event = yongle_auto.1031
+        }
+        else = { trigger_event = yongle_auto.1013 }
+    }
+}
+
+
+
+yongle_research.0132 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    hidden = yes
+    immediate = {
+        if = { limit = { has_character_flag = yongle_auto_job } yongle_auto_restore_job_effect = yes }
+        if = {
+            limit = {
+                yongle_job_valid_trigger = yes
+                exists = scope:yongle_scholar
+                scope:yongle_scholar = { is_alive = yes }
+            }
+            if = {
+                limit = { has_variable = yongle_helper_attempts }
+                if = {
+                    limit = { var:yongle_helper_attempts >= 3 }
+                    trigger_event = yongle_auto.1034
+                }
+                else_if = {
+                    limit = { var:yongle_helper_attempts >= 2 }
+                    trigger_event = yongle_auto.1033
+                }
+                else = { trigger_event = yongle_auto.1032 }
+            }
+            else = { trigger_event = yongle_auto.1032 }
+        }
+        else = { trigger_event = yongle_auto.1013 }
+    }
+}
+yongle_research.0033 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    title = yongle_helper_second_failure_title
+    desc = yongle_helper_second_failure_desc
+    theme = learning
+    left_portrait = root
+    right_portrait = scope:yongle_scholar
+    option = {
+        name = yongle_helper_keep_last
+        trigger = { yongle_helper_still_valid_trigger = yes }
+        show_as_unavailable = { always = yes }
+        stress_impact = { base = 30 }
+hidden_effect = {
+            remove_character_flag = yongle_research_busy
+            add_character_flag = { flag = yongle_research_busy days = 30 }
+            set_variable = { name = yongle_research_due value = yes days = 2 }
+            trigger_event = { id = yongle_research.0105 days = 2 }
+        }
+    }
+    option = {
+        name = yongle_helper_replace_second
+        trigger = { yongle_job_valid_trigger = yes }
+        stress_impact = { base = 10 }
+hidden_effect = {
+            remove_character_flag = yongle_research_busy
+            add_character_flag = { flag = yongle_research_busy days = 30 }
+            set_variable = { name = yongle_research_due value = yes days = 3 }
+            trigger_event = { id = yongle_research.0026 days = 3 }
+        }
+    }
+}
+yongle_research.0105 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    hidden = yes
+    immediate = {
+        if = {
+            limit = {
+                yongle_job_valid_trigger = yes
+                exists = scope:yongle_scholar
+                scope:yongle_scholar = { is_alive = yes }
+            }
+            trigger_event = yongle_auto.1005
+        }
+        else = { trigger_event = yongle_auto.1013 }
+    }
+}
+yongle_research.0005 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    title = yongle_helper_last_request_title
+    desc = yongle_helper_last_request_desc
+    theme = learning
+    left_portrait = root
+    right_portrait = scope:yongle_scholar
+    option = {
+        name = yongle_helper_last_payment
+        trigger = { yongle_can_finish_research_trigger = yes }
+        show_as_unavailable = { always = yes }
+        yongle_pay_and_record_effect = yes
+    }
+    option = {
+        name = yongle_helper_replace_second
+        trigger = { yongle_job_valid_trigger = yes }
+        stress_impact = { base = 10 }
+hidden_effect = {
+            remove_character_flag = yongle_research_busy
+            add_character_flag = { flag = yongle_research_busy days = 30 }
+            set_variable = { name = yongle_research_due value = yes days = 3 }
+            trigger_event = { id = yongle_research.0026 days = 3 }
+        }
+    }
+}
+yongle_research.0034 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    title = yongle_helper_final_failure_title
+    desc = yongle_helper_final_failure_desc
+    theme = learning
+    left_portrait = root
+    right_portrait = scope:yongle_scholar
+    option = {
+        name = yongle_helper_wretch
+        add_opinion = {
+            target = scope:yongle_scholar
+            modifier = yongle_failed_compilation_opinion
+        }
+        yongle_abandon_research_effect = yes
+    }
+}

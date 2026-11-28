@@ -1,0 +1,64 @@
+﻿yongle_auto_force_self_trigger = {
+    is_ai = no
+    trigger_if = {
+        limit = { has_character_flag = yongle_auto_always_self }
+        always = yes
+    }
+    trigger_else_if = {
+        limit = { has_variable = yongle_auto_self_threshold }
+        gold < var:yongle_auto_self_threshold
+    }
+    trigger_else = { always = no }
+}
+
+yongle_auto_job_trigger = {
+    has_character_flag = yongle_auto_job
+    trigger_if = {
+        limit = { exists = var:yongle_auto_food exists = scope:yongle_food }
+        var:yongle_auto_food = scope:yongle_food
+    }
+}
+yongle_auto_artifact_notices_allowed_trigger = {
+    NAND = {
+        has_character_flag = yongle_auto_artifact_notices_muted
+        OR = {
+            has_character_flag = yongle_auto_job
+            exists = scope:yongle_auto_finishing_record
+        }
+    }
+}
+yongle_auto_artifact_trigger = {
+    # Artifact scope. Delayed callbacks may retain an object without an owner.
+    trigger_if = {
+        limit = { exists = artifact_owner }
+        is_equipped = no
+        NOT = { has_variable = yongle_catalogue_snapshot }
+        NOT = { has_variable = yongle_is_encyclopedia }
+        NOT = { has_variable = 1025_treasure_map }
+        NOT = { has_variable = is_tribute_mission_artifact }
+        NOT = { has_variable = mandala_capital_05_unconfirmed_talisman }
+        artifact_owner = {
+            NOT = { yongle_is_archive_keeper_trigger = yes }
+            has_variable = yongle_auto_max_rarity
+        }
+        OR = {
+            AND = { rarity = common artifact_owner = { var:yongle_auto_max_rarity >= 1 } }
+            AND = { rarity = masterwork artifact_owner = { var:yongle_auto_max_rarity >= 2 } }
+            AND = { rarity = famed artifact_owner = { var:yongle_auto_max_rarity >= 3 } }
+            AND = { rarity = illustrious artifact_owner = { var:yongle_auto_max_rarity >= 4 } }
+        }
+    }
+    trigger_else = { always = no }
+}
+
+yongle_auto_continue_trigger = {
+    # Enumerate the actor's current inventory, never inspect a stale object first.
+    trigger_if = {
+        limit = { has_variable = yongle_auto_max_rarity exists = scope:yongle_food }
+        any_character_artifact = {
+            this = scope:yongle_food
+            yongle_auto_artifact_trigger = yes
+        }
+    }
+    trigger_else = { always = no }
+}

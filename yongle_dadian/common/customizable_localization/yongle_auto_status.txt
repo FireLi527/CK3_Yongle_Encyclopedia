@@ -1,0 +1,43 @@
+﻿yongle_auto_status = {
+    type = character
+    text = { trigger = { NOT = { has_variable = yongle_auto_max_rarity } } localization_key = yongle_auto_status_off }
+    text = { trigger = { var:yongle_auto_max_rarity >= 4 } localization_key = yongle_auto_status_illustrious }
+    text = { trigger = { var:yongle_auto_max_rarity >= 3 } localization_key = yongle_auto_status_famed }
+    text = { trigger = { var:yongle_auto_max_rarity >= 2 } localization_key = yongle_auto_status_masterwork }
+    text = { localization_key = yongle_auto_status_common }
+}
+yongle_auto_rarity_status = {
+    type = character
+    text = { trigger = { NOT = { has_variable = yongle_auto_rarity_setting } } localization_key = yongle_auto_rarity_unset }
+    text = { trigger = { var:yongle_auto_rarity_setting >= 4 } localization_key = yongle_auto_status_illustrious }
+    text = { trigger = { var:yongle_auto_rarity_setting >= 3 } localization_key = yongle_auto_status_famed }
+    text = { trigger = { var:yongle_auto_rarity_setting >= 2 } localization_key = yongle_auto_status_masterwork }
+    text = { localization_key = yongle_auto_status_common }
+}
+yongle_auto_artifact_notice_status = {
+    type = character
+    text = { trigger = { has_character_flag = yongle_auto_artifact_notices_muted } localization_key = yongle_auto_notices_off }
+    text = { localization_key = yongle_auto_notices_on }
+}
+yongle_auto_interval_status = {
+    type = character
+    text = { trigger = { NOT = { has_variable = yongle_auto_max_rarity } } localization_key = yongle_auto_interval_none }
+    text = { trigger = { has_variable = yongle_auto_next_allowed } localization_key = yongle_auto_interval_date }
+    text = { localization_key = yongle_auto_interval_none }
+}
+yongle_auto_threshold_status = {
+    type = character
+    text = { trigger = { has_character_flag = yongle_auto_always_self } localization_key = yongle_auto_threshold_always_self }
+    text = { trigger = { has_variable = yongle_auto_self_threshold } localization_key = yongle_auto_threshold_status_set }
+    text = { localization_key = yongle_auto_threshold_status_off }
+}
+yongle_auto_progress = {
+    type = character
+    text = { trigger = { NOT = { has_variable = yongle_auto_max_rarity } } localization_key = yongle_auto_interval_none }
+    text = { trigger = { has_character_flag = yongle_auto_job } localization_key = yongle_auto_progress_working }
+    text = { trigger = { OR = { exists = var:yongle_pending_food has_character_flag = yongle_research_busy } } localization_key = yongle_auto_progress_manual }
+    text = { trigger = { has_variable = yongle_auto_next_allowed } localization_key = yongle_auto_interval_none }
+    text = { trigger = { has_character_flag = yongle_record_cooldown } localization_key = yongle_auto_progress_cooldown }
+    text = { trigger = { NOT = { any_character_artifact = { yongle_auto_artifact_trigger = yes } } } localization_key = yongle_auto_progress_no_artifact }
+    text = { localization_key = yongle_auto_progress_ready }
+}

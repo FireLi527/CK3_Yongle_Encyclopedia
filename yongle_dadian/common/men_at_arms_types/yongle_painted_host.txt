@@ -1,0 +1,16 @@
+﻿yongle_painted_host = {
+    type = heavy_infantry
+    icon = heavy_infantry
+    special_recruit_only = yes
+    damage = 32
+    toughness = 24
+    pursuit = 0
+    screen = 10
+    stack = 100
+    buy_cost = { gold = 0 }
+    low_maintenance_cost = { gold = 0 }
+    high_maintenance_cost = { gold = 0 }
+    provision_cost = 0
+    allowed_in_hired_troops = no
+    ai_quality = { value = 0 }
+}

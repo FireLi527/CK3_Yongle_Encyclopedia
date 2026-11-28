@@ -1,0 +1,241 @@
+﻿l_english:
+
+ # 此文件由构建生成。维护入口见源码目录 texts/README.md。
+ # 每个键只定义一次。共用按钮在使用处标明。
+
+ # ==================================================================
+ # 02B｜军事文化考察与兵种篇
+ # ==================================================================
+
+ # 现场事件 34 试阵结果
+ yongle_maa_knight_trial_success:0 "The knight follows the calls through the entire formation"
+ yongle_maa_knight_trial_failure:0 "The calls go awry and the knight is wounded"
+
+ # 现场事件 10
+ yongle_maa_encounter_10_title:0 "Drills in the Field"
+ yongle_maa_encounter_10_desc:0 "I came to record how the regiment fills gaps on either side of its formation. From the edge of the field I can see where the soldiers move, but cannot hear the calls they use. The sergeant says I can join the front rank to listen or stay here and draw the movements of the whole company."
+ yongle_maa_encounter_10_participant_desc:0 "\n\n[yongle_maa_encounter_knight.GetFirstNameNoTooltip] takes my drawing. If I join the front rank, [yongle_maa_encounter_knight.GetSheHe] can stay on the sidelines and keep drawing."
+ yongle_maa_encounter_10_1:0 "Drill with the soldiers."
+ yongle_maa_encounter_10_1_tt:0 "#high Recording chance#! #positive_value increases significantly#!"
+ yongle_maa_encounter_10_2:0 "Review the regiment."
+ yongle_maa_encounter_10_2_tt:0 "#high Recording chance#! #positive_value increases slightly#!"
+
+ # 现场事件 11
+ yongle_maa_encounter_11_title:0 "A Veteran’s Account"
+ yongle_maa_encounter_11_desc:0 "A veteran crouches and draws several lines in the dirt with a twig. “This is where we used to get caught out,” he says, brushing away the outermost line.\n\nHe still remembers how the drill took its present form. If I ask him to stay a little longer, I can ask him about each change."
+ yongle_maa_encounter_11_1:0 "Stay a little longer and tell me how the drill changed."
+ yongle_maa_encounter_11_1_tt:0 "#high Recording chance#! #positive_value increases significantly#!"
+ yongle_maa_encounter_11_2:0 "Copy the main points."
+ yongle_maa_encounter_11_2_tt:0 "#high Recording chance#! #positive_value increases slightly#!"
+
+ # 现场事件 12
+ yongle_maa_encounter_12_title:0 "Marks on the Riverbank"
+ yongle_maa_encounter_12_desc:0 "I came to time the regiment’s river crossing, but rising water covered yesterday’s mark. A veteran suggests using an old ford upstream. The rear company knows the original route. If we change it, someone will need to go back and tell them."
+ yongle_maa_encounter_12_1:0 "Show me the old ford upstream."
+ yongle_maa_encounter_12_1_tt:0 "#high Recording chance#! #positive_value increases#!"
+ yongle_maa_encounter_12_2:0 "Leave the banners here. I want to see what changing the crossing would do."
+ yongle_maa_encounter_12_2_tt:0 "#high Recording chance#! #positive_value increases slightly#!"
+
+ # 现场事件 13
+ yongle_maa_encounter_13_title:0 "A Pursuit Drill at the Pass"
+ yongle_maa_encounter_13_desc:0 "Today’s drill tests whether the rear company can hold the pass after the front company withdraws. My knights and I play the pursuers. A few of us rush forward as soon as the retreat begins. I can follow them or leave a group to watch the soldiers holding the pass."
+ yongle_maa_encounter_13_participant_desc:0 "\n\n[yongle_maa_encounter_knight.GetFirstNameNoTooltip] asks whether to send someone to see how many soldiers are still holding the pass."
+ yongle_maa_encounter_13_1:0 "Follow them. Run the drill again before they can reform."
+ yongle_maa_encounter_13_1_tt:0 "#high Recording chance#! #positive_value increases slightly#!"
+ yongle_maa_encounter_13_2:0 "Leave the second company in place. I want to see if it can hold."
+ yongle_maa_encounter_13_2_tt:0 "#high Recording chance#! #positive_value increases#!"
+
+ # 现场事件 14
+ yongle_maa_encounter_14_title:0 "Too Little Equipment"
+ yongle_maa_encounter_14_desc:0 "We borrowed equipment from the storehouse yesterday on the understanding that we could use it again today. Before noon the storekeeper came for his half. The soldiers formed up on time, but the rear has been standing empty-handed ever since.\n\nThe steward knows someone nearby willing to sell. Passing the front rank’s equipment around would postpone the full formation, but the drills could begin now."
+ yongle_maa_encounter_14_1:0 "Buy more equipment."
+ yongle_maa_encounter_14_1_tt:0 "#high Recording chance#! #positive_value increases significantly#!"
+ yongle_maa_encounter_14_2:0 "Drill in smaller groups."
+ yongle_maa_encounter_14_2_tt:0 "#high Recording chance#! #positive_value increases slightly#!"
+
+ # 现场事件 15
+ yongle_maa_encounter_15_title:0 "The Gap on the Sand Table"
+ yongle_maa_encounter_15_desc:0 "Two officers disagree about an account of a battle, so I asked them to lay it out on the sand table. They agree on where the enemy broke through, but disagree about where to send the reserve. The instructor hands me the last marker and asks what I would do."
+ yongle_maa_encounter_15_1:0 "Work through how the enemy might exploit the gap."
+ yongle_maa_encounter_15_1_tt:0 "#high Recording chance#! #positive_value increases slightly#!"
+ yongle_maa_encounter_15_2:0 "Ask the instructor for a precedent."
+ yongle_maa_encounter_15_2_tt:0 "#high Recording chance#! #positive_value increases#!"
+
+ # 现场事件 16
+ yongle_maa_encounter_16_title:0 "Lost in the Woods"
+ yongle_maa_encounter_16_desc:0 "I followed the rear company into the woods to see how it keeps to the same route as the front. Where the trees thickened, the rear lost sight of the guides and followed other footprints down the wrong fork. One soldier suggests a route visible to both groups; another knows a shortcut through the woods."
+ yongle_maa_encounter_16_participant_desc:0 "\n\n[yongle_maa_encounter_knight.GetFirstNameNoTooltip] comes back from the fork and says the lost soldiers are waiting for a guide."
+ yongle_maa_encounter_16_1:0 "Have the front company choose a path the rear can see."
+ yongle_maa_encounter_16_1_tt:0 "#high Recording chance#! #positive_value increases#!"
+ yongle_maa_encounter_16_2:0 "Ask a local guide to show us the jungle shortcut."
+ yongle_maa_encounter_16_2_tt:0 "#high Recording chance#! #positive_value increases#!"
+ yongle_maa_encounter_16_3:0 "Call back the soldiers who lost their way."
+ yongle_maa_encounter_16_3_tt:0 "#high Recording chance#! #negative_value decreases slightly#!"
+
+ # 现场事件 17
+ yongle_maa_encounter_17_title:0 "The Armorer’s Ledger"
+ yongle_maa_encounter_17_desc:0 "A piece of equipment broke in yesterday’s drill. When I ask how they repair it, the armorer brings out his ledger. They replaced the parts three times before finding that it lasted longer with one piece removed. I can pay for a new sample or examine the discarded piece first."
+ yongle_maa_encounter_17_1:0 "Commission a sample using the ledger."
+ yongle_maa_encounter_17_1_tt:0 "#high Recording chance#! #positive_value increases#!"
+ yongle_maa_encounter_17_2:0 "Copy the maintenance and replacement notes."
+ yongle_maa_encounter_17_2_tt:0 "#high Recording chance#! #positive_value increases slightly#!"
+
+ # 现场事件 18
+ yongle_maa_encounter_18_title:0 "Borrowed Ground"
+ yongle_maa_encounter_18_desc:0 "The ground was agreed yesterday. When I went there this morning with my papers, both companies had turned up. One had a note marked by the steward; the other said the hour had always been theirs. The edge of the field is still clear, but a full company will not fit there.\n\nThe steward says quietly that if I can settle the order today, he will keep the main ground for me tomorrow morning."
+ yongle_maa_encounter_18_1:0 "Negotiate a timetable for both companies."
+ yongle_maa_encounter_18_1_tt:0 "#high Recording chance#! #positive_value increases slightly#!"
+ yongle_maa_encounter_18_2:0 "Record the smaller drills from the edge of the field."
+ yongle_maa_encounter_18_2_tt:0 "#high Recording chance#! #positive_value increases slightly#!"
+
+ # 现场事件 19
+ yongle_maa_encounter_19_title:0 "Prayers Before Forming Up"
+ yongle_maa_encounter_19_desc:0 "I came to watch the regiment practice forming up. The soldiers say they pray together before every drill and take their positions once the prayer ends. A soldier at the end of the line asks if I would like to join.\n\nI can pray with them or stay by the field and record how they take their positions when the order comes."
+ yongle_maa_encounter_19_1:0 "Join the prayer."
+ yongle_maa_encounter_19_1_tt:0 "#high Recording chance#! #positive_value increases slightly#!"
+ yongle_maa_encounter_19_2:0 "Stay by the field and record how they form up."
+ yongle_maa_encounter_19_2_tt:0 "#high Recording chance#! #positive_value increases#!"
+
+ # 现场事件 20
+ yongle_maa_encounter_20_title:0 "Names of the Fallen"
+ yongle_maa_encounter_20_desc:0 "I went to borrow the regiment’s muster roll, but a soldier took a second, thinner book from the chest. It lists comrades who died, and the company will read their names aloud tonight. My copyists are waiting for the day’s notes. I can stay to remember the dead, or record where the book came from and return to my work."
+ yongle_maa_encounter_20_1:0 "Stay and pray for the fallen."
+ yongle_maa_encounter_20_1_tt:0 "#high Recording chance#! #negative_value decreases slightly#!"
+ yongle_maa_encounter_20_2:0 "Record the origin of the roll and return to the manuscript."
+ yongle_maa_encounter_20_2_tt:0 "#high Recording chance#! #positive_value increases#!"
+
+ # 现场事件 21
+ yongle_maa_encounter_21_title:0 "Targets in the Crosswind"
+ yongle_maa_encounter_21_desc:0 "I asked the archers to shoot again to see if they could match yesterday’s scores. A crosswind pushed several arrows to the same side, so the officer moved the archers. I can record the scores and wind from both rounds or ask how they adjust their aim from each position."
+ yongle_maa_encounter_21_1:0 "Record both rounds and the direction of the wind."
+ yongle_maa_encounter_21_1_tt:0 "#high Recording chance#! #positive_value increases#!"
+ yongle_maa_encounter_21_2:0 "Compare the shooting form before and after the move."
+ yongle_maa_encounter_21_2_tt:0 "#high Recording chance#! #positive_value increases slightly#!"
+
+ # 现场事件 22
+ yongle_maa_encounter_22_title:0 "A Gap in the Shield Line"
+ yongle_maa_encounter_22_desc:0 "I wanted to see how the rear rank fills a gap in the line of shields. The officer pulled one soldier out. The two beside him moved together and blocked the replacement’s way. The officer hands me a shield and asks if I want to try. I can also watch them demonstrate it again."
+ yongle_maa_encounter_22_participant_desc:0 "\n\n[yongle_maa_encounter_knight.GetFirstNameNoTooltip] is in the rear rank and offers to tell me how much room there is behind me if I step into the line."
+ yongle_maa_encounter_22_1:0 "Take the position and practice closing the gap."
+ yongle_maa_encounter_22_1_tt:0 "#high Recording chance#! #positive_value increases slightly#!"
+ yongle_maa_encounter_22_2:0 "Ask for a replacement from the rear rank."
+ yongle_maa_encounter_22_2_tt:0 "#high Recording chance#! #positive_value increases#!"
+
+ # 现场事件 23
+ yongle_maa_encounter_23_title:0 "The Way Back to Formation"
+ yongle_maa_encounter_23_desc:0 "This drill tests how the cavalry regroups after riding out. The front ranks return, but the rear follows the foot of the slope, where it cannot see the meeting point. The signaler suggests calling from the opposite rise. I could also ride down and see what the tail of the company can see along that route."
+ yongle_maa_encounter_23_1:0 "Give the signal to regroup from the rise opposite."
+ yongle_maa_encounter_23_1_tt:0 "#high Recording chance#! #positive_value increases#!"
+ yongle_maa_encounter_23_2:0 "Bring a horse. I want to see the slope from below."
+ yongle_maa_encounter_23_2_tt:0 "#high Recording chance#! #positive_value increases slightly#!"
+
+ # 现场事件 24
+ yongle_maa_encounter_24_title:0 "An Engine Out of Alignment"
+ yongle_maa_encounter_24_desc:0 "I came to record how the siege engine is tested. The engineer stops everyone as soon as he touches the base. The frame was set down unevenly, he says, and a shot now would tell us nothing we could compare. I can stay to help realign it or ask how he found the fault."
+ yongle_maa_encounter_24_1:0 "I will stay and lend a hand. We can try again tomorrow."
+ yongle_maa_encounter_24_1_tt:0 "#high Recording chance#! #positive_value increases#!"
+ yongle_maa_encounter_24_2:0 "Stay and study how the engineer identified the fault."
+ yongle_maa_encounter_24_2_tt:0 "#high Recording chance#! #positive_value increases slightly#!"
+
+ # 现场事件 25
+ yongle_maa_encounter_25_title:0 "Is the Gap Still Open?"
+ yongle_maa_encounter_25_desc:0 "In this exercise one company plays the enemy and briefly leaves a gap in its line. I give the other company its orders to see if it can take the opening. The runner took some time to reach me, so I do not know whether the gap is still there. I can give the order now or send someone to check."
+ yongle_maa_encounter_25_participant_desc:0 "\n\n[yongle_maa_encounter_knight.GetFirstNameNoTooltip] asks how long the runner took. The runner admits he cannot say if the gap is still open."
+ yongle_maa_encounter_25_1:0 "Give the order now and try the gap."
+ yongle_maa_encounter_25_1_tt:0 "#high Recording chance#! #positive_value increases slightly#!"
+ yongle_maa_encounter_25_2:0 "Send someone to check whether the gap is still open."
+ yongle_maa_encounter_25_2_tt:0 "#high Recording chance#! #positive_value increases#!"
+
+ # 现场事件 26
+ yongle_maa_encounter_26_title:0 "An Empty Well"
+ yongle_maa_encounter_26_desc:0 "I went with the quartermaster along the regiment’s usual water route. The book marks a well halfway along, but the bucket comes up full of sand. He means to look ahead for water and leave someone to tell the rear what happened. I can go with him or stay and record how the parties keep each other informed."
+ yongle_maa_encounter_26_1:0 "Take me onward and mark everywhere we can draw water."
+ yongle_maa_encounter_26_1_tt:0 "#high Recording chance#! #positive_value increases slightly#!"
+ yongle_maa_encounter_26_2:0 "I will wait here. Tell me the calls you use to report in along the way."
+ yongle_maa_encounter_26_2_tt:0 "#high Recording chance#! #positive_value increases#!"
+
+ # 现场事件 27
+ yongle_maa_encounter_27_title:0 "Who Watches the Granary?"
+ yongle_maa_encounter_27_desc:0 "The officer brings two old accounts and asks me what happened after the attack on the city. One describes how the first soldiers reached the granary and took its supplies. The other records how the later companies guarded it and restored patrols. Both are worth studying; I have to start with one."
+ yongle_maa_encounter_27_1:0 "Show me the route the first company took into town."
+ yongle_maa_encounter_27_1_tt:0 "#high Recording chance#! #positive_value increases slightly#!"
+ yongle_maa_encounter_27_2:0 "Start with the rolls for the granary guards and the street patrols."
+ yongle_maa_encounter_27_2_tt:0 "#high Recording chance#! #positive_value increases#!"
+
+ # 现场事件 28
+ yongle_maa_encounter_28_title:0 "Changing the Guard"
+ yongle_maa_encounter_28_desc:0 "Two companies are exchanging positions in today’s drill. I want to see whether they can hand over without pausing, but they use different calls and the relief has already gone the wrong way. The officer asks whether to let them put it right as they go or stop and record each company’s route."
+ yongle_maa_encounter_28_1:0 "Keep going. I want to see how they fix it."
+ yongle_maa_encounter_28_1_tt:0 "#high Recording chance#! #positive_value increases#!"
+ yongle_maa_encounter_28_2:0 "Pause while I record each company’s route."
+ yongle_maa_encounter_28_2_tt:0 "#high Recording chance#! #positive_value increases slightly#!"
+
+ # 现场事件 29
+ yongle_maa_encounter_29_title:0 "An Injured Hand"
+ yongle_maa_encounter_29_desc:0 "While recording each soldier’s position I notice one with an injured right hand who is trying to stay in the line. The officer sends him to rest, and the replacement is already here. I can call up the replacement and finish the original exercise, or see how the formation copes with one person missing."
+ yongle_maa_encounter_29_1:0 "Let them rest and observe the formation with a soldier missing."
+ yongle_maa_encounter_29_1_tt:0 "#high Recording chance#! #positive_value increases slightly#!"
+ yongle_maa_encounter_29_2:0 "Call in a replacement and check this round of notes."
+ yongle_maa_encounter_29_2_tt:0 "#high Recording chance#! #positive_value increases#!"
+
+ # 现场事件 30
+ yongle_maa_encounter_30_title:0 "With the Map Laid Out"
+ yongle_maa_encounter_30_desc:0 "Several officers draw tomorrow’s route on the map. One points out that the widest stretch of mountain road on paper is barely two people across in person, and that the low ground is harder going than it looks. We can check the hills and low ground again or plan a route across open ground and find where the whole regiment can form up."
+ yongle_maa_encounter_30_participant_desc:0 "\n\n[yongle_maa_encounter_knight.GetFirstNameNoTooltip] walked the mountain road today and says there is a stretch where [yongle_maa_encounter_knight.GetSheHe] had to dismount."
+ yongle_maa_encounter_30_1:0 "Mark how they would cross the hills and low ground."
+ yongle_maa_encounter_30_1_tt:0 "#high Recording chance#! #positive_value increases#!"
+ yongle_maa_encounter_30_2:0 "If we take the open route, let me show you how I would order the company."
+ yongle_maa_encounter_30_2_tt:0 "#high Recording chance#! #positive_value increases slightly#!"
+ yongle_maa_encounter_30_3:0 "First find all the places wide enough for the whole company to form up."
+ yongle_maa_encounter_30_3_tt:0 "#high Recording chance#! #positive_value increases slightly#!"
+
+ # 现场事件 31
+ yongle_maa_encounter_31_title:0 "A Public Demonstration"
+ yongle_maa_encounter_31_desc:0 "The officer wants to invite prominent locals to watch the demonstration. If I spend most of the day receiving them, I will have little time left to ask the soldiers about the details."
+ yongle_maa_encounter_31_1:0 "Host the public demonstration."
+ yongle_maa_encounter_31_1_tt:0 "#high Recording chance#! #negative_value decreases slightly#!"
+ yongle_maa_encounter_31_2:0 "Decline the audience and save the time for the soldiers."
+ yongle_maa_encounter_31_2_tt:0 "#high Recording chance#! #positive_value increases#!"
+
+ # 现场事件 32
+ yongle_maa_encounter_32_title:0 "Two Pages Out of Order"
+ yongle_maa_encounter_32_desc:0 "While combining the notes from the day’s two drills, I find that the start of the second is filed before the end of the first. Several entries could belong to either drill. The officer has gone to sleep. I can keep checking tonight or set the two pages aside and ask in the morning."
+ yongle_maa_encounter_32_1:0 "Set the pages in order tonight."
+ yongle_maa_encounter_32_1_tt:0 "#high Recording chance#! #positive_value increases#!"
+ yongle_maa_encounter_32_2:0 "Set the pages apart and ask the officer in the morning."
+ yongle_maa_encounter_32_2_tt:0 "#high Recording chance#! #negative_value decreases slightly#!"
+
+ # 现场事件 33
+ yongle_maa_encounter_33_title:0 "Provisions for the Whole Company"
+ yongle_maa_encounter_33_desc:0 "The quartermaster asks how much food to issue tomorrow. Yesterday I gave him a figure based on a short drill, but tomorrow the company may go the whole way. We have an old account for each route. I can check the figures again or issue extra for a full march and see how much the soldiers use."
+ yongle_maa_encounter_33_participant_desc:0 "\n\n[yongle_maa_encounter_knight.GetFirstNameNoTooltip] moves the two slips and uncovers a crumpled sheet. “There is this one too. Someone came back for water that day, and the quartermaster made a note on the back.”"
+ yongle_maa_encounter_33_1:0 "Recalculate each company’s rations with the quartermaster."
+ yongle_maa_encounter_33_1_tt:0 "#high Recording chance#! #positive_value increases slightly#!"
+ yongle_maa_encounter_33_2:0 "Take extra rations from our stores and repeat the whole march tomorrow."
+ yongle_maa_encounter_33_2_tt:0 "#high Recording chance#! #positive_value increases#!"
+ yongle_maa_encounter_33_3:0 "Repeat the drill with yesterday’s allotment."
+ yongle_maa_encounter_33_3_tt:0 "#high Recording chance#! #negative_value decreases slightly#!"
+
+ # 现场事件 34
+ yongle_maa_encounter_34_title:0 "Putting the Notes to the Test"
+ yongle_maa_encounter_34_desc:0 "[yongle_maa_encounter_knight.GetFirstNameNoTooltip] looks over my diagram and points out that the order of one movement is unclear. [yongle_maa_encounter_knight.GetSheHe|U] will take a few soldiers through it if I call the orders from my notes. Using the full equipment would make it a better test, with more chance of an injury. A walk-through can still settle the order of movements."
+ yongle_maa_encounter_34_1:0 "Bring the equipment. Try it once on my orders."
+ yongle_maa_encounter_34_1_tt:0 "#high Recording chance#! #positive_value increases#!"
+ yongle_maa_encounter_34_2:0 "Leave the equipment aside and walk through the formation."
+ yongle_maa_encounter_34_2_tt:0 "#high Recording chance#! #positive_value increases slightly#!"
+
+ # 现场事件 35
+ yongle_maa_encounter_35_title:0 "After the Drill"
+ yongle_maa_encounter_35_desc:0 "I watched three drills with [yongle_maa_encounter_knight.GetFirstNameNoTooltip] today and still have a few questions. After the company is dismissed, [yongle_maa_encounter_knight.GetSheHe] takes a seat and offers to answer them. We can talk here, or go back onto the field to look at the two positions I did not understand."
+ yongle_maa_encounter_35_1:0 "Make a little room. I could do with sitting down myself."
+ yongle_maa_encounter_35_1_tt:0 "#high Recording chance#! #positive_value increases slightly#!"
+ yongle_maa_encounter_35_2:0 "Two things I need to see on the field. Up once more, if you would."
+ yongle_maa_encounter_35_2_tt:0 "#high Recording chance#! #positive_value increases#!"
+
+ # 现场事件 36
+ yongle_maa_encounter_36_title:0 "Roll Call in the Snow"
+ yongle_maa_encounter_36_desc:0 "I came to record how the regiment marches in snow. A runner from the missing rear company says the shortcut froze and the soldiers could not get through. Someone suggests the far side of the slope. I can test it myself or wait for the rear company and ask where they were delayed."
+ yongle_maa_encounter_36_1:0 "I will try the path. Go slowly and leave nobody behind."
+ yongle_maa_encounter_36_1_tt:0 "#high Recording chance#! #positive_value increases slightly#!"
+ yongle_maa_encounter_36_2:0 "Call them in. I will record the way they came last night."
+ yongle_maa_encounter_36_2_tt:0 "#high Recording chance#! #positive_value increases#!"

@@ -1,0 +1,46 @@
+﻿yongle_reset_world_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_smith.dds" }
+    desc = yongle_reset_world_decision_desc
+    selection_tooltip = yongle_reset_world_decision
+    confirm_text = yongle_reset_decision_confirm
+    is_shown = {
+        always = no
+
+        is_alive = yes
+        is_ai = no
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+        any_character_artifact = { has_variable = yongle_is_encyclopedia }
+    }
+    is_valid = { any_character_artifact = { has_variable = yongle_is_encyclopedia } }
+    effect = {
+        hidden_effect = {
+            yongle_find_or_create_effect = yes
+            scope:yongle_current = { save_scope_as = yongle_reset_book }
+            trigger_event = yongle_reset.0002
+        }
+    }
+    ai_check_interval = 0
+}
+yongle_reset_artifacts_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_smith.dds" }
+    desc = yongle_reset_artifacts_decision_desc
+    selection_tooltip = yongle_reset_artifacts_decision
+    confirm_text = yongle_reset_decision_confirm
+    is_shown = {
+        always = no
+
+        is_alive = yes
+        is_ai = no
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+        any_character_artifact = { has_variable = yongle_is_encyclopedia }
+    }
+    is_valid = { any_character_artifact = { has_variable = yongle_is_encyclopedia } }
+    effect = {
+        hidden_effect = {
+            yongle_find_or_create_effect = yes
+            scope:yongle_current = { save_scope_as = yongle_reset_book }
+            trigger_event = yongle_reset.0003
+        }
+    }
+    ai_check_interval = 0
+}

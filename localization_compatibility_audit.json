@@ -1,0 +1,17 @@
+{
+  "read_only_mod_sources": 16,
+  "reserved_hashes": 196768,
+  "engine_vectors_verified": 2,
+  "current_conflicts": [
+    {
+      "own": "yongle_world_notification_rebels_4_5",
+      "other": "dominant_genes_event.0700.b",
+      "hash": 4272786240
+    },
+    {
+      "own": "yongle_world_feed_wanghou_0_line_100",
+      "other": "aureliani.0114.c",
+      "hash": 1912518206
+    }
+  ]
+}

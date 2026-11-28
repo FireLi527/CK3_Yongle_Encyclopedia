@@ -1,0 +1,3 @@
+﻿is_eligible_for_court_positions = {
+    trigger_if = { limit = { NAND = { NOT = { yongle_is_archive_keeper_trigger = yes } NOT = { has_trait = yongle_painted_knight_trait } } } always = no }
+}

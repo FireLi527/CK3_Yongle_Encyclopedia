@@ -1,0 +1,29 @@
+﻿vbox = {
+    name = "yongle_world_people_ordinary_view"
+    layoutpolicy_horizontal = expanding
+    text_multi = { visible = "[Not(DataModelHasItems(EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.GetList('yongle_world_people_ordinary_sorted')))]" text = "yongle_world_empty" max_width = 440 autoresize = yes }
+    scrollbox = {
+        size = { 460 330 }
+        layoutpolicy_horizontal = expanding
+        blockoverride "scrollbox_content" {
+            vbox = {
+                layoutpolicy_horizontal = expanding
+                margin = { 8 5 }
+                datamodel = "[EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.GetList('yongle_world_people_ordinary_sorted')]"
+                spacing = 15
+                item = {
+                    hbox = {
+                        layoutpolicy_horizontal = expanding
+                        datacontext = "[Scope.Char]"
+                        spacing = 12
+                        portrait_head_small = { size = { 70 90 } }
+                        vbox = {
+                            layoutpolicy_horizontal = expanding
+                            text_single = { text = "[Character.GetName]" max_width = 330 align = left }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

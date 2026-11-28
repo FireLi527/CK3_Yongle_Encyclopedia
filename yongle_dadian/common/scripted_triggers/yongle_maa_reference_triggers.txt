@@ -1,0 +1,151 @@
+﻿yongle_maa_reference_candidate = {
+    NOT = { yongle_is_archive_keeper_trigger = yes }
+    is_ai = yes
+    is_alive = yes
+    is_landed = yes
+    this != $REQUESTER$
+    NOT = { is_at_war_with = $REQUESTER$ }
+    OR = { is_vassal_or_below_of = $REQUESTER$ in_diplomatic_range = $REQUESTER$ }
+    custom_tooltip = {
+        text = yongle_maa_reference_controls_capital
+        capital_province ?= { is_county_capital = yes county.holder = prev }
+    }
+}
+yongle_maa_reference_owns_unit = {
+    OR = {
+        AND = { $UNIT$ = flag:yongle_maa_longbowmen any_maa_regiment = { is_maa_type = longbowmen } }
+        AND = { $UNIT$ = flag:yongle_maa_huscarl any_maa_regiment = { is_maa_type = huscarl } }
+        AND = { $UNIT$ = flag:yongle_maa_cataphract any_maa_regiment = { is_maa_type = cataphract } }
+        AND = { $UNIT$ = flag:yongle_maa_vigmen any_maa_regiment = { is_maa_type = vigmen } }
+        AND = { $UNIT$ = flag:yongle_maa_bondi any_maa_regiment = { is_maa_type = bondi } }
+        AND = { $UNIT$ = flag:yongle_maa_varangian_veterans any_maa_regiment = { is_maa_type = varangian_veterans } }
+        AND = { $UNIT$ = flag:yongle_maa_zhanmadao_infantry any_maa_regiment = { is_maa_type = zhanmadao_infantry } }
+        AND = { $UNIT$ = flag:yongle_maa_burenjia any_maa_regiment = { is_maa_type = burenjia } }
+        AND = { $UNIT$ = flag:yongle_maa_black_armor_cavalry any_maa_regiment = { is_maa_type = black_armor_cavalry } }
+        AND = { $UNIT$ = flag:yongle_maa_shenbigong any_maa_regiment = { is_maa_type = shenbigong } }
+        AND = { $UNIT$ = flag:yongle_maa_fire_lancers any_maa_regiment = { is_maa_type = fire_lancers } }
+        AND = { $UNIT$ = flag:yongle_maa_rocket_carts any_maa_regiment = { is_maa_type = rocket_carts } }
+        AND = { $UNIT$ = flag:yongle_maa_landsknecht any_maa_regiment = { is_maa_type = landsknecht } }
+        AND = { $UNIT$ = flag:yongle_maa_goedendag any_maa_regiment = { is_maa_type = goedendag } }
+        AND = { $UNIT$ = flag:yongle_maa_gendarme any_maa_regiment = { is_maa_type = gendarme } }
+        AND = { $UNIT$ = flag:yongle_maa_chasseur any_maa_regiment = { is_maa_type = chasseur } }
+        AND = { $UNIT$ = flag:yongle_maa_picchieri any_maa_regiment = { is_maa_type = picchieri } }
+        AND = { $UNIT$ = flag:yongle_maa_condottieri any_maa_regiment = { is_maa_type = condottieri } }
+        AND = { $UNIT$ = flag:yongle_maa_praetorian any_maa_regiment = { is_maa_type = praetorian } }
+        AND = { $UNIT$ = flag:yongle_maa_caballero any_maa_regiment = { is_maa_type = caballero } }
+        AND = { $UNIT$ = flag:yongle_maa_monaspa any_maa_regiment = { is_maa_type = monaspa } }
+        AND = { $UNIT$ = flag:yongle_maa_hobelar any_maa_regiment = { is_maa_type = hobelar } }
+        AND = { $UNIT$ = flag:yongle_maa_schiltron any_maa_regiment = { is_maa_type = schiltron } }
+        AND = { $UNIT$ = flag:yongle_maa_metsanvartija any_maa_regiment = { is_maa_type = metsanvartija } }
+        AND = { $UNIT$ = flag:yongle_maa_horse_archers any_maa_regiment = { is_maa_type = horse_archers } }
+        AND = { $UNIT$ = flag:yongle_maa_ayyar any_maa_regiment = { is_maa_type = ayyar } }
+        AND = { $UNIT$ = flag:yongle_maa_mubarizun any_maa_regiment = { is_maa_type = mubarizun } }
+        AND = { $UNIT$ = flag:yongle_maa_mulaththamun any_maa_regiment = { is_maa_type = mulaththamun } }
+        AND = { $UNIT$ = flag:yongle_maa_archers_of_the_nile any_maa_regiment = { is_maa_type = archers_of_the_nile } }
+        AND = { $UNIT$ = flag:yongle_maa_paiks any_maa_regiment = { is_maa_type = paiks } }
+        AND = { $UNIT$ = flag:yongle_maa_druzhina any_maa_regiment = { is_maa_type = druzhina } }
+        AND = { $UNIT$ = flag:yongle_maa_hussar any_maa_regiment = { is_maa_type = hussar } }
+        AND = { $UNIT$ = flag:yongle_maa_horn_warrior any_maa_regiment = { is_maa_type = horn_warrior } }
+        AND = { $UNIT$ = flag:yongle_maa_bush_hunter any_maa_regiment = { is_maa_type = bush_hunter } }
+        AND = { $UNIT$ = flag:yongle_maa_shomer any_maa_regiment = { is_maa_type = shomer } }
+        AND = { $UNIT$ = flag:yongle_maa_garudas any_maa_regiment = { is_maa_type = garudas } }
+        AND = { $UNIT$ = flag:yongle_maa_khandayat any_maa_regiment = { is_maa_type = khandayat } }
+        AND = { $UNIT$ = flag:yongle_maa_mountaineer any_maa_regiment = { is_maa_type = mountaineer } }
+        AND = { $UNIT$ = flag:yongle_maa_sahel_horsemen any_maa_regiment = { is_maa_type = sahel_horsemen } }
+        AND = { $UNIT$ = flag:yongle_maa_guinea_warrior any_maa_regiment = { is_maa_type = guinea_warrior } }
+        AND = { $UNIT$ = flag:yongle_maa_sarawit any_maa_regiment = { is_maa_type = sarawit } }
+        AND = { $UNIT$ = flag:yongle_maa_abudrar any_maa_regiment = { is_maa_type = abudrar } }
+        AND = { $UNIT$ = flag:yongle_maa_zbrojnosh any_maa_regiment = { is_maa_type = zbrojnosh } }
+        AND = { $UNIT$ = flag:yongle_maa_palace_guards any_maa_regiment = { is_maa_type = palace_guards } }
+        AND = { $UNIT$ = flag:yongle_maa_guanch_vaulter any_maa_regiment = { is_maa_type = guanch_vaulter } }
+        AND = { $UNIT$ = flag:yongle_maa_teulu any_maa_regiment = { is_maa_type = teulu } }
+        AND = { $UNIT$ = flag:yongle_maa_asawira any_maa_regiment = { is_maa_type = asawira } }
+        AND = { $UNIT$ = flag:yongle_maa_tarkhan any_maa_regiment = { is_maa_type = tarkhan } }
+        AND = { $UNIT$ = flag:yongle_maa_zupin_warrior any_maa_regiment = { is_maa_type = zupin_warrior } }
+        AND = { $UNIT$ = flag:yongle_maa_tawashi any_maa_regiment = { is_maa_type = tawashi } }
+        AND = { $UNIT$ = flag:yongle_maa_light_footmen any_maa_regiment = { is_maa_type = light_footmen } }
+        AND = { $UNIT$ = flag:yongle_maa_bowmen any_maa_regiment = { is_maa_type = bowmen } }
+        AND = { $UNIT$ = flag:yongle_maa_light_horsemen any_maa_regiment = { is_maa_type = light_horsemen } }
+        AND = { $UNIT$ = flag:yongle_maa_pikemen_unit any_maa_regiment = { is_maa_type = pikemen_unit } }
+        AND = { $UNIT$ = flag:yongle_maa_armored_footmen any_maa_regiment = { is_maa_type = armored_footmen } }
+        AND = { $UNIT$ = flag:yongle_maa_onager any_maa_regiment = { is_maa_type = onager } }
+        AND = { $UNIT$ = flag:yongle_maa_armored_horsemen any_maa_regiment = { is_maa_type = armored_horsemen } }
+        AND = { $UNIT$ = flag:yongle_maa_mangonel any_maa_regiment = { is_maa_type = mangonel } }
+        AND = { $UNIT$ = flag:yongle_maa_crossbowmen any_maa_regiment = { is_maa_type = crossbowmen } }
+        AND = { $UNIT$ = flag:yongle_maa_trebuchet any_maa_regiment = { is_maa_type = trebuchet } }
+        AND = { $UNIT$ = flag:yongle_maa_bombard any_maa_regiment = { is_maa_type = bombard } }
+        AND = { $UNIT$ = flag:yongle_maa_handgunners any_maa_regiment = { is_maa_type = handgunners } }
+        AND = { $UNIT$ = flag:yongle_maa_house_guard any_maa_regiment = { is_maa_type = house_guard } }
+        AND = { $UNIT$ = flag:yongle_maa_camel_rider any_maa_regiment = { is_maa_type = camel_rider } }
+        AND = { $UNIT$ = flag:yongle_maa_war_elephant any_maa_regiment = { is_maa_type = war_elephant } }
+        AND = { $UNIT$ = flag:yongle_maa_accolade_maa_archers any_maa_regiment = { is_maa_type = accolade_maa_archers } }
+        AND = { $UNIT$ = flag:yongle_maa_accolade_maa_skirmishers any_maa_regiment = { is_maa_type = accolade_maa_skirmishers } }
+        AND = { $UNIT$ = flag:yongle_maa_accolade_maa_pikes any_maa_regiment = { is_maa_type = accolade_maa_pikes } }
+        AND = { $UNIT$ = flag:yongle_maa_accolade_maa_outriders any_maa_regiment = { is_maa_type = accolade_maa_outriders } }
+        AND = { $UNIT$ = flag:yongle_maa_accolade_maa_vanguards any_maa_regiment = { is_maa_type = accolade_maa_vanguards } }
+        AND = { $UNIT$ = flag:yongle_maa_accolade_maa_lancers any_maa_regiment = { is_maa_type = accolade_maa_lancers } }
+        AND = { $UNIT$ = flag:yongle_maa_accolade_maa_crossbowers any_maa_regiment = { is_maa_type = accolade_maa_crossbowers } }
+        AND = { $UNIT$ = flag:yongle_maa_accolade_maa_cameliers any_maa_regiment = { is_maa_type = accolade_maa_cameliers } }
+        AND = { $UNIT$ = flag:yongle_maa_accolade_maa_elephantiers any_maa_regiment = { is_maa_type = accolade_maa_elephantiers } }
+        AND = { $UNIT$ = flag:yongle_maa_accolade_maa_horse_archers any_maa_regiment = { is_maa_type = accolade_maa_horse_archers } }
+        AND = { $UNIT$ = flag:yongle_maa_accolade_maa_handgunners any_maa_regiment = { is_maa_type = accolade_maa_handgunners } }
+        AND = { $UNIT$ = flag:yongle_maa_ayrudzi any_maa_regiment = { is_maa_type = ayrudzi } }
+        AND = { $UNIT$ = flag:yongle_maa_conrois any_maa_regiment = { is_maa_type = conrois } }
+        AND = { $UNIT$ = flag:yongle_maa_akritai any_maa_regiment = { is_maa_type = akritai } }
+        AND = { $UNIT$ = flag:yongle_maa_ballistrai any_maa_regiment = { is_maa_type = ballistrai } }
+        AND = { $UNIT$ = flag:yongle_maa_skoutatoi any_maa_regiment = { is_maa_type = skoutatoi } }
+        AND = { $UNIT$ = flag:yongle_maa_varangian_guards any_maa_regiment = { is_maa_type = varangian_guards } }
+        AND = { $UNIT$ = flag:yongle_maa_handpicked_faithful any_maa_regiment = { is_maa_type = handpicked_faithful } }
+        AND = { $UNIT$ = flag:yongle_maa_torch_bearers any_maa_regiment = { is_maa_type = torch_bearers } }
+        AND = { $UNIT$ = flag:yongle_maa_kheshig any_maa_regiment = { is_maa_type = kheshig } }
+        AND = { $UNIT$ = flag:yongle_maa_steppe_raiders any_maa_regiment = { is_maa_type = steppe_raiders } }
+        AND = { $UNIT$ = flag:yongle_maa_heavy_horse_archers any_maa_regiment = { is_maa_type = heavy_horse_archers } }
+        AND = { $UNIT$ = flag:yongle_maa_nomad_lancers any_maa_regiment = { is_maa_type = nomad_lancers } }
+        AND = { $UNIT$ = flag:yongle_maa_mangudai any_maa_regiment = { is_maa_type = mangudai } }
+        AND = { $UNIT$ = flag:yongle_maa_cataphract_archers any_maa_regiment = { is_maa_type = cataphract_archers } }
+        AND = { $UNIT$ = flag:yongle_maa_maturkan_warriors any_maa_regiment = { is_maa_type = maturkan_warriors } }
+        AND = { $UNIT$ = flag:yongle_maa_emishi_horse_archers any_maa_regiment = { is_maa_type = emishi_horse_archers } }
+        AND = { $UNIT$ = flag:yongle_maa_japanese_horse_archers any_maa_regiment = { is_maa_type = japanese_horse_archers } }
+        AND = { $UNIT$ = flag:yongle_maa_warrior_monks any_maa_regiment = { is_maa_type = warrior_monks } }
+        AND = { $UNIT$ = flag:yongle_maa_gakgung_archers any_maa_regiment = { is_maa_type = gakgung_archers } }
+        AND = { $UNIT$ = flag:yongle_maa_ballista_elephant any_maa_regiment = { is_maa_type = ballista_elephant } }
+        AND = { $UNIT$ = flag:yongle_maa_pesilat_warriors any_maa_regiment = { is_maa_type = pesilat_warriors } }
+        AND = { $UNIT$ = flag:yongle_maa_samurai any_maa_regiment = { is_maa_type = samurai } }
+        AND = { $UNIT$ = flag:yongle_maa_tiefutu any_maa_regiment = { is_maa_type = tiefutu } }
+        AND = { $UNIT$ = flag:yongle_maa_ballista any_maa_regiment = { is_maa_type = ballista } }
+        AND = { $UNIT$ = flag:yongle_maa_cloud_ladder any_maa_regiment = { is_maa_type = cloud_ladder } }
+        AND = { $UNIT$ = flag:yongle_maa_siege_tower any_maa_regiment = { is_maa_type = siege_tower } }
+        AND = { $UNIT$ = flag:yongle_maa_cannon any_maa_regiment = { is_maa_type = cannon } }
+    }
+}
+yongle_maa_can_request_unit = {
+    NOT = { has_variable = yongle_maa_reference_request }
+    is_target_in_variable_list = { name = yongle_maa_reference_available_units target = flag:yongle_maa_$UNIT$ }
+    NOT = { any_maa_regiment = { is_maa_type = $UNIT$ } }
+    yongle_maa_needs_study = { UNIT = $UNIT$ }
+}
+yongle_maa_reference_matches_selection = {
+    yongle_maa_reference_candidate = { REQUESTER = root }
+    yongle_maa_reference_owns_unit = { UNIT = scope:yongle_maa_reference_selected_unit }
+    yongle_maa_reference_chance > 0
+}
+yongle_maa_has_legacy_reference_destination = {
+    trigger_if = {
+        limit = { exists = var:yongle_maa_reference_request }
+        var:yongle_maa_reference_request = { exists = capital_province }
+    }
+    trigger_else = { always = no }
+}
+yongle_maa_has_reference_destination = {
+    trigger_if = {
+        limit = { NOT = { exists = var:yongle_maa_reference_destination } }
+        yongle_maa_has_legacy_reference_destination = yes
+    }
+}
+yongle_maa_reference_can_plan = {
+    yongle_maa_can_plan = yes
+    has_variable = yongle_maa_reference_permit
+    exists = var:yongle_maa_reference_unit
+    yongle_maa_choice_needs_study = { CHOICE = var:yongle_maa_reference_unit }
+    yongle_maa_has_reference_destination = yes
+}

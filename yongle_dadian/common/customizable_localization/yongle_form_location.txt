@@ -1,0 +1,12 @@
+﻿yongle_form_location = {
+    type = artifact
+    text = {
+        trigger = { OR = { artifact_type = book artifact_type = yongle_court_book } }
+        localization_key = yongle_form_court_location
+    }
+    text = {
+        trigger = { artifact_type = yongle_estate_book }
+        localization_key = yongle_form_estate_location
+    }
+    text = { localization_key = yongle_form_personal_location }
+}

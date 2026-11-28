@@ -1,0 +1,1 @@
+﻿yongle_painted_knight_nickname = { is_prefix = yes }

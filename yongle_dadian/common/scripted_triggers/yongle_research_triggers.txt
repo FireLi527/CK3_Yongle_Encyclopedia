@@ -1,0 +1,135 @@
+﻿# Character scope. Intentionally does NOT require land, rank, or can_equip.
+yongle_scholar_qualified_trigger = {
+    NOT = { yongle_is_archive_keeper_trigger = yes }
+    NOT = { has_trait = yongle_painted_knight_trait }
+    is_alive = yes
+    is_adult = yes
+    is_imprisoned = no
+    NOT = { has_trait = incapable }
+    OR = {
+        can_benefit_from_artifact = scope:yongle_food
+        # Original Papal tiara requires a title; scholarship only needs its faith.
+        AND = {
+            scope:yongle_food = { has_variable = pope_hat }
+            faith = faith:catholic
+        }
+        # Original Reichskrone requires HRE/Roman rulership or subordination.
+        # Recording instead accepts its Christian Germanic or Byzantine tradition.
+        AND = {
+            scope:yongle_food = { has_variable = reichskrone }
+            christian_artifact_access_trigger = yes
+            culture = {
+                OR = {
+                    has_cultural_pillar = heritage_central_germanic
+                    has_cultural_pillar = heritage_byzantine
+                }
+            }
+        }
+    }
+}
+
+# Root is the requesting character. Rechecked at payment time, not just selection.
+yongle_helper_still_valid_trigger = {
+    exists = scope:yongle_scholar
+    exists = scope:yongle_food
+    yongle_job_valid_trigger = yes
+    any_character_artifact = { has_variable = yongle_is_encyclopedia }
+    any_character_artifact = {
+        this = scope:yongle_food
+is_equipped = no
+NOT = { has_variable = yongle_catalogue_snapshot }
+NOT = { has_variable = yongle_is_encyclopedia }
+NOT = { has_variable = 1025_treasure_map }
+NOT = { has_variable = is_tribute_mission_artifact }
+NOT = { has_variable = mandala_capital_05_unconfirmed_talisman }
+
+        NOT = { has_variable = yongle_is_encyclopedia }
+    }
+    scope:yongle_scholar = {
+        yongle_scholar_qualified_trigger = yes
+        OR = {
+            court_owner = scope:yongle_owner
+            any_liege_or_above = { this = scope:yongle_owner }
+            court_owner ?= {
+                any_liege_or_above = { this = scope:yongle_owner }
+            }
+        }
+    }
+}
+
+yongle_can_finish_research_trigger = {
+    gold >= yongle_helper_fee
+    yongle_helper_still_valid_trigger = yes
+}
+
+# Entry gates shared by both the decision and destruction interaction.
+yongle_ready_trigger = {
+    trigger_if = {
+        limit = { has_variable = yongle_compile_due }
+        custom_description = {
+            text = yongle_compile_date_tt
+            NOT = {
+                OR = {
+                    has_character_flag = yongle_research_busy
+                    exists = var:yongle_pending_food
+                }
+            }
+        }
+    }
+    trigger_else_if = {
+        limit = { has_variable = yongle_research_due }
+        custom_description = {
+            text = yongle_research_date_tt
+            NOT = {
+                OR = {
+                    has_character_flag = yongle_research_busy
+                    exists = var:yongle_pending_food
+                }
+            }
+        }
+    }
+    trigger_else = {
+        custom_description = {
+            text = yongle_not_busy_tt
+            NOT = {
+                OR = {
+                    has_character_flag = yongle_research_busy
+                    exists = var:yongle_pending_food
+                }
+            }
+        }
+    }
+    trigger_if = {
+        limit = { has_variable = yongle_cooldown_due }
+        custom_description = {
+            text = yongle_cooldown_date_tt
+            NOT = { has_character_flag = yongle_record_cooldown }
+        }
+    }
+    trigger_else = {
+        custom_description = {
+            text = yongle_not_cooling_tt
+            NOT = { has_character_flag = yongle_record_cooldown }
+        }
+    }
+}
+yongle_job_valid_trigger = {
+    is_alive = yes
+    NOT = { yongle_is_archive_keeper_trigger = yes }
+    exists = scope:yongle_food
+    exists = var:yongle_pending_food
+    var:yongle_pending_food = scope:yongle_food
+    has_character_flag = yongle_research_busy
+    any_character_artifact = { has_variable = yongle_is_encyclopedia }
+    any_character_artifact = {
+        this = scope:yongle_food
+is_equipped = no
+NOT = { has_variable = yongle_catalogue_snapshot }
+NOT = { has_variable = yongle_is_encyclopedia }
+NOT = { has_variable = 1025_treasure_map }
+NOT = { has_variable = is_tribute_mission_artifact }
+NOT = { has_variable = mandala_capital_05_unconfirmed_talisman }
+
+        NOT = { has_variable = yongle_is_encyclopedia }
+    }
+}

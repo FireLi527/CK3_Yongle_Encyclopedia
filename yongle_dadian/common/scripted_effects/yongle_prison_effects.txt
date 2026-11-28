@@ -1,0 +1,655 @@
+﻿# Artifact scope. Reissuing a timer invalidates all older callbacks, including
+# callbacks left by stop/start or ownership changes. No duplicate kill channel.
+yongle_prison_schedule_effect = {
+    if = {
+        limit = { has_variable = yongle_prison_enabled has_variable = yongle_prison_deadline }
+        if = { limit = { NOT = { has_variable = yongle_prison_generation } } set_variable = { name = yongle_prison_generation value = 0 } }
+        change_variable = { name = yongle_prison_generation add = 1 }
+        save_scope_value_as = { name = yongle_prison_ticket value = var:yongle_prison_generation }
+        set_variable = { name = yongle_prison_due value = yes days = yongle_prison_days_remaining }
+        trigger_event = { id = yongle_prison.0100 days = yongle_prison_days_remaining }
+    }
+}
+yongle_prison_wait_two_weeks_effect = {
+    set_variable = { name = yongle_prison_mode value = 1 }
+    set_variable = { name = yongle_prison_deadline value = { value = current_date add = 14 } }
+    yongle_prison_schedule_effect = yes
+}
+yongle_prison_monitor_effect = {
+    set_variable = { name = yongle_prison_mode value = 2 }
+    set_variable = { name = yongle_prison_deadline value = { value = current_date add = 180 } }
+    yongle_prison_schedule_effect = yes
+}
+yongle_prison_stop_effect = {
+    remove_variable = yongle_prison_enabled
+    remove_variable = yongle_prison_deadline
+    remove_variable = yongle_prison_due
+    remove_variable = yongle_prison_mode
+    remove_variable = yongle_prison_pending_subject
+    if = { limit = { has_variable = yongle_prison_generation } change_variable = { name = yongle_prison_generation add = 1 } }
+}
+
+# Character root, with a real book and a still-imprisoned subject. Earlier slots
+# win classification; the remaining reward classes follow in category order.
+yongle_prison_choose_category_effect = {
+    clear_saved_scope = yongle_world_category
+    save_scope_value_as = { name = yongle_world_category value = 7 }
+    if = {
+        limit = {
+            scope:yongle_world_category = 7
+            scope:yongle_world_book = { has_variable = yongle_prison_priority_1 }
+        }
+        if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_1 = 1 }
+                scope:yongle_world_subject = { yongle_world_wanghou_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 1 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_1 = 2 }
+                scope:yongle_world_subject = { yongle_world_religion_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 2 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_1 = 3 }
+                scope:yongle_world_subject = { yongle_world_heroes_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 3 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_1 = 4 }
+                scope:yongle_world_subject = { yongle_world_scholars_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 4 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_1 = 5 }
+                scope:yongle_world_subject = { yongle_world_wonders_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 5 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_1 = 6 }
+                scope:yongle_world_subject = { yongle_world_rebels_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 6 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_1 = 8 }
+                scope:yongle_world_subject = { yongle_world_stewards_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 8 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_1 = 9 }
+                scope:yongle_world_subject = { yongle_world_schemers_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 9 }
+        }
+    }
+    if = {
+        limit = {
+            scope:yongle_world_category = 7
+            scope:yongle_world_book = { has_variable = yongle_prison_priority_2 }
+        }
+        if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_2 = 1 }
+                scope:yongle_world_subject = { yongle_world_wanghou_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 1 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_2 = 2 }
+                scope:yongle_world_subject = { yongle_world_religion_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 2 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_2 = 3 }
+                scope:yongle_world_subject = { yongle_world_heroes_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 3 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_2 = 4 }
+                scope:yongle_world_subject = { yongle_world_scholars_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 4 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_2 = 5 }
+                scope:yongle_world_subject = { yongle_world_wonders_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 5 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_2 = 6 }
+                scope:yongle_world_subject = { yongle_world_rebels_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 6 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_2 = 8 }
+                scope:yongle_world_subject = { yongle_world_stewards_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 8 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_2 = 9 }
+                scope:yongle_world_subject = { yongle_world_schemers_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 9 }
+        }
+    }
+    if = {
+        limit = {
+            scope:yongle_world_category = 7
+            scope:yongle_world_book = { has_variable = yongle_prison_priority_3 }
+        }
+        if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_3 = 1 }
+                scope:yongle_world_subject = { yongle_world_wanghou_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 1 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_3 = 2 }
+                scope:yongle_world_subject = { yongle_world_religion_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 2 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_3 = 3 }
+                scope:yongle_world_subject = { yongle_world_heroes_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 3 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_3 = 4 }
+                scope:yongle_world_subject = { yongle_world_scholars_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 4 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_3 = 5 }
+                scope:yongle_world_subject = { yongle_world_wonders_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 5 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_3 = 6 }
+                scope:yongle_world_subject = { yongle_world_rebels_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 6 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_3 = 8 }
+                scope:yongle_world_subject = { yongle_world_stewards_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 8 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_3 = 9 }
+                scope:yongle_world_subject = { yongle_world_schemers_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 9 }
+        }
+    }
+    if = {
+        limit = {
+            scope:yongle_world_category = 7
+            scope:yongle_world_book = { has_variable = yongle_prison_priority_4 }
+        }
+        if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_4 = 1 }
+                scope:yongle_world_subject = { yongle_world_wanghou_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 1 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_4 = 2 }
+                scope:yongle_world_subject = { yongle_world_religion_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 2 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_4 = 3 }
+                scope:yongle_world_subject = { yongle_world_heroes_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 3 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_4 = 4 }
+                scope:yongle_world_subject = { yongle_world_scholars_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 4 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_4 = 5 }
+                scope:yongle_world_subject = { yongle_world_wonders_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 5 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_4 = 6 }
+                scope:yongle_world_subject = { yongle_world_rebels_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 6 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_4 = 8 }
+                scope:yongle_world_subject = { yongle_world_stewards_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 8 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_4 = 9 }
+                scope:yongle_world_subject = { yongle_world_schemers_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 9 }
+        }
+    }
+    if = {
+        limit = {
+            scope:yongle_world_category = 7
+            scope:yongle_world_book = { has_variable = yongle_prison_priority_5 }
+        }
+        if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_5 = 1 }
+                scope:yongle_world_subject = { yongle_world_wanghou_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 1 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_5 = 2 }
+                scope:yongle_world_subject = { yongle_world_religion_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 2 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_5 = 3 }
+                scope:yongle_world_subject = { yongle_world_heroes_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 3 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_5 = 4 }
+                scope:yongle_world_subject = { yongle_world_scholars_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 4 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_5 = 5 }
+                scope:yongle_world_subject = { yongle_world_wonders_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 5 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_5 = 6 }
+                scope:yongle_world_subject = { yongle_world_rebels_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 6 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_5 = 8 }
+                scope:yongle_world_subject = { yongle_world_stewards_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 8 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_5 = 9 }
+                scope:yongle_world_subject = { yongle_world_schemers_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 9 }
+        }
+    }
+    if = {
+        limit = {
+            scope:yongle_world_category = 7
+            scope:yongle_world_book = { has_variable = yongle_prison_priority_6 }
+        }
+        if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_6 = 1 }
+                scope:yongle_world_subject = { yongle_world_wanghou_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 1 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_6 = 2 }
+                scope:yongle_world_subject = { yongle_world_religion_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 2 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_6 = 3 }
+                scope:yongle_world_subject = { yongle_world_heroes_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 3 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_6 = 4 }
+                scope:yongle_world_subject = { yongle_world_scholars_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 4 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_6 = 5 }
+                scope:yongle_world_subject = { yongle_world_wonders_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 5 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_6 = 6 }
+                scope:yongle_world_subject = { yongle_world_rebels_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 6 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_6 = 8 }
+                scope:yongle_world_subject = { yongle_world_stewards_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 8 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_6 = 9 }
+                scope:yongle_world_subject = { yongle_world_schemers_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 9 }
+        }
+    }
+    if = {
+        limit = {
+            scope:yongle_world_category = 7
+            scope:yongle_world_book = { has_variable = yongle_prison_priority_7 }
+        }
+        if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_7 = 1 }
+                scope:yongle_world_subject = { yongle_world_wanghou_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 1 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_7 = 2 }
+                scope:yongle_world_subject = { yongle_world_religion_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 2 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_7 = 3 }
+                scope:yongle_world_subject = { yongle_world_heroes_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 3 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_7 = 4 }
+                scope:yongle_world_subject = { yongle_world_scholars_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 4 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_7 = 5 }
+                scope:yongle_world_subject = { yongle_world_wonders_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 5 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_7 = 6 }
+                scope:yongle_world_subject = { yongle_world_rebels_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 6 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_7 = 8 }
+                scope:yongle_world_subject = { yongle_world_stewards_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 8 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_7 = 9 }
+                scope:yongle_world_subject = { yongle_world_schemers_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 9 }
+        }
+    }
+    if = {
+        limit = {
+            scope:yongle_world_category = 7
+            scope:yongle_world_book = { has_variable = yongle_prison_priority_8 }
+        }
+        if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_8 = 1 }
+                scope:yongle_world_subject = { yongle_world_wanghou_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 1 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_8 = 2 }
+                scope:yongle_world_subject = { yongle_world_religion_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 2 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_8 = 3 }
+                scope:yongle_world_subject = { yongle_world_heroes_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 3 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_8 = 4 }
+                scope:yongle_world_subject = { yongle_world_scholars_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 4 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_8 = 5 }
+                scope:yongle_world_subject = { yongle_world_wonders_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 5 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_8 = 6 }
+                scope:yongle_world_subject = { yongle_world_rebels_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 6 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_8 = 8 }
+                scope:yongle_world_subject = { yongle_world_stewards_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 8 }
+        }
+        else_if = {
+            limit = {
+                scope:yongle_world_book = { var:yongle_prison_priority_8 = 9 }
+                scope:yongle_world_subject = { yongle_world_schemers_tier >= 1 }
+            }
+            save_scope_value_as = { name = yongle_world_category value = 9 }
+        }
+    }
+    if = {
+        limit = { scope:yongle_world_category = 7 scope:yongle_world_subject = { yongle_world_wanghou_tier >= 1 } }
+        save_scope_value_as = { name = yongle_world_category value = 1 }
+    }
+    if = {
+        limit = { scope:yongle_world_category = 7 scope:yongle_world_subject = { yongle_world_religion_tier >= 1 } }
+        save_scope_value_as = { name = yongle_world_category value = 2 }
+    }
+    if = {
+        limit = { scope:yongle_world_category = 7 scope:yongle_world_subject = { yongle_world_heroes_tier >= 1 } }
+        save_scope_value_as = { name = yongle_world_category value = 3 }
+    }
+    if = {
+        limit = { scope:yongle_world_category = 7 scope:yongle_world_subject = { yongle_world_scholars_tier >= 1 } }
+        save_scope_value_as = { name = yongle_world_category value = 4 }
+    }
+    if = {
+        limit = { scope:yongle_world_category = 7 scope:yongle_world_subject = { yongle_world_wonders_tier >= 1 } }
+        save_scope_value_as = { name = yongle_world_category value = 5 }
+    }
+    if = {
+        limit = { scope:yongle_world_category = 7 scope:yongle_world_subject = { yongle_world_rebels_tier >= 1 } }
+        save_scope_value_as = { name = yongle_world_category value = 6 }
+    }
+    if = {
+        limit = { scope:yongle_world_category = 7 scope:yongle_world_subject = { yongle_world_stewards_tier >= 1 } }
+        save_scope_value_as = { name = yongle_world_category value = 8 }
+    }
+    if = {
+        limit = { scope:yongle_world_category = 7 scope:yongle_world_subject = { yongle_world_schemers_tier >= 1 } }
+        save_scope_value_as = { name = yongle_world_category value = 9 }
+    }
+}
+
+# Character root. Save the named prisoner for the full reaction period.
+yongle_prison_prepare_next_effect = {
+    # Only a fresh book record proves this search selected a new prisoner.
+    # A still-visible inherited subject scope must never schedule another job.
+    scope:yongle_world_book = { remove_variable = yongle_prison_pending_subject }
+    clear_saved_scope = yongle_world_subject
+    random_prisoner = {
+        limit = { yongle_prison_eligible_trigger = yes }
+        save_scope_as = yongle_world_subject
+        scope:yongle_world_book = {
+            set_variable = { name = yongle_prison_pending_subject value = scope:yongle_world_subject }
+        }
+    }
+    if = {
+        limit = {
+            scope:yongle_world_book = { has_variable = yongle_prison_pending_subject }
+            exists = scope:yongle_world_subject
+            scope:yongle_world_subject = { yongle_prison_eligible_trigger = yes }
+        }
+        scope:yongle_world_book = { yongle_prison_wait_two_weeks_effect = yes }
+        if = {
+            limit = { yongle_prison_notices_allowed_trigger = yes }
+            send_interface_message = {
+                type = yongle_notice_message
+                title = yongle_prison_planned_title
+                desc = yongle_prison_planned_desc
+                right_icon = scope:yongle_world_subject
+            }
+        }
+    }
+    else = { yongle_prison_enter_monitor_effect = yes }
+}
+yongle_prison_enter_monitor_effect = {
+    clear_saved_scope = yongle_prison_already_monitoring
+    scope:yongle_world_book = {
+        if = { limit = { has_variable = yongle_prison_mode var:yongle_prison_mode = 2 } save_scope_value_as = { name = yongle_prison_already_monitoring value = 1 } }
+        remove_variable = yongle_prison_pending_subject
+        yongle_prison_monitor_effect = yes
+    }
+    if = {
+        limit = { NOT = { exists = scope:yongle_prison_already_monitoring } yongle_prison_notices_allowed_trigger = yes }
+        send_interface_message = {
+            type = yongle_notice_message
+            title = yongle_prison_monitor_title
+            desc = yongle_prison_monitor_desc
+            right_icon = scope:yongle_world_book
+        }
+    }
+}
+yongle_prison_skipped_notice_effect = {
+    if = {
+        limit = { exists = scope:yongle_world_subject }
+        send_interface_message = {
+            type = yongle_failure_message
+            title = yongle_prison_skipped_title
+            desc = yongle_prison_skipped_desc
+            right_icon = scope:yongle_world_subject
+        }
+    }
+    else = {
+        send_interface_message = {
+            type = yongle_failure_message
+            title = yongle_prison_skipped_title
+            desc = yongle_prison_skipped_missing_desc
+            right_icon = scope:yongle_world_book
+        }
+    }
+}
+
+# Revalidate the announced person; never substitute an unannounced prisoner.
+yongle_prison_process_one_effect = {
+    clear_saved_scope = yongle_world_subject
+    scope:yongle_world_book = {
+        var:yongle_prison_pending_subject ?= { save_scope_as = yongle_world_subject }
+    }
+    if = {
+        limit = { exists = scope:yongle_world_subject scope:yongle_world_subject = { yongle_prison_eligible_trigger = yes } }
+        yongle_prison_choose_category_effect = yes
+        save_scope_value_as = { name = yongle_prison_automatic_entry value = yes }
+        yongle_world_record_person_effect = yes
+        clear_saved_scope = yongle_prison_automatic_entry
+    }
+    else_if = {
+        limit = { yongle_prison_notices_allowed_trigger = yes }
+        yongle_prison_skipped_notice_effect = yes
+    }
+    scope:yongle_world_book = { remove_variable = yongle_prison_pending_subject }
+    yongle_prison_prepare_next_effect = yes
+}

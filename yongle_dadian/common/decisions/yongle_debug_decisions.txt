@@ -1,0 +1,42 @@
+﻿yongle_debug_erase_artifact_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_smith.dds" }
+    desc = yongle_debug_erase_artifact_decision_desc
+    selection_tooltip = yongle_debug_erase_artifact_decision_tooltip
+    confirm_text = yongle_debug_erase_artifact_decision_confirm
+    is_shown = {
+        always = no
+ is_ai = no is_alive = yes }
+    # Selection is validated by the widget/confirmation, not the decision list.
+    is_valid = { has_any_artifact = yes }
+    widget = {
+        gui = "yongle_select_artifact"
+        controller = select_scope_object
+        setup_items = {
+            every_in_list = { list = item_list remove_from_list = item_list }
+            scope:actor = {
+                # Hide equipped and displayed artifacts without an extra tooltip.
+                every_character_artifact = { limit = { is_equipped = no } add_to_list = item_list }
+            }
+        }
+        default_item = {
+            clear_saved_scope = selected_item
+            scope:actor = {
+                random_character_artifact = { limit = { is_equipped = no } save_scope_as = selected_item }
+            }
+        }
+        is_item_valid = {
+            scope:actor = { any_character_artifact = { this = root } } is_equipped = no }
+        ai_item_will_do = { value = 10 }
+    }
+    effect = {
+        if = {
+            limit = {
+                exists = scope:selected_item
+                any_character_artifact = { this = scope:selected_item }
+            }
+            scope:selected_item = { save_scope_as = yongle_debug_target }
+            trigger_event = yongle_debug.0001
+        }
+    }
+    ai_check_interval = 0
+}

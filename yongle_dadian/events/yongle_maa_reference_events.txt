@@ -1,0 +1,225 @@
+﻿namespace = yongle_maa_reference
+
+yongle_maa_reference.0001 = {
+    type = character_event
+    title = yongle_maa_reference_title
+    desc = yongle_maa_reference_desc
+    theme = learning
+    left_portrait = root
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+
+        NOT = { has_variable = yongle_maa_reference_request }
+        exists = scope:yongle_maa_reference_selected_unit
+        scope:yongle_maa_reference_slot_1 ?= { yongle_maa_reference_matches_selection = yes }
+    }
+    option = {
+        name = yongle_maa_send_reference_1
+        add_internal_flag = yongle_maa_reference_character_link
+        trigger = { NOT = { has_variable = yongle_maa_reference_request }
+            yongle_maa_choice_needs_study = { CHOICE = scope:yongle_maa_reference_selected_unit }
+            scope:yongle_maa_reference_slot_1 ?= { yongle_maa_reference_matches_selection = yes } }
+        hidden_effect = {
+            if = {
+                limit = { NOT = { has_variable = yongle_maa_reference_request }
+            yongle_maa_choice_needs_study = { CHOICE = scope:yongle_maa_reference_selected_unit }
+            scope:yongle_maa_reference_slot_1 ?= { yongle_maa_reference_matches_selection = yes } }
+                scope:yongle_maa_reference_slot_1 = { save_scope_as = yongle_maa_reference_lord }
+                set_variable = { name = yongle_maa_reference_request value = scope:yongle_maa_reference_lord }
+                set_variable = { name = yongle_maa_reference_unit value = scope:yongle_maa_reference_selected_unit }
+                trigger_event = { id = yongle_maa_reference.0002 days = 30 }
+            }
+        }
+    }
+    option = {
+        name = yongle_maa_send_reference_2
+        add_internal_flag = yongle_maa_reference_character_link
+        trigger = { NOT = { has_variable = yongle_maa_reference_request }
+            yongle_maa_choice_needs_study = { CHOICE = scope:yongle_maa_reference_selected_unit }
+            scope:yongle_maa_reference_slot_2 ?= { yongle_maa_reference_matches_selection = yes } }
+        hidden_effect = {
+            if = {
+                limit = { NOT = { has_variable = yongle_maa_reference_request }
+            yongle_maa_choice_needs_study = { CHOICE = scope:yongle_maa_reference_selected_unit }
+            scope:yongle_maa_reference_slot_2 ?= { yongle_maa_reference_matches_selection = yes } }
+                scope:yongle_maa_reference_slot_2 = { save_scope_as = yongle_maa_reference_lord }
+                set_variable = { name = yongle_maa_reference_request value = scope:yongle_maa_reference_lord }
+                set_variable = { name = yongle_maa_reference_unit value = scope:yongle_maa_reference_selected_unit }
+                trigger_event = { id = yongle_maa_reference.0002 days = 30 }
+            }
+        }
+    }
+    option = {
+        name = yongle_maa_send_reference_3
+        add_internal_flag = yongle_maa_reference_character_link
+        trigger = { NOT = { has_variable = yongle_maa_reference_request }
+            yongle_maa_choice_needs_study = { CHOICE = scope:yongle_maa_reference_selected_unit }
+            scope:yongle_maa_reference_slot_3 ?= { yongle_maa_reference_matches_selection = yes } }
+        hidden_effect = {
+            if = {
+                limit = { NOT = { has_variable = yongle_maa_reference_request }
+            yongle_maa_choice_needs_study = { CHOICE = scope:yongle_maa_reference_selected_unit }
+            scope:yongle_maa_reference_slot_3 ?= { yongle_maa_reference_matches_selection = yes } }
+                scope:yongle_maa_reference_slot_3 = { save_scope_as = yongle_maa_reference_lord }
+                set_variable = { name = yongle_maa_reference_request value = scope:yongle_maa_reference_lord }
+                set_variable = { name = yongle_maa_reference_unit value = scope:yongle_maa_reference_selected_unit }
+                trigger_event = { id = yongle_maa_reference.0002 days = 30 }
+            }
+        }
+    }
+    option = {
+        name = yongle_maa_send_reference_4
+        add_internal_flag = yongle_maa_reference_character_link
+        trigger = { NOT = { has_variable = yongle_maa_reference_request }
+            yongle_maa_choice_needs_study = { CHOICE = scope:yongle_maa_reference_selected_unit }
+            scope:yongle_maa_reference_slot_4 ?= { yongle_maa_reference_matches_selection = yes } }
+        hidden_effect = {
+            if = {
+                limit = { NOT = { has_variable = yongle_maa_reference_request }
+            yongle_maa_choice_needs_study = { CHOICE = scope:yongle_maa_reference_selected_unit }
+            scope:yongle_maa_reference_slot_4 ?= { yongle_maa_reference_matches_selection = yes } }
+                scope:yongle_maa_reference_slot_4 = { save_scope_as = yongle_maa_reference_lord }
+                set_variable = { name = yongle_maa_reference_request value = scope:yongle_maa_reference_lord }
+                set_variable = { name = yongle_maa_reference_unit value = scope:yongle_maa_reference_selected_unit }
+                trigger_event = { id = yongle_maa_reference.0002 days = 30 }
+            }
+        }
+    }
+    option = { name = yongle_catalogue_back trigger_event = yongle_maa.0009 }
+    option = { name = yongle_close }
+}
+
+yongle_maa_reference.0005 = {
+    hidden = yes
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+
+        NOT = { has_variable = yongle_maa_reference_request }
+        exists = scope:yongle_maa_reference_selected_unit
+        yongle_maa_choice_needs_study = { CHOICE = scope:yongle_maa_reference_selected_unit }
+    }
+    immediate = {
+        save_scope_as = yongle_maa_requester
+        clear_variable_list = yongle_maa_reference_ranked
+        every_in_list = {
+            variable = yongle_maa_reference_candidates
+            limit = { yongle_maa_reference_matches_selection = yes }
+            save_scope_as = yongle_maa_reference_matching_lord
+            root = { add_to_variable_list = { name = yongle_maa_reference_ranked target = scope:yongle_maa_reference_matching_lord } }
+        }
+        save_scope_as = yongle_maa_reference_slot_1
+        ordered_in_list = {
+            variable = yongle_maa_reference_ranked
+            order_by = yongle_maa_reference_chance
+            max = 1
+            save_scope_as = yongle_maa_reference_slot_1
+            root = { remove_list_variable = { name = yongle_maa_reference_ranked target = scope:yongle_maa_reference_slot_1 } }
+        }
+        save_scope_as = yongle_maa_reference_slot_2
+        ordered_in_list = {
+            variable = yongle_maa_reference_ranked
+            order_by = yongle_maa_reference_chance
+            max = 1
+            save_scope_as = yongle_maa_reference_slot_2
+            root = { remove_list_variable = { name = yongle_maa_reference_ranked target = scope:yongle_maa_reference_slot_2 } }
+        }
+        save_scope_as = yongle_maa_reference_slot_3
+        ordered_in_list = {
+            variable = yongle_maa_reference_ranked
+            order_by = yongle_maa_reference_chance
+            max = 1
+            save_scope_as = yongle_maa_reference_slot_3
+            root = { remove_list_variable = { name = yongle_maa_reference_ranked target = scope:yongle_maa_reference_slot_3 } }
+        }
+        save_scope_as = yongle_maa_reference_slot_4
+        ordered_in_list = {
+            variable = yongle_maa_reference_ranked
+            order_by = yongle_maa_reference_chance
+            max = 1
+            save_scope_as = yongle_maa_reference_slot_4
+            root = { remove_list_variable = { name = yongle_maa_reference_ranked target = scope:yongle_maa_reference_slot_4 } }
+        }
+        clear_variable_list = yongle_maa_reference_ranked
+        if = {
+            limit = { scope:yongle_maa_reference_slot_1 ?= { yongle_maa_reference_matches_selection = yes } }
+            trigger_event = yongle_maa_reference.0001
+        }
+        else = {
+            remove_list_variable = { name = yongle_maa_reference_available_units target = scope:yongle_maa_reference_selected_unit }
+            trigger_event = yongle_maa.0009
+        }
+    }
+}
+
+yongle_maa_reference.0002 = {
+    hidden = yes
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+
+        is_alive = yes
+        has_variable = yongle_maa_reference_request
+        has_variable = yongle_maa_reference_unit
+        NOT = { has_variable = yongle_maa_reference_permit }
+    }
+    immediate = {
+        if = {
+            limit = { var:yongle_maa_reference_request ?= scope:yongle_maa_reference_lord var:yongle_maa_reference_unit ?= scope:yongle_maa_reference_selected_unit }
+            scope:yongle_maa_reference_lord ?= {
+                if = {
+                    limit = {
+                        yongle_maa_reference_candidate = { REQUESTER = root }
+                        yongle_maa_reference_owns_unit = { UNIT = scope:yongle_maa_reference_selected_unit }
+                    }
+                    random = {
+                        chance = yongle_maa_reference_chance
+                        root = {
+                            set_variable = { name = yongle_maa_reference_destination value = scope:yongle_maa_reference_lord.capital_province }
+                            set_variable = { name = yongle_maa_reference_permit value = yes }
+                        }
+                    }
+                }
+            }
+            if = {
+                limit = { has_variable = yongle_maa_reference_permit }
+                trigger_event = yongle_maa_reference.0003
+            }
+            else = {
+                yongle_maa_reference_clear = yes
+                trigger_event = yongle_maa_reference.0004
+            }
+        }
+        else_if = {
+            limit = { NOT = { exists = var:yongle_maa_reference_request } }
+            yongle_maa_reference_clear = yes
+        }
+    }
+}
+
+yongle_maa_reference.0003 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = letter_event
+    opening = yongle_maa_reference_reply_opening
+    desc = yongle_maa_reference_accepted
+    sender = scope:yongle_maa_reference_lord
+    option = {
+        name = yongle_maa_use_permission
+        trigger = {
+            yongle_maa_reference_can_plan = yes
+            var:yongle_maa_reference_request ?= scope:yongle_maa_reference_lord
+            var:yongle_maa_reference_unit ?= scope:yongle_maa_reference_selected_unit
+        }
+        yongle_maa_reference_open_planner = yes
+    }
+    option = { name = yongle_maa_keep_permission }
+}
+
+yongle_maa_reference.0004 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = letter_event
+    opening = yongle_maa_reference_reply_opening
+    desc = yongle_maa_reference_declined
+    sender = scope:yongle_maa_reference_lord
+    option = { name = yongle_maa_reference_received }
+}

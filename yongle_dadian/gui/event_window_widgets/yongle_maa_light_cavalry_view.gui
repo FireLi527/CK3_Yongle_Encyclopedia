@@ -1,0 +1,366 @@
+﻿vbox = {
+    name = "yongle_maa_light_cavalry_view"
+    layoutpolicy_horizontal = expanding
+    scrollbox = {
+        size = { 460 330 }
+        layoutpolicy_horizontal = expanding
+        blockoverride "scrollbox_content" {
+            vbox = {
+                layoutpolicy_horizontal = expanding
+                ignoreinvisible = yes
+                margin = { 8 5 }
+                spacing = 12
+                vbox = {
+                    visible = "[EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.Var('yongle_maa_chasseur').IsSet]"
+                    layoutpolicy_horizontal = expanding
+                    spacing = 8
+                    hbox = {
+                        layoutpolicy_horizontal = expanding
+                        spacing = 12
+                        vbox = {
+                            icon = { size = { 170 100 } texture = "gfx/interface/illustrations/men_at_arms_big/light_cavalry.dds" }
+                            expand = {}
+                        }
+                        vbox = {
+                            datacontext = "[EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact]"
+                            layoutpolicy_horizontal = expanding
+                            spacing = 5
+                            text_single = { text = "yongle_maa_chasseur_name" max_width = 230 fontsize = 20 align = left }
+                            text_single = { text = "yongle_maa_chasseur_rank_text" max_width = 230 align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.ScriptValue('yongle_maa_chasseur_contribution_applied'), '(CFixedPoint)0')]" text = "yongle_maa_chasseur_contribution_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[Not(GreaterThan_CFixedPoint(EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.ScriptValue('yongle_maa_chasseur_contribution_applied'), '(CFixedPoint)0'))]" text = "yongle_maa_no_contribution" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_chasseur_plains_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_chasseur_plains_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_chasseur_drylands_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_chasseur_drylands_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_chasseur_desert_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_chasseur_desert_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_chasseur_third_reward_applied'), '(CFixedPoint)0')]" text = "yongle_maa_chasseur_third_reward_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { text = "chasseur_flavor" max_width = 230 autoresize = yes align = left }
+                            expand = {}
+                        }
+                    }
+                    divider_light = { layoutpolicy_horizontal = expanding }
+                }
+                vbox = {
+                    visible = "[EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.Var('yongle_maa_caballero').IsSet]"
+                    layoutpolicy_horizontal = expanding
+                    spacing = 8
+                    hbox = {
+                        layoutpolicy_horizontal = expanding
+                        spacing = 12
+                        vbox = {
+                            icon = { size = { 170 100 } texture = "gfx/interface/illustrations/men_at_arms_big/light_cavalry.dds" }
+                            expand = {}
+                        }
+                        vbox = {
+                            datacontext = "[EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact]"
+                            layoutpolicy_horizontal = expanding
+                            spacing = 5
+                            text_single = { text = "yongle_maa_caballero_name" max_width = 230 fontsize = 20 align = left }
+                            text_single = { text = "yongle_maa_caballero_rank_text" max_width = 230 align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.ScriptValue('yongle_maa_caballero_contribution_applied'), '(CFixedPoint)0')]" text = "yongle_maa_caballero_contribution_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[Not(GreaterThan_CFixedPoint(EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.ScriptValue('yongle_maa_caballero_contribution_applied'), '(CFixedPoint)0'))]" text = "yongle_maa_no_contribution" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_caballero_hills_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_caballero_hills_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_caballero_plains_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_caballero_plains_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_caballero_drylands_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_caballero_drylands_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_caballero_third_reward_applied'), '(CFixedPoint)0')]" text = "yongle_maa_caballero_third_reward_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { text = "caballero_flavor" max_width = 230 autoresize = yes align = left }
+                            expand = {}
+                        }
+                    }
+                    divider_light = { layoutpolicy_horizontal = expanding }
+                }
+                vbox = {
+                    visible = "[EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.Var('yongle_maa_hobelar').IsSet]"
+                    layoutpolicy_horizontal = expanding
+                    spacing = 8
+                    hbox = {
+                        layoutpolicy_horizontal = expanding
+                        spacing = 12
+                        vbox = {
+                            icon = { size = { 170 100 } texture = "gfx/interface/illustrations/men_at_arms_big/light_cavalry.dds" }
+                            expand = {}
+                        }
+                        vbox = {
+                            datacontext = "[EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact]"
+                            layoutpolicy_horizontal = expanding
+                            spacing = 5
+                            text_single = { text = "yongle_maa_hobelar_name" max_width = 230 fontsize = 20 align = left }
+                            text_single = { text = "yongle_maa_hobelar_rank_text" max_width = 230 align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.ScriptValue('yongle_maa_hobelar_contribution_applied'), '(CFixedPoint)0')]" text = "yongle_maa_hobelar_contribution_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[Not(GreaterThan_CFixedPoint(EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.ScriptValue('yongle_maa_hobelar_contribution_applied'), '(CFixedPoint)0'))]" text = "yongle_maa_no_contribution" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_hobelar_forest_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_hobelar_forest_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_hobelar_hills_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_hobelar_hills_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_hobelar_third_reward_applied'), '(CFixedPoint)0')]" text = "yongle_maa_hobelar_third_reward_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { text = "hobelar_flavor" max_width = 230 autoresize = yes align = left }
+                            expand = {}
+                        }
+                    }
+                    divider_light = { layoutpolicy_horizontal = expanding }
+                }
+                vbox = {
+                    visible = "[EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.Var('yongle_maa_mulaththamun').IsSet]"
+                    layoutpolicy_horizontal = expanding
+                    spacing = 8
+                    hbox = {
+                        layoutpolicy_horizontal = expanding
+                        spacing = 12
+                        vbox = {
+                            icon = { size = { 170 100 } texture = "gfx/interface/illustrations/men_at_arms_big/light_cavalry.dds" }
+                            expand = {}
+                        }
+                        vbox = {
+                            datacontext = "[EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact]"
+                            layoutpolicy_horizontal = expanding
+                            spacing = 5
+                            text_single = { text = "yongle_maa_mulaththamun_name" max_width = 230 fontsize = 20 align = left }
+                            text_single = { text = "yongle_maa_mulaththamun_rank_text" max_width = 230 align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.ScriptValue('yongle_maa_mulaththamun_contribution_applied'), '(CFixedPoint)0')]" text = "yongle_maa_mulaththamun_contribution_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[Not(GreaterThan_CFixedPoint(EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.ScriptValue('yongle_maa_mulaththamun_contribution_applied'), '(CFixedPoint)0'))]" text = "yongle_maa_no_contribution" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_mulaththamun_drylands_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_mulaththamun_drylands_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_mulaththamun_desert_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_mulaththamun_desert_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_mulaththamun_plains_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_mulaththamun_plains_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_mulaththamun_oasis_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_mulaththamun_oasis_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_mulaththamun_third_reward_applied'), '(CFixedPoint)0')]" text = "yongle_maa_mulaththamun_third_reward_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { text = "mulaththamun_flavor" max_width = 230 autoresize = yes align = left }
+                            expand = {}
+                        }
+                    }
+                    divider_light = { layoutpolicy_horizontal = expanding }
+                }
+                vbox = {
+                    visible = "[EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.Var('yongle_maa_hussar').IsSet]"
+                    layoutpolicy_horizontal = expanding
+                    spacing = 8
+                    hbox = {
+                        layoutpolicy_horizontal = expanding
+                        spacing = 12
+                        vbox = {
+                            icon = { size = { 170 100 } texture = "gfx/interface/illustrations/men_at_arms_big/light_cavalry.dds" }
+                            expand = {}
+                        }
+                        vbox = {
+                            datacontext = "[EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact]"
+                            layoutpolicy_horizontal = expanding
+                            spacing = 5
+                            text_single = { text = "yongle_maa_hussar_name" max_width = 230 fontsize = 20 align = left }
+                            text_single = { text = "yongle_maa_hussar_rank_text" max_width = 230 align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.ScriptValue('yongle_maa_hussar_contribution_applied'), '(CFixedPoint)0')]" text = "yongle_maa_hussar_contribution_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[Not(GreaterThan_CFixedPoint(EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.ScriptValue('yongle_maa_hussar_contribution_applied'), '(CFixedPoint)0'))]" text = "yongle_maa_no_contribution" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_hussar_plains_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_hussar_plains_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_hussar_drylands_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_hussar_drylands_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_hussar_third_reward_applied'), '(CFixedPoint)0')]" text = "yongle_maa_hussar_third_reward_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { text = "hussar_flavor" max_width = 230 autoresize = yes align = left }
+                            expand = {}
+                        }
+                    }
+                    divider_light = { layoutpolicy_horizontal = expanding }
+                }
+                vbox = {
+                    visible = "[EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.Var('yongle_maa_sahel_horsemen').IsSet]"
+                    layoutpolicy_horizontal = expanding
+                    spacing = 8
+                    hbox = {
+                        layoutpolicy_horizontal = expanding
+                        spacing = 12
+                        vbox = {
+                            icon = { size = { 170 100 } texture = "gfx/interface/illustrations/men_at_arms_big/light_cavalry.dds" }
+                            expand = {}
+                        }
+                        vbox = {
+                            datacontext = "[EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact]"
+                            layoutpolicy_horizontal = expanding
+                            spacing = 5
+                            text_single = { text = "yongle_maa_sahel_horsemen_name" max_width = 230 fontsize = 20 align = left }
+                            text_single = { text = "yongle_maa_sahel_horsemen_rank_text" max_width = 230 align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.ScriptValue('yongle_maa_sahel_horsemen_contribution_applied'), '(CFixedPoint)0')]" text = "yongle_maa_sahel_horsemen_contribution_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[Not(GreaterThan_CFixedPoint(EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.ScriptValue('yongle_maa_sahel_horsemen_contribution_applied'), '(CFixedPoint)0'))]" text = "yongle_maa_no_contribution" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_sahel_horsemen_drylands_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_sahel_horsemen_drylands_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_sahel_horsemen_floodplains_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_sahel_horsemen_floodplains_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_sahel_horsemen_desert_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_sahel_horsemen_desert_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_sahel_horsemen_oasis_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_sahel_horsemen_oasis_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_sahel_horsemen_third_reward_applied'), '(CFixedPoint)0')]" text = "yongle_maa_sahel_horsemen_third_reward_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { text = "sahel_horsemen_flavor" max_width = 230 autoresize = yes align = left }
+                            expand = {}
+                        }
+                    }
+                    divider_light = { layoutpolicy_horizontal = expanding }
+                }
+                vbox = {
+                    visible = "[EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.Var('yongle_maa_teulu').IsSet]"
+                    layoutpolicy_horizontal = expanding
+                    spacing = 8
+                    hbox = {
+                        layoutpolicy_horizontal = expanding
+                        spacing = 12
+                        vbox = {
+                            icon = { size = { 170 100 } texture = "gfx/interface/illustrations/men_at_arms_big/light_cavalry.dds" }
+                            expand = {}
+                        }
+                        vbox = {
+                            datacontext = "[EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact]"
+                            layoutpolicy_horizontal = expanding
+                            spacing = 5
+                            text_single = { text = "yongle_maa_teulu_name" max_width = 230 fontsize = 20 align = left }
+                            text_single = { text = "yongle_maa_teulu_rank_text" max_width = 230 align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.ScriptValue('yongle_maa_teulu_contribution_applied'), '(CFixedPoint)0')]" text = "yongle_maa_teulu_contribution_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[Not(GreaterThan_CFixedPoint(EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.ScriptValue('yongle_maa_teulu_contribution_applied'), '(CFixedPoint)0'))]" text = "yongle_maa_no_contribution" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_teulu_hills_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_teulu_hills_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_teulu_forest_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_teulu_forest_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_teulu_plains_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_teulu_plains_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_teulu_third_reward_applied'), '(CFixedPoint)0')]" text = "yongle_maa_teulu_third_reward_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { text = "teulu_flavor" max_width = 230 autoresize = yes align = left }
+                            expand = {}
+                        }
+                    }
+                    divider_light = { layoutpolicy_horizontal = expanding }
+                }
+                vbox = {
+                    visible = "[EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.Var('yongle_maa_tawashi').IsSet]"
+                    layoutpolicy_horizontal = expanding
+                    spacing = 8
+                    hbox = {
+                        layoutpolicy_horizontal = expanding
+                        spacing = 12
+                        vbox = {
+                            icon = { size = { 170 100 } texture = "gfx/interface/illustrations/men_at_arms_big/tawashi.dds" }
+                            expand = {}
+                        }
+                        vbox = {
+                            datacontext = "[EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact]"
+                            layoutpolicy_horizontal = expanding
+                            spacing = 5
+                            text_single = { text = "yongle_maa_tawashi_name" max_width = 230 fontsize = 20 align = left }
+                            text_single = { text = "yongle_maa_tawashi_rank_text" max_width = 230 align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.ScriptValue('yongle_maa_tawashi_contribution_applied'), '(CFixedPoint)0')]" text = "yongle_maa_tawashi_contribution_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[Not(GreaterThan_CFixedPoint(EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.ScriptValue('yongle_maa_tawashi_contribution_applied'), '(CFixedPoint)0'))]" text = "yongle_maa_no_contribution" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_tawashi_plains_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_tawashi_plains_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_tawashi_drylands_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_tawashi_drylands_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_tawashi_hills_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_tawashi_hills_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_tawashi_mountains_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_tawashi_mountains_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_tawashi_desert_mountains_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_tawashi_desert_mountains_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_tawashi_third_reward_applied'), '(CFixedPoint)0')]" text = "yongle_maa_tawashi_third_reward_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { text = "tawashi_flavor" max_width = 230 autoresize = yes align = left }
+                            expand = {}
+                        }
+                    }
+                    divider_light = { layoutpolicy_horizontal = expanding }
+                }
+                vbox = {
+                    visible = "[EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.Var('yongle_maa_light_horsemen').IsSet]"
+                    layoutpolicy_horizontal = expanding
+                    spacing = 8
+                    hbox = {
+                        layoutpolicy_horizontal = expanding
+                        spacing = 12
+                        vbox = {
+                            icon = { size = { 170 100 } texture = "gfx/interface/illustrations/men_at_arms_big/light_cavalry.dds" }
+                            expand = {}
+                        }
+                        vbox = {
+                            datacontext = "[EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact]"
+                            layoutpolicy_horizontal = expanding
+                            spacing = 5
+                            text_single = { text = "yongle_maa_light_horsemen_name" max_width = 230 fontsize = 20 align = left }
+                            text_single = { text = "yongle_maa_light_horsemen_rank_text" max_width = 230 align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.ScriptValue('yongle_maa_light_horsemen_contribution_applied'), '(CFixedPoint)0')]" text = "yongle_maa_light_horsemen_contribution_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[Not(GreaterThan_CFixedPoint(EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.ScriptValue('yongle_maa_light_horsemen_contribution_applied'), '(CFixedPoint)0'))]" text = "yongle_maa_no_contribution" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_light_horsemen_plains_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_light_horsemen_plains_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_light_horsemen_drylands_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_light_horsemen_drylands_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_light_horsemen_third_reward_applied'), '(CFixedPoint)0')]" text = "yongle_maa_light_horsemen_third_reward_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { text = "light_horsemen_flavor" max_width = 230 autoresize = yes align = left }
+                            expand = {}
+                        }
+                    }
+                    divider_light = { layoutpolicy_horizontal = expanding }
+                }
+                vbox = {
+                    visible = "[EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.Var('yongle_maa_accolade_maa_outriders').IsSet]"
+                    layoutpolicy_horizontal = expanding
+                    spacing = 8
+                    hbox = {
+                        layoutpolicy_horizontal = expanding
+                        spacing = 12
+                        vbox = {
+                            icon = { size = { 170 100 } texture = "gfx/interface/illustrations/men_at_arms_big/light_cavalry.dds" }
+                            expand = {}
+                        }
+                        vbox = {
+                            datacontext = "[EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact]"
+                            layoutpolicy_horizontal = expanding
+                            spacing = 5
+                            text_single = { text = "yongle_maa_accolade_maa_outriders_name" max_width = 230 fontsize = 20 align = left }
+                            text_single = { text = "yongle_maa_accolade_maa_outriders_rank_text" max_width = 230 align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_accolade_maa_outriders_plains_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_accolade_maa_outriders_plains_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_accolade_maa_outriders_drylands_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_accolade_maa_outriders_drylands_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_accolade_maa_outriders_third_reward_applied'), '(CFixedPoint)0')]" text = "yongle_maa_accolade_maa_outriders_third_reward_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { text = "accolade_maa_outriders_flavor" max_width = 230 autoresize = yes align = left }
+                            expand = {}
+                        }
+                    }
+                    divider_light = { layoutpolicy_horizontal = expanding }
+                }
+                vbox = {
+                    visible = "[EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.Var('yongle_maa_ayrudzi').IsSet]"
+                    layoutpolicy_horizontal = expanding
+                    spacing = 8
+                    hbox = {
+                        layoutpolicy_horizontal = expanding
+                        spacing = 12
+                        vbox = {
+                            icon = { size = { 170 100 } texture = "gfx/interface/illustrations/men_at_arms_big/ayrudzi.dds" }
+                            expand = {}
+                        }
+                        vbox = {
+                            datacontext = "[EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact]"
+                            layoutpolicy_horizontal = expanding
+                            spacing = 5
+                            text_single = { text = "yongle_maa_ayrudzi_name" max_width = 230 fontsize = 20 align = left }
+                            text_single = { text = "yongle_maa_ayrudzi_rank_text" max_width = 230 align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.ScriptValue('yongle_maa_ayrudzi_contribution_applied'), '(CFixedPoint)0')]" text = "yongle_maa_ayrudzi_contribution_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[Not(GreaterThan_CFixedPoint(EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.ScriptValue('yongle_maa_ayrudzi_contribution_applied'), '(CFixedPoint)0'))]" text = "yongle_maa_no_contribution" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_ayrudzi_hills_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_ayrudzi_hills_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_ayrudzi_mountains_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_ayrudzi_mountains_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_ayrudzi_drylands_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_ayrudzi_drylands_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_ayrudzi_plains_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_ayrudzi_plains_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_ayrudzi_third_reward_applied'), '(CFixedPoint)0')]" text = "yongle_maa_ayrudzi_third_reward_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { text = "ayrudzi_flavor" max_width = 230 autoresize = yes align = left }
+                            expand = {}
+                        }
+                    }
+                    divider_light = { layoutpolicy_horizontal = expanding }
+                }
+                vbox = {
+                    visible = "[EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.Var('yongle_maa_steppe_raiders').IsSet]"
+                    layoutpolicy_horizontal = expanding
+                    spacing = 8
+                    hbox = {
+                        layoutpolicy_horizontal = expanding
+                        spacing = 12
+                        vbox = {
+                            icon = { size = { 170 100 } texture = "gfx/interface/illustrations/men_at_arms_big/steppe_raiders.dds" }
+                            expand = {}
+                        }
+                        vbox = {
+                            datacontext = "[EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact]"
+                            layoutpolicy_horizontal = expanding
+                            spacing = 5
+                            text_single = { text = "yongle_maa_steppe_raiders_name" max_width = 230 fontsize = 20 align = left }
+                            text_single = { text = "yongle_maa_steppe_raiders_rank_text" max_width = 230 align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.ScriptValue('yongle_maa_steppe_raiders_contribution_applied'), '(CFixedPoint)0')]" text = "yongle_maa_steppe_raiders_contribution_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[Not(GreaterThan_CFixedPoint(EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact.MakeScope.ScriptValue('yongle_maa_steppe_raiders_contribution_applied'), '(CFixedPoint)0'))]" text = "yongle_maa_no_contribution" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_steppe_raiders_steppe_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_steppe_raiders_steppe_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_steppe_raiders_plains_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_steppe_raiders_plains_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_steppe_raiders_drylands_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_steppe_raiders_drylands_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_steppe_raiders_desert_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_steppe_raiders_desert_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_steppe_raiders_forest_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_steppe_raiders_forest_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_steppe_raiders_taiga_terrain_total'), '(CFixedPoint)0')]" text = "yongle_maa_steppe_raiders_taiga_terrain_total_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { visible = "[GreaterThan_CFixedPoint(Artifact.MakeScope.ScriptValue('yongle_maa_steppe_raiders_third_reward_applied'), '(CFixedPoint)0')]" text = "yongle_maa_steppe_raiders_third_reward_text" max_width = 230 autoresize = yes align = left }
+                            text_multi = { text = "steppe_raiders_flavor" max_width = 230 autoresize = yes align = left }
+                            expand = {}
+                        }
+                    }
+                    divider_light = { layoutpolicy_horizontal = expanding }
+                }
+            }
+        }
+    }
+}
