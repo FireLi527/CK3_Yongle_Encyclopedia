@@ -1,0 +1,32 @@
+﻿yongle_maa_fieldwork_pulse = {
+    trigger = { yongle_maa_encounter_available_trigger = yes }
+    random_events = {
+        15 = yongle_maa_encounter.0010
+        10 = yongle_maa_encounter.0011
+        15 = yongle_maa_encounter.0012
+        10 = yongle_maa_encounter.0013
+        10 = yongle_maa_encounter.0014
+        10 = yongle_maa_encounter.0015
+        15 = yongle_maa_encounter.0016
+        10 = yongle_maa_encounter.0017
+        10 = yongle_maa_encounter.0018
+        15 = yongle_maa_encounter.0019
+        15 = yongle_maa_encounter.0020
+        15 = yongle_maa_encounter.0021
+        15 = yongle_maa_encounter.0022
+        15 = yongle_maa_encounter.0023
+        15 = yongle_maa_encounter.0024
+        10 = yongle_maa_encounter.0025
+        15 = yongle_maa_encounter.0026
+        10 = yongle_maa_encounter.0027
+        10 = yongle_maa_encounter.0028
+        10 = yongle_maa_encounter.0029
+        10 = yongle_maa_encounter.0030
+        10 = yongle_maa_encounter.0031
+        10 = yongle_maa_encounter.0032
+        10 = yongle_maa_encounter.0033
+        10 = yongle_maa_encounter.0034
+        10 = yongle_maa_encounter.0035
+        15 = yongle_maa_encounter.0036
+    }
+}

@@ -1,0 +1,24 @@
+﻿yongle_notice_message = {
+    display = feed
+    title = event_message_title
+    desc = event_message_text
+    icon = "artifact"
+    style = neutral
+    combine_into_one = no
+}
+yongle_success_message = {
+    display = feed
+    title = event_message_title
+    desc = event_message_text
+    icon = "artifact"
+    style = good
+    combine_into_one = no
+}
+yongle_failure_message = {
+    display = feed
+    title = event_message_title
+    desc = event_message_text
+    icon = "artifact"
+    style = bad
+    combine_into_one = no
+}

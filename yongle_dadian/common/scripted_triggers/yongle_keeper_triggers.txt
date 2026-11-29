@@ -1,0 +1,28 @@
+﻿yongle_is_archive_keeper_trigger = {
+    trigger_if = {
+        limit = { exists = this }
+        OR = {
+            has_trait = yongle_archive_keeper_trait
+            has_character_flag = yongle_archive_keeper
+        }
+    }
+    trigger_else = { always = no }
+}
+yongle_no_archive_participants_trigger = {
+    trigger_if = {
+        limit = { exists = scope:actor }
+        scope:actor = { NOT = { yongle_is_archive_keeper_trigger = yes } NOT = { has_trait = yongle_painted_knight_trait } }
+    }
+    trigger_if = {
+        limit = { exists = scope:recipient }
+        scope:recipient = { NOT = { yongle_is_archive_keeper_trigger = yes } NOT = { has_trait = yongle_painted_knight_trait } }
+    }
+    trigger_if = {
+        limit = { exists = scope:secondary_actor }
+        scope:secondary_actor = { NOT = { yongle_is_archive_keeper_trigger = yes } NOT = { has_trait = yongle_painted_knight_trait } }
+    }
+    trigger_if = {
+        limit = { exists = scope:secondary_recipient }
+        scope:secondary_recipient = { NOT = { yongle_is_archive_keeper_trigger = yes } NOT = { has_trait = yongle_painted_knight_trait } }
+    }
+}

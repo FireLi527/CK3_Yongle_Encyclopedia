@@ -1,0 +1,218 @@
+﻿can_command_troops = {
+    trigger_if = { limit = { NAND = { NOT = { yongle_is_archive_keeper_trigger = yes } NOT = { has_trait = yongle_painted_knight_trait } } } always = no }
+
+	can_be_commander_basic_trigger = { ARMY_OWNER = scope:army_owner }
+}
+
+can_command_troops_now = {
+    trigger_if = { limit = { NAND = { NOT = { yongle_is_archive_keeper_trigger = yes } NOT = { has_trait = yongle_painted_knight_trait } } } always = no }
+
+	can_be_commander_now_trigger = { ARMY_OWNER = scope:army_owner }
+}
+
+can_be_knight = {
+    trigger_if = { limit = { NAND = { NOT = { yongle_is_archive_keeper_trigger = yes } } } always = no }
+
+	trigger_if = {
+		limit = {
+			exists = liege
+		}
+		can_be_knight_trigger = { ARMY_OWNER = liege }
+	}
+	trigger_else = {
+		can_be_knight_trigger = { ARMY_OWNER = root.court_owner }
+	}
+}
+
+is_character_allowed_to_be_player = {
+    trigger_if = { limit = { NAND = { NOT = { yongle_is_archive_keeper_trigger = yes } NOT = { has_trait = yongle_painted_knight_trait } } } always = no }
+
+	trigger_if = {
+		limit = {
+			scope:will_override_government = no
+		}
+
+		trigger_if = {
+			limit = {
+				NOT = { has_dlc_feature = playable_republics }
+			}
+			custom_description = {
+				text = "GAME_OVER_CANNOT_PLAY_REPUBLIC"
+				NOT = { government_has_flag = government_is_republic }
+			}
+			custom_description = {
+				text = "GAME_OVER_CANNOT_PLAY_MERCHANT"
+				NOT = { government_has_flag = government_is_merchant }
+			}
+		}
+
+		custom_description = {
+			text = "GAME_OVER_CANNOT_PLAY_MERCENARY"
+			NOT = { government_has_flag = government_is_mercenary }
+		}
+
+		custom_description = {
+			text = "GAME_OVER_CANNOT_PLAY_HOLY_ORDER"
+			NOT = { government_has_flag = government_is_holy_order }
+		}
+
+		trigger_if = {
+			limit = {
+				NOT = { has_dlc_feature = admin_gov }
+			}
+			custom_description = {
+				text = "GAME_OVER_CANNOT_PLAY_ADMIN"
+				NOT = { government_has_flag = government_is_administrative }
+			}
+		}
+
+		trigger_if = {
+			limit = {
+				NOT = { has_dlc_feature = by_god_alone }
+			}
+			trigger_if = {
+				limit = { government_has_flag = government_is_ecclesiastical }
+				custom_description = {
+					text = "GAME_OVER_CANNOT_PLAY_ECCLESIASTICAL"
+					NOT = { government_has_flag = government_is_ecclesiastical }
+				}
+			}
+			trigger_else = {
+				custom_description = {
+					text = "GAME_OVER_CANNOT_PLAY_THEOCRACY"
+					NOT = { government_has_flag = government_is_theocracy }
+				}
+			}
+		}
+
+		# We cannot become landless adventurers
+		trigger_if = {
+			limit = {
+				NOT = { has_dlc_feature = landless_adventurer }
+			}
+			custom_description = {
+				text = "GAME_OVER_CANNOT_PLAY_ADVENTURER"
+				NOT = { government_has_flag = government_is_landless_adventurer }
+			}
+		}
+
+		trigger_if = {
+			limit = {
+				NOT = { has_dlc_feature = roads_to_power }
+			}
+			custom_description = {
+				text = "GAME_OVER_CANNOT_PLAY_BARON"
+				NOT = { highest_held_title_tier = tier_barony }
+			}
+		}
+
+		# This character is not playable
+		trigger_if = {
+			limit = {
+				OR = {
+					government_is_japanese_trigger = yes
+					government_has_flag = government_is_theocracy
+				}
+				is_landed = no
+				not = { exists = clerical_elector_title }
+			}
+
+			custom_tooltip = {
+				text = GAME_OVER_CANNOT_PLAY_ESTATELESS
+				has_domicile = yes
+			}
+		}
+		
+		# We can become landless adventurers
+		trigger_else = {
+			# This is a generic "catch all", we should have caught it before this
+			trigger_if = {
+				limit = { is_playable_character = no }
+				is_ruler = no # We're not a ruler, but we can become a landless adventurer
+				custom_tooltip = {
+					text = is_valid_for_laampdom_tt
+					is_valid_for_laampdom = yes
+					NOT = { has_character_flag = declined_become_laamp }
+				}
+			}
+		}
+	}
+}
+
+can_be_activity_guest = {
+    trigger_if = { limit = { NAND = { NOT = { yongle_is_archive_keeper_trigger = yes } NOT = { has_trait = yongle_painted_knight_trait } } } always = no }
+
+	is_available_allow_travelling = yes
+	# If travelling then it must be already to this activity after it has been created
+	trigger_if = {
+		limit = {
+			NAND = {
+				exists = scope:host.involved_activity
+				exists = current_travel_plan.travel_plan_activity
+				scope:host.involved_activity = current_travel_plan.travel_plan_activity
+			}
+		}
+		is_travelling = no
+	}
+	# Diarchs with official responsibilities can't come out to play, unless within their liege's realm.
+	trigger_if = {
+		limit = {
+			OR = {
+				is_diarch = yes
+				is_designated_diarch = yes
+			}
+			#If you have promised a grand wedding, you must be able to go through with it!
+			NOR = {
+				has_promised_a_grand_wedding = yes
+				has_been_promised_grand_wedding = yes
+				liege = {
+					has_diarchy_type = grand_secretariat
+				}
+			}
+		}
+		scope:host.involved_activity.activity_location.county.holder ?= {
+			OR = {
+				this = root.liege
+				any_liege_or_above = { this = root.liege }
+			}
+		}
+	}
+}
+
+is_diarch_able = {
+    trigger_if = { limit = { NAND = { NOT = { yongle_is_archive_keeper_trigger = yes } NOT = { has_trait = yongle_painted_knight_trait } } } always = no }
+ is_diarch_able_trigger = yes }
+
+is_diarch_valid = {
+    trigger_if = { limit = { NAND = { NOT = { yongle_is_archive_keeper_trigger = yes } NOT = { has_trait = yongle_painted_knight_trait } } } always = no }
+ is_diarch_valid_trigger = yes }
+
+can_be_acclaimed_knight = {
+    trigger_if = { limit = { NAND = { NOT = { yongle_is_archive_keeper_trigger = yes } NOT = { has_trait = yongle_painted_knight_trait } } } always = no }
+
+	is_knight = yes
+	highest_held_title_tier <= tier_barony
+}
+
+allowed_to_be_granted_titles_by = {
+    trigger_if = { limit = { NAND = { NOT = { yongle_is_archive_keeper_trigger = yes } NOT = { has_trait = yongle_painted_knight_trait } } } always = no }
+
+	trigger_if = {
+		limit = {
+			scope:landed_title = {
+				tier <= tier_county
+				title_province = { has_holding_type = church_holding }
+			}
+			scope:liege.rite = {
+				NOT = { rite_has_parameter = lay_clergy }
+			}
+		}
+		custom_tooltip = {
+			text = grant_title_clerical_gender_tt
+			can_be_granted_theocratic_titles_by = { RULER = scope:liege }
+		}
+	}
+	trigger_else = {
+		can_be_granted_titles_by = { RULER = scope:liege }
+	}
+}

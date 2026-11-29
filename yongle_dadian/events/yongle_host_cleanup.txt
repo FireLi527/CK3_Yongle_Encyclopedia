@@ -1,0 +1,107 @@
+﻿namespace = yongle_world
+
+# Discovery waits for the native military UI; zero targets cannot commit.
+yongle_world.0091 = {
+    type = character_event
+    hidden = yes
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+
+        has_variable = yongle_world_cleanup_pending
+        exists = scope:yongle_world_cleanup_ticket
+        var:yongle_world_cleanup_generation = scope:yongle_world_cleanup_ticket
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+        trigger_if = { limit = { var:yongle_world_cleanup_pending = 3 } yongle_reset_pending_book_valid_trigger = yes }
+    }
+    on_trigger_fail = {
+ if = { limit = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+ if = { limit = { has_variable = yongle_world_cleanup_pending exists = scope:yongle_world_cleanup_ticket var:yongle_world_cleanup_generation = scope:yongle_world_cleanup_ticket var:yongle_world_cleanup_pending = 3 } yongle_world_finish_cleanup_request_effect = yes } 
+ }
+}
+    immediate = {
+        save_scope_as = yongle_world_cleanup_requester
+        yongle_world_collect_cleanup_targets_effect = yes
+        yongle_world_collect_knight_cleanup_effect = yes
+        if = {
+            limit = { var:yongle_world_cleanup_count > 0 }
+            every_in_list = {
+                variable = yongle_world_cleanup_targets
+                limit = { is_maa_type = yongle_painted_host }
+                yongle_world_destroy_host_regiment_effect = yes
+            }
+            trigger_event = { id = yongle_world.0092 days = 1 }
+        }
+        else_if = {
+            limit = { var:yongle_world_cleanup_waits < 7 }
+            change_variable = { name = yongle_world_cleanup_waits add = 1 }
+            trigger_event = { id = yongle_world.0091 days = 1 }
+        }
+        else = {
+            debug_log = "YONGLE_WORLD cleanup: failed, no registered targets"
+            send_interface_message = {
+                type = yongle_failure_message
+                title = yongle_world_cleanup_failed_title
+                desc = yongle_world_cleanup_missing_desc
+                right_icon = root
+            }
+            yongle_world_finish_cleanup_request_effect = yes
+        }
+    }
+}
+
+# Native destruction is asynchronous with UI updates. Verify in another event.
+yongle_world.0092 = {
+    type = character_event
+    hidden = yes
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+
+        has_variable = yongle_world_cleanup_pending
+        exists = scope:yongle_world_cleanup_ticket
+        var:yongle_world_cleanup_generation = scope:yongle_world_cleanup_ticket
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+        trigger_if = { limit = { var:yongle_world_cleanup_pending = 3 } yongle_reset_pending_book_valid_trigger = yes }
+    }
+    on_trigger_fail = {
+ if = { limit = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+ if = { limit = { has_variable = yongle_world_cleanup_pending exists = scope:yongle_world_cleanup_ticket var:yongle_world_cleanup_generation = scope:yongle_world_cleanup_ticket var:yongle_world_cleanup_pending = 3 } yongle_world_finish_cleanup_request_effect = yes } 
+ }
+}
+    immediate = {
+        if = {
+            limit = {
+                var:yongle_world_cleanup_count > 0
+                NOT = { yongle_world_cleanup_has_remaining_trigger = yes }
+            }
+            yongle_world_commit_host_cleanup_effect = yes
+            debug_log = "YONGLE_WORLD cleanup: verified and committed"
+            if = {
+                limit = { var:yongle_world_cleanup_pending = 3 }
+                send_interface_message = {
+                    type = yongle_notice_message
+                    title = yongle_reset_title
+                    desc = yongle_reset_world_done
+                    right_icon = var:yongle_reset_pending_book
+                }
+            }
+            else = {
+                send_interface_message = {
+                    type = yongle_notice_message
+                    title = yongle_world_host_recalled_title
+                    desc = yongle_world_cleanup_done_desc
+                    right_icon = root
+                }
+            }
+        }
+        else = {
+            debug_log = "YONGLE_WORLD cleanup: failed verification, regiments remain"
+            send_interface_message = {
+                type = yongle_failure_message
+                title = yongle_world_cleanup_failed_title
+                desc = yongle_world_cleanup_remaining_desc
+                right_icon = root
+            }
+        }
+        yongle_world_finish_cleanup_request_effect = yes
+    }
+}

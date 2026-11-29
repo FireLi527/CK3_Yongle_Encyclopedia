@@ -1,0 +1,1 @@
+﻿yongle_world_lost_family_opinion = { opinion = -15 years = 10 decaying = yes }

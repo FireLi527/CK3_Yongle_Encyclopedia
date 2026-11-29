@@ -1,0 +1,330 @@
+﻿# Vanilla destruction interaction plus encyclopedia collection; no third-party dependencies.
+destroy_artifact_interaction = {
+    can_send = { trigger_if = { limit = { NAND = { yongle_no_archive_participants_trigger = yes } } always = no } }
+
+    is_valid = { trigger_if = { limit = { NAND = { yongle_no_archive_participants_trigger = yes } } always = no } }
+
+	interface_priority = 30
+	common_interaction = yes
+	icon = artifact
+	category = interaction_category_friendly
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:actor = { is_landless_merchant = yes }
+				}
+				desc = destroy_artifact_interaction_sell_desc
+			}
+			desc = destroy_artifact_interaction_desc
+		}
+	}
+
+	target_type = artifact
+	target_filter = actor_artifacts
+	show_all_targets = no
+
+	ai_targets = {
+		ai_recipients = self
+	}
+
+	is_available = {
+		has_any_artifact = yes
+		trigger_if = {
+			limit = { is_ai = yes }
+			OR = {
+				gold <= minor_gold_value # Poor rulers will consider getting rid of their trash for gold
+				rite ?= { # Aniconists will always want to destroy artifacts
+					rite_has_parameter = destroying_artifacts_is_pious
+				}
+				AND = { # Economic boom personalities will bolster their treasury by getting rid of trash more often
+					ai_has_builder_or_pious_builder_personality = yes
+					gold <= medium_gold_value
+				}
+				any_character_artifact = { # All rulers want to get rid of actively detrimental trash
+					has_variable = unwanted_artifact
+				}
+			}
+		}
+	}
+
+	# You can only destroy your own artifacts
+	is_shown = {
+        trigger_if = { limit = { NAND = { yongle_no_archive_participants_trigger = yes } } always = no }
+
+		scope:recipient = scope:actor
+	}
+
+    can_be_picked_artifact = {
+        scope:target = { NOT = { has_variable = yongle_is_encyclopedia } }
+
+		custom_tooltip = {
+			text = artifact_is_related_to_contract_tt
+			scope:target = {
+				has_none_of_variables = {
+					name = 1025_treasure_map
+					name = is_tribute_mission_artifact
+				}
+			}
+		}
+		custom_tooltip = {
+			text = artifact_is_related_to_great_project_construction_tt
+			scope:target = {
+				NOT = { has_variable = mandala_capital_05_unconfirmed_talisman }
+			}
+		}
+		# don't mess the list
+		scope:target = { is_equipped = no }
+		scope:actor = {
+			trigger_if = {
+				limit = {
+					involved_activity ?= {
+						activity_host = scope:puppet_or_actor
+						has_activity_type = activity_coronation
+					}
+				}
+				scope:target = {
+					NOR = {
+						artifact_slot_type = helmet
+						artifact_slot_type = regalia
+					}
+				}
+			}
+		}
+	
+    }
+
+    has_valid_target_showing_failures_only = {
+        trigger_if = {
+            limit = { NOT = { scope:yongle_feed_selected = yes } }
+
+		trigger_if = {
+			limit = {
+				NOT = {
+					scope:recipient.rite = { rite_has_parameter = destroying_artifacts_is_pious }
+				}
+			}
+			custom_tooltip = {
+				text = artifact_is_rarer_than_masterwork_tt
+				OR = {
+					scope:target = { rarity = common }
+					scope:target = { rarity = masterwork }
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				NOR = {
+					scope:target = { rarity = common }
+					scope:target = { rarity = masterwork }
+				}
+			}
+			custom_tooltip = {
+				text = destroying_artifacts_is_not_pious_tt
+				scope:recipient.rite = { rite_has_parameter = destroying_artifacts_is_pious }
+			}
+		}
+		scope:actor = {
+			trigger_if = {
+				limit = { has_government = landless_adventurer_government }
+				employs_court_position = armorer_camp_officer
+			}
+		}
+	
+        }
+        trigger_if = {
+            limit = { scope:yongle_feed_selected = yes }
+            scope:actor = {
+                is_ai = no
+                yongle_ready_trigger = yes
+            }
+            scope:target = {
+                NOT = { has_variable = yongle_is_encyclopedia }
+            }
+        }
+    }
+
+    options_heading = yongle_destroy_heading
+    send_options_exclusive = yes
+    send_option = {
+        flag = yongle_normal_destroy
+        localization = yongle_normal_destroy
+        current_description = yongle_normal_destroy_desc
+        is_shown = { always = yes }
+        is_valid = { always = yes }
+        starts_enabled = { always = yes }
+    }
+    send_option = {
+        flag = yongle_feed_selected
+        localization = yongle_feed_selected
+        current_description = yongle_feed_selected_desc
+        is_shown = {
+            scope:actor = {
+                is_ai = no
+                any_character_artifact = { has_variable = yongle_is_encyclopedia }
+            }
+        }
+        is_valid = {
+            scope:actor = { yongle_ready_trigger = yes }
+            trigger_if = {
+                limit = { exists = scope:target }
+                scope:target = {
+                    NOT = { has_variable = yongle_is_encyclopedia }
+                }
+            }
+            trigger_else = { always = no }
+        }
+        starts_enabled = { always = no }
+    }
+    on_accept = {
+        if = {
+            limit = { scope:yongle_feed_selected = yes }
+            scope:target = { save_scope_as = yongle_food }
+            scope:actor = { yongle_begin_research_effect = yes }
+        }
+        else = {
+
+		if = {
+			limit = {
+				gdp_menagerie_artifact_has_active_story_trigger = { CHARACTER = scope:actor ARTIFACT = scope:target }
+			}
+			scope:actor = {
+				random_owned_story = {
+					limit = {
+						story_type = story_cycle_menagerie
+						var:artifact_type ?= scope:target
+					}
+					end_story = yes
+				}
+			}
+		}
+		scope:actor = { 
+			if = {
+				limit = { is_landless_merchant = yes }
+				add_trait_xp = {
+					trait = lifestyle_merchant
+					track = artisan
+					value = lifestyle_merchant_xp_gain_miniscule_value
+				}
+			}
+		}
+		destroy_artifact_aniconist_effect = {
+			ARTIFACT = scope:target
+			DESTROYER = scope:actor
+			GIVE_GOLD = yes
+			PIETY_BY_DEFAULT = no
+		}
+	
+        }
+    }
+
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 48
+		duchy = 24
+		kingdom = 24
+		empire = 24
+		hegemony = 24
+	}
+
+	ai_will_do = {
+		base = 0
+		modifier = { # Rulers will always destroy unwanted artifacts
+			add = 100
+			scope:target = {
+				has_variable = unwanted_artifact
+			}
+		}
+		modifier = { # Rulers will consider destroying trash artifacts if they're poor
+			add = 100
+			scope:target = {
+				has_variable = ai_to_ai_destroy_in_sieges
+			}
+		}
+		modifier = { # AI rulers will destroy common unequipped artifacts if money is low
+			add = 100
+			OR = {
+				gold <= minor_gold_value # Poor rulers will consider getting rid of their trash for gold
+				AND = { # Economic boom personalities will bolster their treasury by getting rid of trash more often
+					gold <= medium_gold_value
+					ai_has_builder_or_pious_builder_personality = yes
+				}
+			}
+			scope:target = {
+				rarity = common
+			}
+		}
+		modifier = { # AI rulers will destroy all unequipped artifacts to get out of debt
+			add = 100
+			gold <= 0
+		}
+		modifier = { # Common artifact trinkets on their last legs can be considered for destruction if money is low
+			add = 100
+			OR = {
+				gold <= minor_gold_value # Poor rulers will consider getting rid of their trash for gold
+				AND = { # Economic boom personalities will bolster their treasury by getting rid of trash more often
+					gold <= medium_gold_value
+					ai_has_builder_or_pious_builder_personality = yes
+				}
+			}
+			scope:target = {
+				rarity = common
+				artifact_slot_type = miscellaneous
+				OR = {
+					AND = {
+						artifact_max_durability >= define:NInventory|ARTIFACT_DEFAULT_MAX_DURABILITY
+						artifact_durability <= define:NInventory|ARTIFACT_LOW_DURABILITY
+					}
+					AND = {
+						artifact_max_durability < define:NInventory|ARTIFACT_DEFAULT_MAX_DURABILITY
+						artifact_durability_percent <= {
+							value = define:NInventory|ARTIFACT_LOW_DURABILITY
+							divide = 100
+						}
+					}
+				}
+			}
+		}
+		modifier = { # Aniconists destroy most things
+			add = 100
+			rite = {
+				rite_has_parameter = destroying_artifacts_is_pious
+			}
+			# The logic below relies on the idea that they have the destroying_artifacts_is_pious doctrine parameter. If the restrictions are loosened, these triggers should be updated
+			NOR = {
+				has_trait = cynical
+				AND = {
+					has_trait = greedy
+					NOT = { has_trait = zealous }
+				}
+			}
+			scope:target = { is_holy_relic = yes }
+		}
+		modifier = { #Piety _and_ gold? Sign me up!
+			add = 50
+			ai_has_pious_builder_personality = yes
+			scope:target = { is_holy_relic = yes }
+			rite = {
+				rite_has_parameter = destroying_artifacts_is_pious
+			}
+		}
+		# NEVER destroy your crown
+		modifier = {
+			add = -500
+			coronation_trigger = yes
+			any_character_artifact = {
+				is_coronation_artifact_trigger = yes
+				count = 1
+			}
+			scope:target = {
+				is_coronation_artifact_trigger = yes
+			}
+		}
+		modifier = {
+			add = -500
+			scope:target = {
+				var:artifact_succession_title ?= scope:actor.primary_title
+			}
+		}
+	}
+}

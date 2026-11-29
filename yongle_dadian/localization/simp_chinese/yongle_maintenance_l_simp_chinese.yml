@@ -1,0 +1,64 @@
+﻿l_simp_chinese:
+
+ # 此文件由构建生成。维护入口见源码目录 texts/README.md。
+ # 每个键只定义一次。共用按钮在使用处标明。
+
+ # ==================================================================
+ # 24｜DEBUG：强制抹除决议
+ # ==================================================================
+
+ # 决议入口
+ yongle_debug_erase_artifact_decision:0 "【DEBUG】强制抹除宝物"
+ yongle_debug_erase_artifact_decision_desc:0 "清理停用模组后残留或无法普通拆毁的宝物。选择一件后，进入最终确认事件；不收费、不返还金钱或虔诚，也不收录属性。"
+ yongle_debug_erase_artifact_decision_tooltip:0 "选择一件自己持有的宝物，进入强制抹除确认"
+
+ # 确认按钮与无物品提示
+ yongle_debug_erase_artifact_decision_confirm:0 "检查所选宝物，进入确认"
+ yongle_debug_erase_artifact_decision_no_item_selected:0 "没有可选的自有宝物。"
+
+ # ==================================================================
+ # 25｜DEBUG：最终确认事件（yongle_debug.0001）
+ # ==================================================================
+
+ # 事件标题与正文
+ yongle_debug_erase_title:0 "DEBUG · 确认强制抹除"
+ yongle_debug_erase_desc:0 "即将永久抹除：[yongle_debug_target.GetName]\n\n此操作直接删除宝物，绕过普通拆毁交互与其模组限制。\n\n不会将属性收录进《永乐大典》，也不会发放任何拆毁收益。若抹除《永乐大典》本身，其中已收录的修正也会一并失去。\n\n确认要删除这件宝物吗？"
+
+ # 选项一：永久抹除
+ yongle_debug_erase_confirm:0 "确认：永久抹除这件宝物"
+
+ # 选项二：取消
+ yongle_debug_erase_cancel:0 "取消，保留宝物"
+
+ # 完成提示
+ yongle_debug_erased_tt:0 "所选宝物被永久抹除，无收益、不收录属性。"
+
+ # ==================================================================
+ # 26｜DEBUG：分别清零大典累计修正
+ # ==================================================================
+
+ # 决议、类别选择与最终确认
+ yongle_reset_decision_confirm:0 "查看最终确认"
+ yongle_reset_title:0 "DEBUG · 清空大典记录"
+ yongle_reset_cancel:0 "取消清零。"
+ yongle_reset_world_desc:0 "即将清空[yongle_reset_book.GetName]的画中世界：人物名录、人数、抽奖次数和累计修正全部归零，冷却清除。人物不会复活。\n\n若画中军在外，先收回并核验部队，再执行清空；请保持军事界面打开并推进日期。宝物收录名录、数量与属性不变。"
+ yongle_reset_artifacts_desc:0 "即将清空[yongle_reset_book.GetName]的宝物收录：宝物名录、收录数量和累计修正全部归零，名录中的封存记录也会删除。\n\n画中世界的人物、人数、修正、军队与冷却保留。"
+ yongle_reset_world_confirm:0 "确认：清空画中世界。"
+ yongle_reset_artifacts_confirm:0 "确认：清空宝物收录。"
+ yongle_reset_world_done:0 "当前大典的画中世界修正、名录及数量已全部清空。"
+ yongle_reset_artifacts_done:0 "当前大典的宝物收录修正、名录及数量已全部清空。"
+ yongle_reset_world_pending:0 "正在收回画中军；部队清理核验通过后，才会清空本书画中世界。"
+ yongle_reset_world_decision:0 "【DEBUG】清空画中世界"
+ yongle_reset_artifacts_decision:0 "【DEBUG】清空宝物收录"
+ yongle_reset_world_decision_desc:0 "清空当前永乐大典的画中世界修正、人物名录、人数及抽奖次数。有画中军时先收回并核验。选择后进入最终确认。"
+ yongle_reset_artifacts_decision_desc:0 "清空当前永乐大典的宝物收录修正、宝物名录及收录数量，删除对应封存记录。选择后进入最终确认。"
+
+ # ==================================================================
+ # 99｜旧版兼容文本：当前流程不显示，保留键值
+ # ==================================================================
+
+ # 旧帮助者完成选项 / 旧名单翻页 / 重选 / 第四人
+ yongle_helper_done:0 "收下书稿。"
+ yongle_research_more:0 "再看看后面的名字。"
+ yongle_research_restart:0 "重新选人。"
+ yongle_research_choose_4:0 "请[yongle_candidate_4.GetTitledFirstName]。"

@@ -1,0 +1,38 @@
+﻿yongle_persuasion_target_trigger = {
+    is_alive = yes
+    is_adult = yes
+    is_imprisoned = no
+    NOT = { this = $PERSUADER$ }
+    NOT = { has_trait = incapable }
+    NOT = { yongle_is_archive_keeper_trigger = yes }
+    NOT = { has_trait = yongle_painted_knight_trait }
+    NOT = { has_character_flag = yongle_world_recorded }
+    NOT = { has_variable = yongle_world_category }
+    OR = {
+        is_courtier_of = $PERSUADER$
+        is_knight_of = $PERSUADER$
+        is_vassal_of = $PERSUADER$
+    }
+}
+yongle_persuasion_request_valid_trigger = {
+    trigger_if = {
+        limit = { exists = scope:actor exists = scope:recipient exists = scope:yongle_persuasion_book }
+        scope:actor = {
+            is_alive = yes is_adult = yes is_ai = no
+            is_imprisoned = no NOT = { has_trait = incapable }
+            NOT = { yongle_is_archive_keeper_trigger = yes }
+            NOT = { has_trait = yongle_painted_knight_trait }
+            any_character_artifact = { this = scope:yongle_persuasion_book has_variable = yongle_is_encyclopedia }
+        }
+        scope:recipient = { yongle_persuasion_target_trigger = { PERSUADER = scope:actor } }
+        trigger_if = {
+            limit = { scope:yongle_persuasion_hook = yes }
+            scope:actor = { has_usable_hook = scope:recipient }
+        }
+        trigger_if = {
+            limit = { scope:yongle_persuasion_gold = yes }
+            scope:actor = { gold >= 100 }
+        }
+    }
+    trigger_else = { always = no }
+}

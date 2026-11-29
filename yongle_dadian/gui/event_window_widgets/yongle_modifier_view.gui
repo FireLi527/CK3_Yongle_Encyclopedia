@@ -1,0 +1,30 @@
+﻿vbox = {
+    name = "yongle_modifier_view"
+    layoutpolicy_horizontal = expanding
+    datacontext = "[EventWindowWidget.GetScope.GetRootScope.Char.MakeScope.Var('yongle_display_book').Artifact]"
+    visible = "[Artifact.IsValid]"
+    spacing = 8
+    text_multi = {
+        layoutpolicy_horizontal = expanding
+        max_width = 440
+        text = "yongle_view_count"
+        autoresize = yes
+    }
+    scrollbox = {
+        name = "yongle_scrollable_modifiers"
+        size = { 460 300 }
+        layoutpolicy_horizontal = expanding
+        blockoverride "scrollbox_content" {
+            vbox = {
+                layoutpolicy_horizontal = expanding
+                margin = { 8 5 }
+                text_multi = {
+                    layoutpolicy_horizontal = expanding
+                    max_width = 420
+                    autoresize = yes
+                    text = "[Artifact.GetModifierEffects]"
+                }
+            }
+        }
+    }
+}

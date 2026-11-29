@@ -1,0 +1,47 @@
+﻿yongle_world_knight_source_valid_trigger = {
+    trigger_if = {
+        limit = { is_alive = no has_dead_character_variable = yongle_world_entry_prowess NOT = { yongle_is_archive_keeper_trigger = yes } }
+        dead_var:yongle_world_entry_prowess >= 18
+    }
+    trigger_else = { always = no }
+}
+yongle_world_knight_has_valid_host_trigger = {
+    trigger_if = {
+        limit = { is_alive = yes NOT = { yongle_is_archive_keeper_trigger = yes } }
+        trigger_if = {
+            limit = { exists = var:yongle_world_knight_book exists = var:yongle_world_knight_owner }
+            var:yongle_world_knight_book = { has_variable = yongle_world_host_active }
+            var:yongle_world_knight_owner = { is_alive = yes NOT = { yongle_is_archive_keeper_trigger = yes } }
+            employer = var:yongle_world_knight_owner
+        }
+        trigger_else = { always = no }
+    }
+    trigger_else = { always = no }
+}
+yongle_world_knight_matches_clear_book_trigger = {
+    trigger_if = {
+        limit = { is_alive = yes has_trait = yongle_painted_knight_trait NOT = { yongle_is_archive_keeper_trigger = yes } }
+        trigger_if = {
+            limit = { exists = var:yongle_world_knight_book }
+            var:yongle_world_knight_book = scope:yongle_world_clearing_knight_book
+        }
+        trigger_else = { always = no }
+    }
+    trigger_else = { always = no }
+}
+# Zero-regiment cleanup is permitted only for a known knight deployment whose
+# regiment discovery has completed. Unknown event troops retain the old guard.
+yongle_world_knight_cleanup_without_regiments_trigger = {
+    any_in_list = { variable = yongle_world_cleanup_books has_variable = yongle_world_deployed_knight_count }
+    NOT = { any_in_list = { variable = yongle_world_cleanup_books NOT = { has_variable = yongle_world_registry_ready } } }
+    trigger_if = {
+        limit = { var:yongle_world_cleanup_pending = 2 }
+        NOT = {
+            any_living_character = {
+                NOT = { yongle_is_archive_keeper_trigger = yes }
+                yongle_world_has_regiments_trigger = yes
+            }
+        }
+    }
+    trigger_else = { NOT = { yongle_world_has_regiments_trigger = yes } }
+}

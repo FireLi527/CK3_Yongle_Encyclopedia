@@ -1,0 +1,165 @@
+﻿l_english:
+
+ # 此文件由构建生成。维护入口见源码目录 texts/README.md。
+ # 每个键只定义一次。共用按钮在使用处标明。
+
+ # ==================================================================
+ # 05A｜决议：自动编撰；只接手由自动模式创建的任务
+ # ==================================================================
+
+ # 决议入口与设置按钮
+ yongle_auto_decision:0 "Yongle Encyclopedia: Automatic Compilation"
+ yongle_auto_decision_desc:0 "Set classification priorities for prisoners or the rarity limit for automatic artifact compilation.\n\nArtifact setting: [GetPlayer.Custom('yongle_auto_status')]\n[GetPlayer.Custom('yongle_auto_progress')]\n[GetPlayer.Custom('yongle_auto_interval_status')]"
+ yongle_auto_decision_tooltip:0 "Configure automatic character or artifact collection[ROOT.Char.Custom('yongle_notification_pending_object')]"
+ yongle_auto_decision_confirm:0 "Configure Automatic Compilation"
+
+ # 决议效果与实际要求
+ yongle_auto_settings_effect:0 "Choose characters or artifacts to configure or stop their automatic collection. Stopping artifact automation allows compilation already underway to finish."
+ yongle_auto_requires_book:0 "Own the Yongle Encyclopedia"
+
+ # 设置事件 yongle_auto.0001 / 0005：标题与正文
+ yongle_auto_settings_title:0 "Automatic Compilation"
+ yongle_auto_settings_desc:0 "Set the rarity limit and compilation policy for artifacts.[ROOT.Char.Custom('yongle_notification_pending_object')]"
+ yongle_auto_back_artifact:0 "Back to Artifact Settings"
+
+ # 品阶上限 yongle_auto.0007：入口、标题与正文
+ yongle_auto_rarity_open:0 "Rarity Limit: [ROOT.Char.Custom('yongle_auto_rarity_status')]"
+ yongle_auto_rarity_title:0 "Automatic Compilation: Rarity Limit"
+ yongle_auto_rarity_desc:0 "Which artifact rarities may be recorded automatically?"
+ yongle_auto_rarity_unset:0 "Not Set"
+
+ # 选项：允许的最高品阶，包含全部更低品阶
+ yongle_auto_allow_common:0 "Allow Common and below."
+ yongle_auto_allow_masterwork:0 "Allow Masterwork and below."
+ yongle_auto_allow_famed:0 "Allow Famed and below."
+ yongle_auto_allow_illustrious:0 "Allow Illustrious and below."
+
+ # 选项：开始或停止宝物自动编撰
+ yongle_auto_start:0 "Start Automatic Compilation"
+ yongle_auto_stop:0 "Stop Automatic Compilation"
+
+ # 宝物与人物共用的消息状态
+ yongle_auto_artifact_notices:0 "[ROOT.Char.Custom('yongle_auto_artifact_notice_status')]"
+ yongle_auto_notices_on:0 "Notifications: Show"
+ yongle_auto_notices_off:0 "Notifications: Hide"
+
+ # 选择编撰者 yongle_auto.0006：入口、标题与正文
+ yongle_auto_threshold_open:0 "Compilation Policy: [ROOT.Char.Custom('yongle_auto_threshold_status')]"
+ yongle_auto_threshold_title:0 "Automatic Compilation: Policy"
+ yongle_auto_threshold_desc:0 "You can compile artifacts personally every time, or only when your gold falls below the selected threshold."
+
+ # 编撰者选项
+ yongle_auto_threshold_always_self:0 "Always Compile Personally"
+ yongle_auto_threshold_200:0 "Below 200 Gold"
+ yongle_auto_threshold_100:0 "Below 100 Gold"
+ yongle_auto_threshold_80:0 "Below 80 Gold"
+ yongle_auto_threshold_60:0 "Below 60 Gold"
+ yongle_auto_threshold_40:0 "Below 40 Gold"
+ yongle_auto_threshold_disable:0 "No Threshold"
+
+ # 编撰者状态
+ yongle_auto_threshold_status_set:0 "Below [ROOT.Char.MakeScope.Var('yongle_auto_self_threshold').GetValue|0] Gold"
+ yongle_auto_threshold_status_off:0 "No Threshold"
+
+ # 设置状态：停止 / 四档上限
+ yongle_auto_status_off:0 "Stopped"
+ yongle_auto_status_common:0 "Common and below"
+ yongle_auto_status_masterwork:0 "Masterwork and below"
+ yongle_auto_status_famed:0 "Famed and below"
+ yongle_auto_status_illustrious:0 "Illustrious and below"
+
+ # 接单进度：自动进行中 / 等待手动结束 / 休整 / 无合适宝物 / 待接单
+ yongle_auto_progress_working:0 "Automatic recording is in progress.[ROOT.Char.Custom('yongle_notification_pending_object')]"
+ yongle_auto_progress_manual:0 "Waiting for the current manual recording to finish.[ROOT.Char.Custom('yongle_notification_pending_object')]"
+ yongle_auto_progress_cooldown:0 "Waiting for the rest period to end."
+ yongle_auto_progress_no_artifact:0 "No eligible artifact within the selected rarity limit."
+ yongle_auto_progress_ready:0 "Scheduled; waiting to accept a commission."
+
+ # 自动完稿后的30天间隔：只限制自动接单，不限制手动
+ yongle_auto_interval_none:0 ""
+ yongle_auto_interval_date:0 "Next automatic commission: #V [GetCurrentDateWithDiff( GetVarTimeRemaining( GetPlayer.MakeScope, 'yongle_auto_next_allowed') )]#!"
+
+ # 资金不足事件 yongle_auto.0003：关闭自动，不会自行恢复
+ yongle_auto_no_funds_title:0 "Insufficient Funds"
+ yongle_auto_no_funds_desc:0 "The clerks cannot raise the twenty gold required. Automatic compilation has stopped."
+
+ # 资金不足事件的唯一确认选项
+ yongle_auto_no_funds_confirm:0 "Understood."
+
+ # 每次付款后的成功消息：不是弹窗事件
+ yongle_auto_success_title:0 "Research Successful"
+ yongle_auto_success_desc:0 "[yongle_scholar.GetTitledFirstName] passed the research challenge."
+
+ # 每次付款后的失败消息：不是弹窗事件
+ yongle_auto_failure_title:0 "Research Failed"
+ yongle_auto_failure_desc:0 "[yongle_scholar.GetTitledFirstName] failed this research attempt."
+
+ # 开始考订的右侧通知：付款后发送，头像为帮助者；标题也供亲自考订共用
+ yongle_research_started_title:0 "Research Started"
+ yongle_helper_started_desc:0 "[yongle_scholar.GetTitledFirstName] has started researching the artifact."
+
+ # 自动编撰提示：当前宝物原版超链接；无对象时留空
+ yongle_notification_object_link:0 "\nCurrent artifact: [yongle_notification_artifact.GetName]"
+ yongle_notification_pending_object_link:0 "\nCurrent artifact: [ROOT.Char.MakeScope.Var('yongle_pending_food').Artifact.GetName]"
+ yongle_notification_object_none:0 ""
+
+ # 有效宝物消息正文：复用玩家正文与原版超链接
+ yongle_auto_failure_desc_with_artifact:0 "[yongle_scholar.GetTitledFirstName] failed this research attempt.\nCurrent artifact: [yongle_notification_artifact.GetName]"
+ yongle_auto_no_funds_desc_with_artifact:0 "The clerks cannot raise the twenty gold required. Automatic compilation has stopped.\nCurrent artifact: [yongle_notification_artifact.GetName]"
+ yongle_auto_success_desc_with_artifact:0 "[yongle_scholar.GetTitledFirstName] passed the research challenge.\nCurrent artifact: [yongle_notification_artifact.GetName]"
+ yongle_compile_done_desc_with_artifact:0 "The final page has been copied, and the clerks bind the new entry into the volume.\nCurrent artifact: [yongle_notification_artifact.GetName]"
+ yongle_compile_started_desc_with_artifact:0 "[yongle_compiler.GetTitledFirstName] has begun compiling a new entry.\nCurrent artifact: [yongle_notification_artifact.GetName]"
+ yongle_fed_desc_with_artifact:0 "The artifact is gone; its modifiers are recorded permanently. Display the encyclopedia in a royal court book slot to benefit.\nCurrent artifact: [yongle_notification_artifact.GetName]"
+ yongle_helper_started_desc_with_artifact:0 "[yongle_scholar.GetTitledFirstName] has started researching the artifact.\nCurrent artifact: [yongle_notification_artifact.GetName]"
+ yongle_self_started_desc_with_artifact:0 "[ROOT.Char.GetTitledFirstName] has started researching the artifact.\nCurrent artifact: [yongle_notification_artifact.GetName]"
+
+ # ==================================================================
+ # 29｜地牢囚犯自动入画与优先级
+ # ==================================================================
+
+ # 设置、运行与监控
+ yongle_auto_mode_desc:0 "Choose what to compile automatically."
+ yongle_auto_choose_people:0 "Characters"
+ yongle_auto_choose_artifacts:0 "Artifacts"
+ yongle_auto_artifact_settings_title:0 "Yongle Encyclopedia: Automatic Compilation"
+ yongle_prison_open:0 "Automatic Entry"
+ yongle_prison_title:0 "Yongle Encyclopedia: Automatic Entry"
+ yongle_prison_notices:0 "[yongle_world_book.Custom('yongle_prison_notice_status')]"
+ yongle_prison_desc:0 "[yongle_world_book.Custom('yongle_prison_status')]\n\nAssign a category to each person in priority order. Unlisted categories follow in their default order; anyone who qualifies for none enters Mortals.\n\nOne person enters every two weeks."
+ yongle_prison_slot_1:0 "Priority 1: [yongle_world_book.Custom('yongle_prison_priority_1_label')]"
+ yongle_prison_choose_1:0 "Choose Priority 1"
+ yongle_prison_slot_2:0 "Priority 2: [yongle_world_book.Custom('yongle_prison_priority_2_label')]"
+ yongle_prison_choose_2:0 "Choose Priority 2"
+ yongle_prison_slot_3:0 "Priority 3: [yongle_world_book.Custom('yongle_prison_priority_3_label')]"
+ yongle_prison_choose_3:0 "Choose Priority 3"
+ yongle_prison_slot_4:0 "Priority 4: [yongle_world_book.Custom('yongle_prison_priority_4_label')]"
+ yongle_prison_choose_4:0 "Choose Priority 4"
+ yongle_prison_slot_5:0 "Priority 5: [yongle_world_book.Custom('yongle_prison_priority_5_label')]"
+ yongle_prison_choose_5:0 "Choose Priority 5"
+ yongle_prison_slot_6:0 "Priority 6: [yongle_world_book.Custom('yongle_prison_priority_6_label')]"
+ yongle_prison_choose_6:0 "Choose Priority 6"
+ yongle_prison_slot_7:0 "Priority 7: [yongle_world_book.Custom('yongle_prison_priority_7_label')]"
+ yongle_prison_choose_7:0 "Choose Priority 7"
+ yongle_prison_slot_8:0 "Priority 8: [yongle_world_book.Custom('yongle_prison_priority_8_label')]"
+ yongle_prison_choose_8:0 "Choose Priority 8"
+ yongle_prison_choose_desc:0 "Categories already chosen for an earlier priority are not listed."
+ yongle_prison_unset:0 "Not Set"
+ yongle_prison_start:0 "Start Automatic Entry"
+ yongle_prison_stop:0 "Stop Automatic Entry"
+ yongle_prison_start_warning:0 "After enabling, take one prisoner still in your custody every two weeks."
+ yongle_prison_back:0 "Back to Priorities."
+ yongle_prison_back_auto:0 "Back to Automatic Compilation."
+ yongle_prison_priorities_open:0 "Priorities"
+ yongle_prison_back_people:0 "Back to Automatic Entry."
+ yongle_prison_status_off:0 "Automatic entry has stopped."
+ yongle_prison_status_monitor:0 "Checking every six months. Next check: [GetCurrentDateWithDiff( GetVarTimeRemaining( ROOT.Artifact.MakeScope, 'yongle_prison_due') )]"
+ yongle_prison_status_waiting:0 "Next collection: [GetCurrentDateWithDiff( GetVarTimeRemaining( ROOT.Artifact.MakeScope, 'yongle_prison_due') )]"
+ yongle_prison_planned_title:0 "Automatic Entry: Scheduled"
+ yongle_prison_planned_desc:0 "[yongle_world_subject.GetTitledFirstName] will enter [yongle_world_book.GetName] on [GetCurrentDateWithDiff( GetVarTimeRemaining( yongle_world_book.MakeScope, 'yongle_prison_due') )]."
+ yongle_prison_skipped_title:0 "Automatic Entry: Skipped"
+ yongle_prison_skipped_desc:0 "[yongle_world_subject.GetTitledFirstName] is no longer eligible. This collection was cancelled. Book: [yongle_world_book.GetName]."
+ yongle_prison_skipped_missing_desc:0 "The scheduled prisoner is no longer available. This collection was cancelled. Book: [yongle_world_book.GetName]."
+ yongle_prison_monitor_title:0 "Automatic Entry: Checking the Dungeon"
+ yongle_prison_monitor_desc:0 "No eligible prisoners. Next check: [GetCurrentDateWithDiff( GetVarTimeRemaining( yongle_world_book.MakeScope, 'yongle_prison_due') )]. Book: [yongle_world_book.GetName]."
+ yongle_prison_stopped_title:0 "Automatic Entry: Stopped"
+ yongle_prison_stopped_desc:0 "Prisoner collection for [yongle_world_book.GetName] has stopped."

@@ -1,0 +1,314 @@
+﻿l_simp_chinese:
+
+ # 此文件由构建生成。维护入口见源码目录 texts/README.md。
+ # 每个键只定义一次。共用按钮在使用处标明。
+
+ # ==================================================================
+ # 05｜决议：选择要收录的宝物
+ # ==================================================================
+
+ # 决议入口
+ yongle_feed_decision:0 "将宝物收入永乐大典"
+ yongle_feed_decision_desc:0 "选一件未装备、未陈设的宝物，考订后亲自编撰或寻人相助。完稿后原物会被拆解，其可收录属性与名录保存在大典中。\n\n工期取决于宝物品阶和编撰者的学识。委托考订每次需付20金币。\n\n[GetPlayer.Custom('yongle_availability')]"
+ yongle_feed_decision_tooltip:0 "选择一件宝物，将其属性永久收录入典\n\n[GetPlayer.Custom('yongle_availability')]"
+
+ # 确认按钮与受理提示
+ yongle_feed_decision_confirm:0 "着手编录"
+ yongle_request_desc:0 "开始考订所选宝物，需要选择亲自编撰或寻人相助；最后会拆解原物并收录属性。"
+
+ # 没有可选宝物时的引擎提示
+ yongle_feed_decision_no_item_selected:0 "没有可选宝物。"
+
+ # ==================================================================
+ # 06｜摧毁宝物互动：普通拆毁 / 收录
+ # ==================================================================
+
+ # 处理方式标题
+ yongle_destroy_heading:0 "如何处理这件宝物"
+
+ # 选项：普通拆毁
+ yongle_normal_destroy:0 "拆毁"
+ yongle_normal_destroy_desc:0 "砸了就是。"
+
+ # 选项：收入大典
+ yongle_feed_selected:0 "收入《永乐大典》"
+ yongle_feed_selected_desc:0 "物尽其用，把它编入到永乐大典吧。"
+
+ # ==================================================================
+ # 07｜开卷：选择亲自考订或找人（yongle_research.0010）
+ # ==================================================================
+
+ # 事件标题与正文
+ yongle_research_start_title:0 "永乐大典 · 开卷"
+ yongle_research_start_desc:0 "[yongle_food.GetName]摆在案头，书吏备好了纸笔工具。\n\n现在的问题是我亲自考订，还是找个识货的人来？"
+
+ # 选项：亲自考订；等待提示
+ yongle_research_self:0 "我亲自试试。"
+ yongle_research_week_tt:0 "研读七日。"
+
+ # 亲自开始考订的右侧通知；标题沿用阶段05A，头像为玩家本人
+ yongle_self_started_desc:0 "[ROOT.Char.GetTitledFirstName]开始考订宝物。"
+
+ # 选项：寻找帮助者；自行失败时也使用此选项
+ yongle_research_seek_help:0 "找个懂行的人。"
+
+ # 选项：改日再议；首次联系、第二次经费商谈及成功后共用
+ yongle_research_cancel:0 "改日再议。"
+
+ # 学识挑战结果提示：玩家与帮助者共用
+ yongle_research_success_chance:0 "考订有成"
+ yongle_research_failure_chance:0 "未能解明"
+
+ # ==================================================================
+ # 08｜亲自考订成功（yongle_research.0011）
+ # ==================================================================
+
+ # 事件标题与正文
+ yongle_research_success_title:0 "永乐大典 · 考订"
+ yongle_research_success_desc:0 "连日翻检旧籍，总算理清了头绪。几处关键也已考证清楚，可以落笔了。"
+
+ # 选项：开始编撰；帮助者考订成功也使用此按钮
+ yongle_compile_begin:0 "着手编撰。"
+
+ # 亲自编撰选项的修正预览；点击后立即获得
+ yongle_self_burden_tt:0 "获得[GetModifier('yongle_scholarly_exhaustion').GetNameWithTooltip|L]。"
+
+ # ==================================================================
+ # 09｜亲自考订失败（yongle_research.0012）
+ # ==================================================================
+
+ # 事件标题与正文
+ yongle_research_failure_title:0 "永乐大典 · 茫然"
+ yongle_research_failure_desc:0 "七日过去，案头尽是涂改的草稿，下一本参考总是在否定上一本，打听到的消息也被证明只是谣传。"
+
+ # 选项一沿用：yongle_research_seek_help（见阶段07）
+
+ # 选项二：搁置；寻访菜单也使用此按钮
+ yongle_research_abandon:0 "暂且搁下。"
+ yongle_month_cooldown_tt:0 "暂缓编录。"
+
+ # ==================================================================
+ # 10｜寻访：宫廷 / 外地（yongle_research.0020）
+ # ==================================================================
+
+ # 事件标题与按人选情况显示的正文
+ yongle_research_help_title:0 "永乐大典 · 寻访"
+ yongle_research_local_rumour:0 "宫中可能有人见过这东西。\n\n"
+ yongle_research_remote_rumour:0 "也许该问问外地人。"
+
+ # 选项：询问宫廷
+ yongle_research_visit_court:0 "去问问宫里的人。"
+
+ # 选项：写信给外地
+ yongle_research_write_abroad:0 "写信问问外地的人。"
+
+ # 搁置选项沿用：yongle_research_abandon（见阶段09）
+
+ # ==================================================================
+ # 11｜选人：三个人与返回（yongle_research.0021 / .0022）
+ # ==================================================================
+
+ # 事件标题与正文
+ yongle_research_choose_title:0 "永乐大典 · 援手"
+ yongle_research_choose_desc:0 "书吏将打听到的名字列在纸上。"
+
+ # 选项一：第一位人选
+ yongle_research_choose_1:0 "请[yongle_candidate_1.GetTitledFirstName]来帮助我。"
+
+ # 选项二：第二位人选
+ yongle_research_choose_2:0 "听说[yongle_candidate_2.GetTitledFirstName]博文多识。"
+
+ # 选项三：第三位人选
+ yongle_research_choose_3:0 "只能找[yongle_candidate_3.GetTitledFirstName]了。"
+
+ # 选项四：返回寻访菜单
+ yongle_research_back:0 "返回"
+
+ # ==================================================================
+ # 12｜首次联系宫廷人选（yongle_research.0001）
+ # ==================================================================
+
+ # 事件标题与正文；第二次经费商谈也沿用此标题
+ yongle_research_court_title:0 "永乐大典 · 知音"
+ yongle_research_court_desc:0 "我把[yongle_scholar.GetTitledFirstName]叫来，此人端详片刻，点了点头。\n\n“[yongle_food.GetName]的来历，我倒知道一些，愿意为君分忧。”"
+
+ # 选项：第一次付20金币；付款后再判断挑战
+ yongle_research_pay:0 "好好干。"
+
+ # 取消选项沿用：yongle_research_cancel（见阶段07）
+
+ # ==================================================================
+ # 13｜首次联系外地人选（yongle_research.0002）
+ # ==================================================================
+
+ # 普通人物事件；正文描述写信
+ yongle_research_letter_opening:0 "[yongle_scholar.GetTitledFirstName]呈上"
+ yongle_research_letter_desc:0 "写去的信有了回音。[yongle_scholar.GetTitledFirstName]在回信中说：\n\n“信中所问的[yongle_food.GetName]，我曾见过，也略知其故实。”"
+
+ # 选项沿用：yongle_research_pay / yongle_research_cancel（见阶段12 / 07）
+
+ # ==================================================================
+ # 14｜帮助者第一次失败（yongle_research.0032）
+ # ==================================================================
+
+ # 事件标题与正文
+ yongle_helper_failure_title:0 "永乐大典 · 支吾"
+ yongle_helper_failure_desc:0 "[yongle_scholar.GetTitledFirstName]传来消息，他言辞闪烁，对编撰之事顾左右而言他。"
+
+ # 选项一：要求解释；两天后进入第二次经费商谈，不立即付款
+ yongle_helper_retry:0 "有话直说。"
+
+ # 选项二：换人
+ yongle_helper_replace:0 "他显然不适合这个任务。"
+
+ # ==================================================================
+ # 15｜商谈：第二次追加经费（yongle_research.0004）
+ # ==================================================================
+
+ # 标题沿用 yongle_research_court_title；以下为本事件正文
+ yongle_helper_retry_desc:0 "果然，[yongle_scholar.GetTitledFirstName]确实遇到了一些问题，但他表示只需要再多一点经费和时间，一定可以完成你的任务。"
+
+ # 选项一：独立的第二次付款回复，先付20金币再挑战
+ yongle_helper_second_payment:0 "再给你一次机会。"
+
+ # 选项二沿用：yongle_research_cancel（见阶段07）
+
+ # ==================================================================
+ # 16｜同一帮助者第二次失败（yongle_research.0033）
+ # ==================================================================
+
+ # 独立的事件标题与正文
+ yongle_helper_second_failure_title:0 "永乐大典 · 万难"
+ yongle_helper_second_failure_desc:0 "[yongle_scholar.GetTitledFirstName]又呈来一份书信，前半篇说考据艰难，后半篇说经费不足。至于进展，闭口不谈。"
+
+ # 选项一：继续用此人，基准压力+30；两天后进入最后一次商谈
+ yongle_helper_keep_last:0 "最后一次，把话说清楚。"
+
+ # 选项二：换人，基准压力+10；压力均受原版修正影响
+ yongle_helper_replace_second:0 "够了，换个人来。"
+
+ # ==================================================================
+ # 17｜商谈：第三次、最后一次追加经费（yongle_research.0005）
+ # ==================================================================
+
+ # 事件标题与正文
+ yongle_helper_last_request_title:0 "永乐大典 · 再三"
+ yongle_helper_last_request_desc:0 "[yongle_scholar.GetTitledFirstName]已经很久没有动静，直到今天，他终于呈上了一封书信。但让人失望的是，他近乎恳求的言辞下，只有原地踏步的工作和对经费缺乏的诉苦。\n\n也许这确实是一份及其困难的工作，又或许...”"
+
+ # 选项一：独立的最后付款回复，先付20金币再挑战
+ yongle_helper_last_payment:0 "再拨一份经费，同时告诉他地牢里的伙食其实挺不错的。"
+
+ # 选项二沿用：yongle_helper_replace_second（见阶段16，换人压力+10）
+
+ # ==================================================================
+ # 18｜同一帮助者第三次失败：终止编录（yongle_research.0034）
+ # ==================================================================
+
+ # 事件标题与正文
+ yongle_helper_final_failure_title:0 "永乐大典 · 识人不明"
+ yongle_helper_final_failure_desc:0 "今天已经是最后的期限，除了又一封信以外，[yongle_scholar.GetTitledFirstName]仍然没能拿出任何结果。此刻，信中的陈词滥调仿佛在嘲笑着我的识人不明，而帐簿上的支出更是刺痛着我的神经。"
+
+ # 唯一选项：结束编录、休整一个月，保留原物
+ yongle_helper_wretch:0 "这个废物。"
+
+ # 惩罚名称：玩家对该人好感-50，并提供抓捕理由
+ yongle_failed_compilation_opinion:0 "骗取经费"
+
+ # ==================================================================
+ # 19｜帮助者考订成功：任一次通过均进入此处（yongle_research.0031）
+ # ==================================================================
+
+ # 事件标题与正文
+ yongle_helper_success_title:0 "永乐大典 · 考订"
+ yongle_helper_success_desc:0 "[yongle_scholar.GetTitledFirstName]传来消息，宝物来历已有了眉目，可以着手编撰了。"
+
+ # 开始编撰沿用 yongle_compile_begin（见阶段08），不再付费
+
+ # 帮助者开始编撰时的修正预览；修正给帮助者
+ yongle_helper_burden_tt:0 "[yongle_scholar.GetTitledFirstName]获得[GetModifier('yongle_scholarly_exhaustion').GetNameWithTooltip|L]。"
+
+ # 取消沿用 yongle_research_cancel（见阶段07）
+
+ # ==================================================================
+ # 19A｜开始编撰的右侧消息；头像为实际编撰者
+ # ==================================================================
+
+ # 手动与自动共用的开工通知；不是弹窗事件
+ yongle_compile_started_title:0 "永乐大典 · 开始编撰"
+ yongle_compile_started_desc:0 "[yongle_compiler.GetTitledFirstName]着手编撰新的篇章。"
+
+ # ==================================================================
+ # 20｜编撰完稿（yongle_research.0041）
+ # ==================================================================
+
+ # 事件标题与正文
+ yongle_compile_done_title:0 "永乐大典 · 编撰"
+ yongle_compile_done_desc:0 "最后一页已经誊清，书吏将新篇装订入册。案头的旧稿堆了厚厚一摞，总算可以收起来了。"
+
+ # 选项：收下成果；完稿时已收录，不再添加修正
+ yongle_research_done:0 "算是写成了。"
+
+ # 完稿选项的修正移除预览；实际完稿时已移除
+ yongle_compiler_burden_tt:0 "[yongle_compiler.GetTitledFirstName]失去[GetModifier('yongle_scholarly_exhaustion').GetNameWithTooltip|L]。"
+
+ # 入典通知
+ yongle_fed_title:0 "永乐大典 · 入典"
+ yongle_fed_desc:0 "新篇已入《永乐大典》。"
+
+ # 编撰者负面修正的名称与说明
+ yongle_scholarly_exhaustion:0 "编书劳神"
+ yongle_scholarly_exhaustion_desc:0 "伏案考订，难免疏于政务。"
+
+ # ==================================================================
+ # 21｜编录中断（yongle_research.0013）
+ # ==================================================================
+
+ # 宝物、人手或资格发生变化
+ yongle_research_interrupted_title:0 "永乐大典 · 中断"
+ yongle_research_interrupted_desc:0 "书吏来报，编录所需的宝物或人手已有变动，当前工作只得停下。"
+
+ # 关闭选项沿用：yongle_close（见阶段02）
+
+ # ==================================================================
+ # 22｜寻访完毕仍无人可解（yongle_research.0003）
+ # ==================================================================
+
+ # 事件标题与正文开头
+ yongle_research_fail_title:0 "永乐大典 · 空前"
+ yongle_research_fail_intro:0 "宫里无人说得清[yongle_food.GetName]的来历，派出去打听的人也空手而归。\n\n"
+
+ # 条件正文：家族 / 宗族 / 宗教
+ yongle_hint_house:0 "或许该找一位[yongle_required_house.GetName]家的人问问。\n\n"
+ yongle_hint_dynasty:0 "[yongle_required_dynasty.GetName]宗族的人，兴许知道。\n\n"
+ yongle_hint_religion:0 "得向熟悉[yongle_required_religion.GetName]传统的信徒打听。\n\n"
+
+ # 条件正文：原版特殊宝物
+ yongle_hint_papal:0 "该请一位天主教徒来看看。\n\n"
+ yongle_hint_reichskrone:0 "得找中部日耳曼或拜占庭传承、能识得基督教圣物的人。\n\n"
+ yongle_hint_byzantine:0 "或许拜占庭传承的人知道它的来历。\n\n"
+ yongle_hint_iranian:0 "或许伊朗传承的人知道它的来历。\n\n"
+
+ # 正文结尾
+ yongle_research_fail_footer:0 ""
+
+ # 选项一：查看原物条件；选项二：留待日后
+ yongle_research_requirements:0 "原物生效要求"
+ yongle_research_find_someone:0 "留待日后。"
+
+ # ==================================================================
+ # 23｜决议状态：日期与可用条件（不属于事件正文）
+ # ==================================================================
+
+ # 预计完稿 / 下一步消息 / 休整结束日期
+ yongle_compile_date_tt:0 "正在编撰，预计于#V [GetCurrentDateWithDiff( GetVarTimeRemaining( GetPlayer.MakeScope, 'yongle_compile_due') )]#!完稿"
+ yongle_research_date_tt:0 "预计可继续：#V [GetCurrentDateWithDiff( GetVarTimeRemaining( GetPlayer.MakeScope, 'yongle_research_due') )]#!"
+ yongle_cooldown_date_tt:0 "可于#V [GetCurrentDateWithDiff( GetVarTimeRemaining( GetPlayer.MakeScope, 'yongle_cooldown_due') )]#!再次收录"
+
+ # 没有日期时的状态文字；none有意留空
+ yongle_availability_none:0 ""
+ yongle_availability_pending:0 "等候下一步消息。"
+ yongle_availability_legacy:0 "原有休整尚未结束。"
+
+ # 可用条件提示
+ yongle_not_busy_tt:0 "没有正在编录的宝物"
+ yongle_not_cooling_tt:0 "可以继续编录宝物"

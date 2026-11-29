@@ -1,0 +1,10 @@
+﻿yongle_prison_days_remaining = {
+    value = var:yongle_prison_deadline
+    subtract = current_date
+    min = 1
+    floor = yes
+}
+yongle_prison_count = {
+    value = 0
+    every_prisoner = { limit = { yongle_prison_eligible_trigger = yes } add = 1 }
+}

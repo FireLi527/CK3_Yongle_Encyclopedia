@@ -1,0 +1,1 @@
+﻿death_yongle_knight_return = { public_knowledge = yes icon = "death_natural.dds" }

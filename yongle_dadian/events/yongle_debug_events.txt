@@ -1,0 +1,33 @@
+﻿namespace = yongle_debug
+yongle_debug.0001 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    title = yongle_debug_erase_title
+    desc = yongle_debug_erase_desc
+    theme = stewardship
+    left_portrait = root
+    option = {
+        name = yongle_debug_erase_confirm
+        # Scope may remain in a pending event after an ownership change.
+        trigger = {
+            exists = scope:yongle_debug_target
+            any_character_artifact = { this = scope:yongle_debug_target is_equipped = no }
+        }
+        show_as_unavailable = { always = yes }
+        if = {
+            limit = {
+                exists = scope:yongle_debug_target
+                any_character_artifact = { this = scope:yongle_debug_target is_equipped = no }
+            }
+            if = {
+                limit = { scope:yongle_debug_target = { has_variable = yongle_is_encyclopedia } }
+                remove_variable = yongle_display_book
+            }
+            # Native effect; does not call the vanilla/modded dismantling helper.
+            destroy_owned_artifact = scope:yongle_debug_target
+            custom_tooltip = yongle_debug_erased_tt
+        }
+    }
+    option = { name = yongle_debug_erase_cancel }
+}

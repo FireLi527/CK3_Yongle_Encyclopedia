@@ -1,0 +1,314 @@
+﻿l_english:
+
+ # 此文件由构建生成。维护入口见源码目录 texts/README.md。
+ # 每个键只定义一次。共用按钮在使用处标明。
+
+ # ==================================================================
+ # 05｜决议：选择要收录的宝物
+ # ==================================================================
+
+ # 决议入口
+ yongle_feed_decision:0 "Record an Artifact in the Yongle Encyclopedia"
+ yongle_feed_decision_desc:0 "Choose an unequipped artifact that is not on display. Research it, then compile its entry yourself or seek help. Once the entry is complete, the original is dismantled and its eligible attributes and record are preserved in the Encyclopedia.\n\nThe artifact's rarity and the compiler's Learning determine how long compilation takes. Each commissioned research attempt costs 20 gold.\n\n[GetPlayer.Custom('yongle_availability')]"
+ yongle_feed_decision_tooltip:0 "Choose an artifact to record permanently\n\n[GetPlayer.Custom('yongle_availability')]"
+
+ # 确认按钮与受理提示
+ yongle_feed_decision_confirm:0 "Begin the entry"
+ yongle_request_desc:0 "Begin researching the selected artifact, then choose to compile its entry yourself or seek assistance. The original will eventually be dismantled and its attributes recorded."
+
+ # 没有可选宝物时的引擎提示
+ yongle_feed_decision_no_item_selected:0 "No eligible artifacts."
+
+ # ==================================================================
+ # 06｜摧毁宝物互动：普通拆毁 / 收录
+ # ==================================================================
+
+ # 处理方式标题
+ yongle_destroy_heading:0 "Choose how to dispose of this artifact"
+
+ # 选项：普通拆毁
+ yongle_normal_destroy:0 "Destroy"
+ yongle_normal_destroy_desc:0 "Break it apart."
+
+ # 选项：收入大典
+ yongle_feed_selected:0 "Request Interpretation and Recording"
+ yongle_feed_selected_desc:0 "Let nothing go to waste. Record it in the Yongle Encyclopedia."
+
+ # ==================================================================
+ # 07｜开卷：选择亲自考订或找人（yongle_research.0010）
+ # ==================================================================
+
+ # 事件标题与正文
+ yongle_research_start_title:0 "Yongle Encyclopedia: A New Entry"
+ yongle_research_start_desc:0 "[yongle_food.GetName] lies on my desk. The scribes have prepared their paper, pens and tools.\n\nShould I research it myself, or find someone who knows its worth?"
+
+ # 选项：亲自考订；等待提示
+ yongle_research_self:0 "I will try it myself."
+ yongle_research_week_tt:0 "The study concludes in seven days."
+
+ # 亲自开始考订的右侧通知；标题沿用阶段05A，头像为玩家本人
+ yongle_self_started_desc:0 "[ROOT.Char.GetTitledFirstName] has started researching the artifact."
+
+ # 选项：寻找帮助者；自行失败时也使用此选项
+ yongle_research_seek_help:0 "Find someone who knows."
+
+ # 选项：改日再议；首次联系、第二次经费商谈及成功后共用
+ yongle_research_cancel:0 "Set it aside and keep the artifact."
+
+ # 学识挑战结果提示：玩家与帮助者共用
+ yongle_research_success_chance:0 "Successful research"
+ yongle_research_failure_chance:0 "Inconclusive research"
+
+ # ==================================================================
+ # 08｜亲自考订成功（yongle_research.0011）
+ # ==================================================================
+
+ # 事件标题与正文
+ yongle_research_success_title:0 "Yongle Encyclopedia: Research"
+ yongle_research_success_desc:0 "The difficult points have been resolved. I can finally begin writing."
+
+ # 选项：开始编撰；帮助者考订成功也使用此按钮
+ yongle_compile_begin:0 "Begin compilation."
+
+ # 亲自编撰选项的修正预览；点击后立即获得
+ yongle_self_burden_tt:0 "Gain [GetModifier('yongle_scholarly_exhaustion').GetNameWithTooltip|L]."
+
+ # ==================================================================
+ # 09｜亲自考订失败（yongle_research.0012）
+ # ==================================================================
+
+ # 事件标题与正文
+ yongle_research_failure_title:0 "Yongle Encyclopedia: At a Loss"
+ yongle_research_failure_desc:0 "Seven days have passed, and my desk is covered in crossed-out drafts. Each new reference contradicts the last, while the reports I have gathered prove to be mere rumors."
+
+ # 选项一沿用：yongle_research_seek_help（见阶段07）
+
+ # 选项二：搁置；寻访菜单也使用此按钮
+ yongle_research_abandon:0 "Set it aside."
+ yongle_month_cooldown_tt:0 "Set compilation aside for now."
+
+ # ==================================================================
+ # 10｜寻访：宫廷 / 外地（yongle_research.0020）
+ # ==================================================================
+
+ # 事件标题与按人选情况显示的正文
+ yongle_research_help_title:0 "Yongle Encyclopedia: Seeking Answers"
+ yongle_research_local_rumour:0 "Someone at court may have seen this before.\n\n"
+ yongle_research_remote_rumour:0 "Perhaps I should ask farther afield."
+
+ # 选项：询问宫廷
+ yongle_research_visit_court:0 "Ask at court."
+
+ # 选项：写信给外地
+ yongle_research_write_abroad:0 "Write to someone elsewhere."
+
+ # 搁置选项沿用：yongle_research_abandon（见阶段09）
+
+ # ==================================================================
+ # 11｜选人：三个人与返回（yongle_research.0021 / .0022）
+ # ==================================================================
+
+ # 事件标题与正文
+ yongle_research_choose_title:0 "Yongle Encyclopedia: A Helping Hand"
+ yongle_research_choose_desc:0 "The clerk presents a list of names."
+
+ # 选项一：第一位人选
+ yongle_research_choose_1:0 "Ask [yongle_candidate_1.GetTitledFirstName] to help me."
+
+ # 选项二：第二位人选
+ yongle_research_choose_2:0 "I hear [yongle_candidate_2.GetTitledFirstName] is widely learned."
+
+ # 选项三：第三位人选
+ yongle_research_choose_3:0 "[yongle_candidate_3.GetTitledFirstName] will have to do."
+
+ # 选项四：返回寻访菜单
+ yongle_research_back:0 "Back"
+
+ # ==================================================================
+ # 12｜首次联系宫廷人选（yongle_research.0001）
+ # ==================================================================
+
+ # 事件标题与正文；第二次经费商谈也沿用此标题
+ yongle_research_court_title:0 "Yongle Encyclopedia: A Kindred Mind"
+ yongle_research_court_desc:0 "I summon [yongle_scholar.GetTitledFirstName]. After a brief examination, they nod.\n\n“I know something of [yongle_food.GetName]'s origins, and would gladly assist you.”"
+
+ # 选项：第一次付20金币；付款后再判断挑战
+ yongle_research_pay:0 "Do your best."
+
+ # 取消选项沿用：yongle_research_cancel（见阶段07）
+
+ # ==================================================================
+ # 13｜首次联系外地人选（yongle_research.0002）
+ # ==================================================================
+
+ # 普通人物事件；正文描述写信
+ yongle_research_letter_opening:0 "A letter from [yongle_scholar.GetTitledFirstName]"
+ yongle_research_letter_desc:0 "My letter has received a reply. [yongle_scholar.GetTitledFirstName] writes:\n\n“I have seen [yongle_food.GetName] before, and know something of its history.”"
+
+ # 选项沿用：yongle_research_pay / yongle_research_cancel（见阶段12 / 07）
+
+ # ==================================================================
+ # 14｜帮助者第一次失败（yongle_research.0032）
+ # ==================================================================
+
+ # 事件标题与正文
+ yongle_helper_failure_title:0 "Yongle Encyclopedia: Evasions"
+ yongle_helper_failure_desc:0 "[yongle_scholar.GetTitledFirstName] has sent word, but their account is evasive. Whenever the compilation is mentioned, they turn to other matters."
+
+ # 选项一：要求解释；两天后进入第二次经费商谈，不立即付款
+ yongle_helper_retry:0 "Speak plainly."
+
+ # 选项二：换人
+ yongle_helper_replace:0 "They are clearly unsuited to this task."
+
+ # ==================================================================
+ # 15｜商谈：第二次追加经费（yongle_research.0004）
+ # ==================================================================
+
+ # 标题沿用 yongle_research_court_title；以下为本事件正文
+ yongle_helper_retry_desc:0 "As I suspected, [yongle_scholar.GetTitledFirstName] has run into difficulties. They insist that with a little more time and funding, they can complete the work."
+
+ # 选项一：独立的第二次付款回复，先付20金币再挑战
+ yongle_helper_second_payment:0 "I will give you another chance."
+
+ # 选项二沿用：yongle_research_cancel（见阶段07）
+
+ # ==================================================================
+ # 16｜同一帮助者第二次失败（yongle_research.0033）
+ # ==================================================================
+
+ # 独立的事件标题与正文
+ yongle_helper_second_failure_title:0 "Yongle Encyclopedia: Mounting Difficulties"
+ yongle_helper_second_failure_desc:0 "[yongle_scholar.GetTitledFirstName] sends another letter. The first half describes the difficulties of research; the second complains of insufficient funds. There is no mention of progress."
+
+ # 选项一：继续用此人，基准压力+30；两天后进入最后一次商谈
+ yongle_helper_keep_last:0 "One last chance. Speak plainly."
+
+ # 选项二：换人，基准压力+10；压力均受原版修正影响
+ yongle_helper_replace_second:0 "Enough. Find someone else."
+
+ # ==================================================================
+ # 17｜商谈：第三次、最后一次追加经费（yongle_research.0005）
+ # ==================================================================
+
+ # 事件标题与正文
+ yongle_helper_last_request_title:0 "Yongle Encyclopedia: Yet Another Appeal"
+ yongle_helper_last_request_desc:0 "For a long time, [yongle_scholar.GetTitledFirstName] has sent no word. Today, a letter finally arrives. Yet beneath its pleading tone lie the same stalled work and complaints of inadequate funds.\n\nPerhaps the task truly is this difficult. Or perhaps..."
+
+ # 选项一：独立的最后付款回复，先付20金币再挑战
+ yongle_helper_last_payment:0 "Send more funds, and remind them that the dungeon serves a decent meal."
+
+ # 选项二沿用：yongle_helper_replace_second（见阶段16，换人压力+10）
+
+ # ==================================================================
+ # 18｜同一帮助者第三次失败：终止编录（yongle_research.0034）
+ # ==================================================================
+
+ # 事件标题与正文
+ yongle_helper_final_failure_title:0 "Yongle Encyclopedia: A Poor Judge of Character"
+ yongle_helper_final_failure_desc:0 "The final deadline has arrived. Beyond yet another letter, [yongle_scholar.GetTitledFirstName] has produced nothing. The familiar excuses now seem to mock my judgment, while the expenses in the ledger only deepen my anger."
+
+ # 唯一选项：结束编录、休整一个月，保留原物
+ yongle_helper_wretch:0 "This useless fool."
+
+ # 惩罚名称：玩家对该人好感-50，并提供抓捕理由
+ yongle_failed_compilation_opinion:0 "Misappropriated Research Funds"
+
+ # ==================================================================
+ # 19｜帮助者考订成功：任一次通过均进入此处（yongle_research.0031）
+ # ==================================================================
+
+ # 事件标题与正文
+ yongle_helper_success_title:0 "Yongle Encyclopedia: Research"
+ yongle_helper_success_desc:0 "[yongle_scholar.GetTitledFirstName] reports progress in tracing the artifact's origins. Compilation can now begin."
+
+ # 开始编撰沿用 yongle_compile_begin（见阶段08），不再付费
+
+ # 帮助者开始编撰时的修正预览；修正给帮助者
+ yongle_helper_burden_tt:0 "[yongle_scholar.GetTitledFirstName] gains [GetModifier('yongle_scholarly_exhaustion').GetNameWithTooltip|L]."
+
+ # 取消沿用 yongle_research_cancel（见阶段07）
+
+ # ==================================================================
+ # 19A｜开始编撰的右侧消息；头像为实际编撰者
+ # ==================================================================
+
+ # 手动与自动共用的开工通知；不是弹窗事件
+ yongle_compile_started_title:0 "Compilation Started"
+ yongle_compile_started_desc:0 "[yongle_compiler.GetTitledFirstName] has begun compiling a new entry."
+
+ # ==================================================================
+ # 20｜编撰完稿（yongle_research.0041）
+ # ==================================================================
+
+ # 事件标题与正文
+ yongle_compile_done_title:0 "Yongle Encyclopedia: Compilation"
+ yongle_compile_done_desc:0 "The final page has been copied, and the clerks bind the new entry into the volume."
+
+ # 选项：收下成果；完稿时已收录，不再添加修正
+ yongle_research_done:0 "At last, it is written."
+
+ # 完稿选项的修正移除预览；实际完稿时已移除
+ yongle_compiler_burden_tt:0 "[yongle_compiler.GetTitledFirstName] loses [GetModifier('yongle_scholarly_exhaustion').GetNameWithTooltip|L]."
+
+ # 入典通知
+ yongle_fed_title:0 "Yongle Encyclopedia: Recorded"
+ yongle_fed_desc:0 "The artifact is gone; its modifiers are recorded permanently. Display the encyclopedia in a royal court book slot to benefit."
+
+ # 编撰者负面修正的名称与说明
+ yongle_scholarly_exhaustion:0 "Weary from Compilation"
+ yongle_scholarly_exhaustion_desc:0 "Long hours at the desk have distracted me from government."
+
+ # ==================================================================
+ # 21｜编录中断（yongle_research.0013）
+ # ==================================================================
+
+ # 宝物、人手或资格发生变化
+ yongle_research_interrupted_title:0 "Yongle Encyclopedia: Interrupted"
+ yongle_research_interrupted_desc:0 "The clerks report that the artifact or the people needed for the work are no longer available. The current compilation must stop."
+
+ # 关闭选项沿用：yongle_close（见阶段02）
+
+ # ==================================================================
+ # 22｜寻访完毕仍无人可解（yongle_research.0003）
+ # ==================================================================
+
+ # 事件标题与正文开头
+ yongle_research_fail_title:0 "Yongle Encyclopedia: Uncharted Knowledge"
+ yongle_research_fail_intro:0 "No one at court understands [yongle_food.GetName], and inquiries throughout my vassal realm found no qualified interpreter.\n\n"
+
+ # 条件正文：家族 / 宗族 / 宗教
+ yongle_hint_house:0 "Find an adult member of House [yongle_required_house.GetName]. Land is not required.\n\n"
+ yongle_hint_dynasty:0 "Find an adult member of the [yongle_required_dynasty.GetName] dynasty. Land is not required.\n\n"
+ yongle_hint_religion:0 "Find an adult follower familiar with [yongle_required_religion.GetName] who meets this artifact's full-benefit requirements.\n\n"
+
+ # 条件正文：原版特殊宝物
+ yongle_hint_papal:0 "An adult Catholic can interpret the Papal tiara without holding the Papacy or any land.\n\n"
+ yongle_hint_reichskrone:0 "Find an adult of Central Germanic or Byzantine heritage with access to Christian artifacts. Imperial rulership is not required.\n\n"
+ yongle_hint_byzantine:0 "Find an adult of Byzantine heritage, or someone who already meets this crown's full-benefit requirements.\n\n"
+ yongle_hint_iranian:0 "Find an adult of Iranian heritage. Land is not required.\n\n"
+
+ # 正文结尾
+ yongle_research_fail_footer:0 "Interpreters must be adults, free and capable, in your court or vassal realm. Hover the artifact name or the original-requirements option for details. Other religious, language and special requirements follow the original artifact.\n\nNo gold was paid and the artifact remains intact."
+
+ # 选项一：查看原物条件；选项二：留待日后
+ yongle_research_requirements:0 "Original Artifact Requirements"
+ yongle_research_find_someone:0 "Find a suitable person first."
+
+ # ==================================================================
+ # 23｜决议状态：日期与可用条件（不属于事件正文）
+ # ==================================================================
+
+ # 预计完稿 / 下一步消息 / 休整结束日期
+ yongle_compile_date_tt:0 "Compilation is expected to finish on #V [GetCurrentDateWithDiff( GetVarTimeRemaining( GetPlayer.MakeScope, 'yongle_compile_due') )]#!"
+ yongle_research_date_tt:0 "Next update: #V [GetCurrentDateWithDiff( GetVarTimeRemaining( GetPlayer.MakeScope, 'yongle_research_due') )]#!"
+ yongle_cooldown_date_tt:0 "Available again on #V [GetCurrentDateWithDiff( GetVarTimeRemaining( GetPlayer.MakeScope, 'yongle_cooldown_due') )]#!"
+
+ # 没有日期时的状态文字；none有意留空
+ yongle_availability_none:0 ""
+ yongle_availability_pending:0 "Awaiting the next update."
+ yongle_availability_legacy:0 "The existing rest period has not ended."
+
+ # 可用条件提示
+ yongle_not_busy_tt:0 "No artifact is being recorded"
+ yongle_not_cooling_tt:0 "Ready to record another artifact"

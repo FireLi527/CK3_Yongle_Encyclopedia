@@ -1,0 +1,1 @@
+﻿death_yongle_painting = { public_knowledge = yes icon = "death_natural.dds" }

@@ -1,0 +1,1379 @@
+﻿namespace = yongle_prison
+
+yongle_prison.0100 = {
+    scope = artifact
+    hidden = yes
+    trigger = {
+        has_variable = yongle_prison_enabled
+        has_variable = yongle_prison_deadline
+        var:yongle_prison_deadline <= current_date
+        exists = scope:yongle_prison_ticket
+        var:yongle_prison_generation = scope:yongle_prison_ticket
+    }
+    immediate = {
+        save_scope_as = yongle_world_book
+        if = {
+            limit = { exists = artifact_owner artifact_owner = { is_alive = yes is_ai = no NOT = { yongle_is_archive_keeper_trigger = yes } } }
+            artifact_owner = { trigger_event = yongle_prison.0101 }
+        }
+        else = { yongle_prison_stop_effect = yes }
+    }
+}
+yongle_prison.0101 = {
+    type = character_event
+    hidden = yes
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+
+        yongle_prison_owner_valid_trigger = yes
+        exists = scope:yongle_world_book
+        exists = scope:yongle_prison_ticket
+        any_character_artifact = { this = scope:yongle_world_book has_variable = yongle_is_encyclopedia has_variable = yongle_prison_enabled has_variable = yongle_prison_deadline var:yongle_prison_deadline <= current_date var:yongle_prison_generation = scope:yongle_prison_ticket }
+    }
+    immediate = {
+        if = {
+            limit = { scope:yongle_world_book = { var:yongle_prison_mode = 2 } }
+            # Discovering a new person announces a fresh two-week wait.
+            yongle_prison_prepare_next_effect = yes
+        }
+        else = {
+            # Invalidate before death on-actions; processing schedules the next.
+            scope:yongle_world_book = { change_variable = { name = yongle_prison_generation add = 1 } }
+            yongle_prison_process_one_effect = yes
+        }
+    }
+}
+yongle_prison.0001 = {
+    type = character_event
+    title = yongle_prison_title
+    desc = yongle_prison_desc
+    theme = learning
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+ yongle_prison_owner_valid_trigger = yes }
+    immediate = {
+        yongle_find_or_create_effect = yes
+        scope:yongle_current = { save_scope_as = yongle_world_book }
+    }
+    option = {
+        name = yongle_prison_priorities_open
+        hidden_effect = { trigger_event = yongle_prison.0002 }
+    }
+    option = {
+        name = yongle_prison_notices
+        trigger = { yongle_prison_settings_book_valid_trigger = yes }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes }
+                scope:yongle_world_book = {
+                    if = {
+                        limit = { has_variable = yongle_prison_notices_muted }
+                        remove_variable = yongle_prison_notices_muted
+                    }
+                    else = { set_variable = { name = yongle_prison_notices_muted value = yes } }
+                }
+            }
+            trigger_event = yongle_prison.0001
+        }
+    }
+    option = {
+        name = yongle_prison_start
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { NOT = { has_variable = yongle_prison_enabled } } }
+        custom_tooltip = yongle_prison_start_warning
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { NOT = { has_variable = yongle_prison_enabled } } }
+                scope:yongle_world_book = { set_variable = { name = yongle_prison_enabled value = yes } }
+                yongle_prison_prepare_next_effect = yes
+            }
+            trigger_event = yongle_prison.0001
+        }
+    }
+    option = {
+        name = yongle_prison_stop
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { has_variable = yongle_prison_enabled } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { has_variable = yongle_prison_enabled } }
+                scope:yongle_world_book = { yongle_prison_stop_effect = yes }
+                if = {
+                    limit = { yongle_prison_notices_allowed_trigger = yes }
+                    send_interface_message = { type = yongle_notice_message title = yongle_prison_stopped_title desc = yongle_prison_stopped_desc right_icon = scope:yongle_world_book }
+                }
+            }
+            trigger_event = yongle_prison.0001
+        }
+    }
+    option = { name = yongle_prison_back_auto hidden_effect = { trigger_event = yongle_auto.0001 } }
+    option = { name = yongle_close }
+}
+yongle_prison.0002 = {
+    type = character_event
+    title = yongle_prison_priorities_open
+    desc = yongle_prison_desc
+    theme = learning
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+ yongle_prison_owner_valid_trigger = yes }
+    immediate = {
+        yongle_find_or_create_effect = yes
+        scope:yongle_current = { save_scope_as = yongle_world_book }
+    }
+    option = { name = yongle_prison_slot_1 hidden_effect = { trigger_event = yongle_prison.0011 } }
+    option = { name = yongle_prison_slot_2 hidden_effect = { trigger_event = yongle_prison.0012 } }
+    option = { name = yongle_prison_slot_3 hidden_effect = { trigger_event = yongle_prison.0013 } }
+    option = { name = yongle_prison_slot_4 hidden_effect = { trigger_event = yongle_prison.0014 } }
+    option = { name = yongle_prison_slot_5 hidden_effect = { trigger_event = yongle_prison.0015 } }
+    option = { name = yongle_world_next_page hidden_effect = { trigger_event = yongle_prison.0003 } }
+    option = { name = yongle_prison_back_people hidden_effect = { trigger_event = yongle_prison.0001 } }
+}
+yongle_prison.0003 = {
+    type = character_event
+    title = yongle_prison_priorities_open
+    desc = yongle_prison_desc
+    theme = learning
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+ yongle_prison_owner_valid_trigger = yes }
+    immediate = {
+        yongle_find_or_create_effect = yes
+        scope:yongle_current = { save_scope_as = yongle_world_book }
+    }
+    option = { name = yongle_prison_slot_6 hidden_effect = { trigger_event = yongle_prison.0016 } }
+    option = { name = yongle_prison_slot_7 hidden_effect = { trigger_event = yongle_prison.0017 } }
+    option = { name = yongle_prison_slot_8 hidden_effect = { trigger_event = yongle_prison.0018 } }
+    option = { name = yongle_world_previous_page hidden_effect = { trigger_event = yongle_prison.0002 } }
+    option = { name = yongle_prison_back_people hidden_effect = { trigger_event = yongle_prison.0001 } }
+}
+yongle_prison.0011 = {
+    type = character_event
+    title = yongle_prison_choose_1
+    desc = yongle_prison_choose_desc
+    theme = learning
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+ yongle_prison_owner_valid_trigger = yes }
+    immediate = { yongle_find_or_create_effect = yes scope:yongle_current = { save_scope_as = yongle_world_book } }
+    option = {
+        name = yongle_world_cat_wanghou
+        trigger = { yongle_prison_settings_book_valid_trigger = yes }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_2 var:yongle_prison_priority_2 = 1 } remove_variable = yongle_prison_priority_2 }
+                    if = { limit = { has_variable = yongle_prison_priority_3 var:yongle_prison_priority_3 = 1 } remove_variable = yongle_prison_priority_3 }
+                    if = { limit = { has_variable = yongle_prison_priority_4 var:yongle_prison_priority_4 = 1 } remove_variable = yongle_prison_priority_4 }
+                    if = { limit = { has_variable = yongle_prison_priority_5 var:yongle_prison_priority_5 = 1 } remove_variable = yongle_prison_priority_5 }
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 1 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 1 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 1 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_1 value = 1 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_religion
+        trigger = { yongle_prison_settings_book_valid_trigger = yes }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_2 var:yongle_prison_priority_2 = 2 } remove_variable = yongle_prison_priority_2 }
+                    if = { limit = { has_variable = yongle_prison_priority_3 var:yongle_prison_priority_3 = 2 } remove_variable = yongle_prison_priority_3 }
+                    if = { limit = { has_variable = yongle_prison_priority_4 var:yongle_prison_priority_4 = 2 } remove_variable = yongle_prison_priority_4 }
+                    if = { limit = { has_variable = yongle_prison_priority_5 var:yongle_prison_priority_5 = 2 } remove_variable = yongle_prison_priority_5 }
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 2 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 2 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 2 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_1 value = 2 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_heroes
+        trigger = { yongle_prison_settings_book_valid_trigger = yes }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_2 var:yongle_prison_priority_2 = 3 } remove_variable = yongle_prison_priority_2 }
+                    if = { limit = { has_variable = yongle_prison_priority_3 var:yongle_prison_priority_3 = 3 } remove_variable = yongle_prison_priority_3 }
+                    if = { limit = { has_variable = yongle_prison_priority_4 var:yongle_prison_priority_4 = 3 } remove_variable = yongle_prison_priority_4 }
+                    if = { limit = { has_variable = yongle_prison_priority_5 var:yongle_prison_priority_5 = 3 } remove_variable = yongle_prison_priority_5 }
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 3 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 3 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 3 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_1 value = 3 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_scholars
+        trigger = { yongle_prison_settings_book_valid_trigger = yes }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_2 var:yongle_prison_priority_2 = 4 } remove_variable = yongle_prison_priority_2 }
+                    if = { limit = { has_variable = yongle_prison_priority_3 var:yongle_prison_priority_3 = 4 } remove_variable = yongle_prison_priority_3 }
+                    if = { limit = { has_variable = yongle_prison_priority_4 var:yongle_prison_priority_4 = 4 } remove_variable = yongle_prison_priority_4 }
+                    if = { limit = { has_variable = yongle_prison_priority_5 var:yongle_prison_priority_5 = 4 } remove_variable = yongle_prison_priority_5 }
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 4 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 4 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 4 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_1 value = 4 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_wonders
+        trigger = { yongle_prison_settings_book_valid_trigger = yes }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_2 var:yongle_prison_priority_2 = 5 } remove_variable = yongle_prison_priority_2 }
+                    if = { limit = { has_variable = yongle_prison_priority_3 var:yongle_prison_priority_3 = 5 } remove_variable = yongle_prison_priority_3 }
+                    if = { limit = { has_variable = yongle_prison_priority_4 var:yongle_prison_priority_4 = 5 } remove_variable = yongle_prison_priority_4 }
+                    if = { limit = { has_variable = yongle_prison_priority_5 var:yongle_prison_priority_5 = 5 } remove_variable = yongle_prison_priority_5 }
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 5 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 5 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 5 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_1 value = 5 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_rebels
+        trigger = { yongle_prison_settings_book_valid_trigger = yes }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_2 var:yongle_prison_priority_2 = 6 } remove_variable = yongle_prison_priority_2 }
+                    if = { limit = { has_variable = yongle_prison_priority_3 var:yongle_prison_priority_3 = 6 } remove_variable = yongle_prison_priority_3 }
+                    if = { limit = { has_variable = yongle_prison_priority_4 var:yongle_prison_priority_4 = 6 } remove_variable = yongle_prison_priority_4 }
+                    if = { limit = { has_variable = yongle_prison_priority_5 var:yongle_prison_priority_5 = 6 } remove_variable = yongle_prison_priority_5 }
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 6 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 6 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 6 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_1 value = 6 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_stewards
+        trigger = { yongle_prison_settings_book_valid_trigger = yes }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_2 var:yongle_prison_priority_2 = 8 } remove_variable = yongle_prison_priority_2 }
+                    if = { limit = { has_variable = yongle_prison_priority_3 var:yongle_prison_priority_3 = 8 } remove_variable = yongle_prison_priority_3 }
+                    if = { limit = { has_variable = yongle_prison_priority_4 var:yongle_prison_priority_4 = 8 } remove_variable = yongle_prison_priority_4 }
+                    if = { limit = { has_variable = yongle_prison_priority_5 var:yongle_prison_priority_5 = 8 } remove_variable = yongle_prison_priority_5 }
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 8 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 8 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 8 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_1 value = 8 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_schemers
+        trigger = { yongle_prison_settings_book_valid_trigger = yes }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_2 var:yongle_prison_priority_2 = 9 } remove_variable = yongle_prison_priority_2 }
+                    if = { limit = { has_variable = yongle_prison_priority_3 var:yongle_prison_priority_3 = 9 } remove_variable = yongle_prison_priority_3 }
+                    if = { limit = { has_variable = yongle_prison_priority_4 var:yongle_prison_priority_4 = 9 } remove_variable = yongle_prison_priority_4 }
+                    if = { limit = { has_variable = yongle_prison_priority_5 var:yongle_prison_priority_5 = 9 } remove_variable = yongle_prison_priority_5 }
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 9 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 9 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 9 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_1 value = 9 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_prison_unset
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { has_variable = yongle_prison_priority_1 } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes }
+                scope:yongle_world_book = { remove_variable = yongle_prison_priority_1 }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = { name = yongle_prison_back hidden_effect = { trigger_event = yongle_prison.0002 } }
+}
+yongle_prison.0012 = {
+    type = character_event
+    title = yongle_prison_choose_2
+    desc = yongle_prison_choose_desc
+    theme = learning
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+ yongle_prison_owner_valid_trigger = yes }
+    immediate = { yongle_find_or_create_effect = yes scope:yongle_current = { save_scope_as = yongle_world_book } }
+    option = {
+        name = yongle_world_cat_wanghou
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 1 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 1 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_3 var:yongle_prison_priority_3 = 1 } remove_variable = yongle_prison_priority_3 }
+                    if = { limit = { has_variable = yongle_prison_priority_4 var:yongle_prison_priority_4 = 1 } remove_variable = yongle_prison_priority_4 }
+                    if = { limit = { has_variable = yongle_prison_priority_5 var:yongle_prison_priority_5 = 1 } remove_variable = yongle_prison_priority_5 }
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 1 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 1 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 1 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_2 value = 1 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_religion
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 2 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 2 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_3 var:yongle_prison_priority_3 = 2 } remove_variable = yongle_prison_priority_3 }
+                    if = { limit = { has_variable = yongle_prison_priority_4 var:yongle_prison_priority_4 = 2 } remove_variable = yongle_prison_priority_4 }
+                    if = { limit = { has_variable = yongle_prison_priority_5 var:yongle_prison_priority_5 = 2 } remove_variable = yongle_prison_priority_5 }
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 2 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 2 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 2 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_2 value = 2 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_heroes
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 3 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 3 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_3 var:yongle_prison_priority_3 = 3 } remove_variable = yongle_prison_priority_3 }
+                    if = { limit = { has_variable = yongle_prison_priority_4 var:yongle_prison_priority_4 = 3 } remove_variable = yongle_prison_priority_4 }
+                    if = { limit = { has_variable = yongle_prison_priority_5 var:yongle_prison_priority_5 = 3 } remove_variable = yongle_prison_priority_5 }
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 3 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 3 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 3 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_2 value = 3 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_scholars
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 4 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 4 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_3 var:yongle_prison_priority_3 = 4 } remove_variable = yongle_prison_priority_3 }
+                    if = { limit = { has_variable = yongle_prison_priority_4 var:yongle_prison_priority_4 = 4 } remove_variable = yongle_prison_priority_4 }
+                    if = { limit = { has_variable = yongle_prison_priority_5 var:yongle_prison_priority_5 = 4 } remove_variable = yongle_prison_priority_5 }
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 4 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 4 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 4 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_2 value = 4 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_wonders
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 5 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 5 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_3 var:yongle_prison_priority_3 = 5 } remove_variable = yongle_prison_priority_3 }
+                    if = { limit = { has_variable = yongle_prison_priority_4 var:yongle_prison_priority_4 = 5 } remove_variable = yongle_prison_priority_4 }
+                    if = { limit = { has_variable = yongle_prison_priority_5 var:yongle_prison_priority_5 = 5 } remove_variable = yongle_prison_priority_5 }
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 5 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 5 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 5 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_2 value = 5 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_rebels
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 6 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 6 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_3 var:yongle_prison_priority_3 = 6 } remove_variable = yongle_prison_priority_3 }
+                    if = { limit = { has_variable = yongle_prison_priority_4 var:yongle_prison_priority_4 = 6 } remove_variable = yongle_prison_priority_4 }
+                    if = { limit = { has_variable = yongle_prison_priority_5 var:yongle_prison_priority_5 = 6 } remove_variable = yongle_prison_priority_5 }
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 6 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 6 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 6 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_2 value = 6 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_stewards
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 8 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 8 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_3 var:yongle_prison_priority_3 = 8 } remove_variable = yongle_prison_priority_3 }
+                    if = { limit = { has_variable = yongle_prison_priority_4 var:yongle_prison_priority_4 = 8 } remove_variable = yongle_prison_priority_4 }
+                    if = { limit = { has_variable = yongle_prison_priority_5 var:yongle_prison_priority_5 = 8 } remove_variable = yongle_prison_priority_5 }
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 8 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 8 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 8 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_2 value = 8 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_schemers
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 9 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 9 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_3 var:yongle_prison_priority_3 = 9 } remove_variable = yongle_prison_priority_3 }
+                    if = { limit = { has_variable = yongle_prison_priority_4 var:yongle_prison_priority_4 = 9 } remove_variable = yongle_prison_priority_4 }
+                    if = { limit = { has_variable = yongle_prison_priority_5 var:yongle_prison_priority_5 = 9 } remove_variable = yongle_prison_priority_5 }
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 9 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 9 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 9 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_2 value = 9 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_prison_unset
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { has_variable = yongle_prison_priority_2 } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes }
+                scope:yongle_world_book = { remove_variable = yongle_prison_priority_2 }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = { name = yongle_prison_back hidden_effect = { trigger_event = yongle_prison.0002 } }
+}
+yongle_prison.0013 = {
+    type = character_event
+    title = yongle_prison_choose_3
+    desc = yongle_prison_choose_desc
+    theme = learning
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+ yongle_prison_owner_valid_trigger = yes }
+    immediate = { yongle_find_or_create_effect = yes scope:yongle_current = { save_scope_as = yongle_world_book } }
+    option = {
+        name = yongle_world_cat_wanghou
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 1 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 1 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_4 var:yongle_prison_priority_4 = 1 } remove_variable = yongle_prison_priority_4 }
+                    if = { limit = { has_variable = yongle_prison_priority_5 var:yongle_prison_priority_5 = 1 } remove_variable = yongle_prison_priority_5 }
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 1 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 1 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 1 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_3 value = 1 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_religion
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 2 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 2 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_4 var:yongle_prison_priority_4 = 2 } remove_variable = yongle_prison_priority_4 }
+                    if = { limit = { has_variable = yongle_prison_priority_5 var:yongle_prison_priority_5 = 2 } remove_variable = yongle_prison_priority_5 }
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 2 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 2 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 2 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_3 value = 2 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_heroes
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 3 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 3 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_4 var:yongle_prison_priority_4 = 3 } remove_variable = yongle_prison_priority_4 }
+                    if = { limit = { has_variable = yongle_prison_priority_5 var:yongle_prison_priority_5 = 3 } remove_variable = yongle_prison_priority_5 }
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 3 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 3 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 3 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_3 value = 3 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_scholars
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 4 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 4 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_4 var:yongle_prison_priority_4 = 4 } remove_variable = yongle_prison_priority_4 }
+                    if = { limit = { has_variable = yongle_prison_priority_5 var:yongle_prison_priority_5 = 4 } remove_variable = yongle_prison_priority_5 }
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 4 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 4 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 4 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_3 value = 4 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_wonders
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 5 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 5 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_4 var:yongle_prison_priority_4 = 5 } remove_variable = yongle_prison_priority_4 }
+                    if = { limit = { has_variable = yongle_prison_priority_5 var:yongle_prison_priority_5 = 5 } remove_variable = yongle_prison_priority_5 }
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 5 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 5 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 5 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_3 value = 5 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_rebels
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 6 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 6 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_4 var:yongle_prison_priority_4 = 6 } remove_variable = yongle_prison_priority_4 }
+                    if = { limit = { has_variable = yongle_prison_priority_5 var:yongle_prison_priority_5 = 6 } remove_variable = yongle_prison_priority_5 }
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 6 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 6 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 6 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_3 value = 6 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_stewards
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 8 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 8 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_4 var:yongle_prison_priority_4 = 8 } remove_variable = yongle_prison_priority_4 }
+                    if = { limit = { has_variable = yongle_prison_priority_5 var:yongle_prison_priority_5 = 8 } remove_variable = yongle_prison_priority_5 }
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 8 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 8 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 8 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_3 value = 8 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_schemers
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 9 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 9 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_4 var:yongle_prison_priority_4 = 9 } remove_variable = yongle_prison_priority_4 }
+                    if = { limit = { has_variable = yongle_prison_priority_5 var:yongle_prison_priority_5 = 9 } remove_variable = yongle_prison_priority_5 }
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 9 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 9 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 9 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_3 value = 9 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_prison_unset
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { has_variable = yongle_prison_priority_3 } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes }
+                scope:yongle_world_book = { remove_variable = yongle_prison_priority_3 }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = { name = yongle_prison_back hidden_effect = { trigger_event = yongle_prison.0002 } }
+}
+yongle_prison.0014 = {
+    type = character_event
+    title = yongle_prison_choose_4
+    desc = yongle_prison_choose_desc
+    theme = learning
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+ yongle_prison_owner_valid_trigger = yes }
+    immediate = { yongle_find_or_create_effect = yes scope:yongle_current = { save_scope_as = yongle_world_book } }
+    option = {
+        name = yongle_world_cat_wanghou
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 1 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 1 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_5 var:yongle_prison_priority_5 = 1 } remove_variable = yongle_prison_priority_5 }
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 1 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 1 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 1 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_4 value = 1 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_religion
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 2 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 2 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_5 var:yongle_prison_priority_5 = 2 } remove_variable = yongle_prison_priority_5 }
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 2 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 2 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 2 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_4 value = 2 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_heroes
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 3 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 3 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_5 var:yongle_prison_priority_5 = 3 } remove_variable = yongle_prison_priority_5 }
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 3 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 3 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 3 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_4 value = 3 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_scholars
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 4 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 4 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_5 var:yongle_prison_priority_5 = 4 } remove_variable = yongle_prison_priority_5 }
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 4 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 4 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 4 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_4 value = 4 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_wonders
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 5 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 5 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_5 var:yongle_prison_priority_5 = 5 } remove_variable = yongle_prison_priority_5 }
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 5 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 5 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 5 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_4 value = 5 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_rebels
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 6 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 6 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_5 var:yongle_prison_priority_5 = 6 } remove_variable = yongle_prison_priority_5 }
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 6 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 6 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 6 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_4 value = 6 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_stewards
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 8 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 8 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_5 var:yongle_prison_priority_5 = 8 } remove_variable = yongle_prison_priority_5 }
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 8 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 8 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 8 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_4 value = 8 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_schemers
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 9 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 9 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_5 var:yongle_prison_priority_5 = 9 } remove_variable = yongle_prison_priority_5 }
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 9 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 9 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 9 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_4 value = 9 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_prison_unset
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { has_variable = yongle_prison_priority_4 } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes }
+                scope:yongle_world_book = { remove_variable = yongle_prison_priority_4 }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = { name = yongle_prison_back hidden_effect = { trigger_event = yongle_prison.0002 } }
+}
+yongle_prison.0015 = {
+    type = character_event
+    title = yongle_prison_choose_5
+    desc = yongle_prison_choose_desc
+    theme = learning
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+ yongle_prison_owner_valid_trigger = yes }
+    immediate = { yongle_find_or_create_effect = yes scope:yongle_current = { save_scope_as = yongle_world_book } }
+    option = {
+        name = yongle_world_cat_wanghou
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 1 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 1 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 1 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 1 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 1 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_5 value = 1 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_religion
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 2 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 2 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 2 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 2 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 2 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_5 value = 2 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_heroes
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 3 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 3 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 3 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 3 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 3 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_5 value = 3 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_scholars
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 4 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 4 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 4 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 4 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 4 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_5 value = 4 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_wonders
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 5 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 5 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 5 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 5 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 5 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_5 value = 5 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_rebels
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 6 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 6 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 6 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 6 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 6 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_5 value = 6 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_stewards
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 8 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 8 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 8 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 8 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 8 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_5 value = 8 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_world_cat_schemers
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 9 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 9 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_6 var:yongle_prison_priority_6 = 9 } remove_variable = yongle_prison_priority_6 }
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 9 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 9 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_5 value = 9 }
+                }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = {
+        name = yongle_prison_unset
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { has_variable = yongle_prison_priority_5 } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes }
+                scope:yongle_world_book = { remove_variable = yongle_prison_priority_5 }
+            }
+            trigger_event = yongle_prison.0002
+        }
+    }
+    option = { name = yongle_prison_back hidden_effect = { trigger_event = yongle_prison.0002 } }
+}
+yongle_prison.0016 = {
+    type = character_event
+    title = yongle_prison_choose_6
+    desc = yongle_prison_choose_desc
+    theme = learning
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+ yongle_prison_owner_valid_trigger = yes }
+    immediate = { yongle_find_or_create_effect = yes scope:yongle_current = { save_scope_as = yongle_world_book } }
+    option = {
+        name = yongle_world_cat_wanghou
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 1 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 1 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 1 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 1 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_6 value = 1 }
+                }
+            }
+            trigger_event = yongle_prison.0003
+        }
+    }
+    option = {
+        name = yongle_world_cat_religion
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 2 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 2 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 2 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 2 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_6 value = 2 }
+                }
+            }
+            trigger_event = yongle_prison.0003
+        }
+    }
+    option = {
+        name = yongle_world_cat_heroes
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 3 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 3 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 3 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 3 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_6 value = 3 }
+                }
+            }
+            trigger_event = yongle_prison.0003
+        }
+    }
+    option = {
+        name = yongle_world_cat_scholars
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 4 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 4 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 4 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 4 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_6 value = 4 }
+                }
+            }
+            trigger_event = yongle_prison.0003
+        }
+    }
+    option = {
+        name = yongle_world_cat_wonders
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 5 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 5 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 5 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 5 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_6 value = 5 }
+                }
+            }
+            trigger_event = yongle_prison.0003
+        }
+    }
+    option = {
+        name = yongle_world_cat_rebels
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 6 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 6 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 6 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 6 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_6 value = 6 }
+                }
+            }
+            trigger_event = yongle_prison.0003
+        }
+    }
+    option = {
+        name = yongle_world_cat_stewards
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 8 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 8 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 8 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 8 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_6 value = 8 }
+                }
+            }
+            trigger_event = yongle_prison.0003
+        }
+    }
+    option = {
+        name = yongle_world_cat_schemers
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 9 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 9 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_7 var:yongle_prison_priority_7 = 9 } remove_variable = yongle_prison_priority_7 }
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 9 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_6 value = 9 }
+                }
+            }
+            trigger_event = yongle_prison.0003
+        }
+    }
+    option = {
+        name = yongle_prison_unset
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { has_variable = yongle_prison_priority_6 } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes }
+                scope:yongle_world_book = { remove_variable = yongle_prison_priority_6 }
+            }
+            trigger_event = yongle_prison.0003
+        }
+    }
+    option = { name = yongle_prison_back hidden_effect = { trigger_event = yongle_prison.0003 } }
+}
+yongle_prison.0017 = {
+    type = character_event
+    title = yongle_prison_choose_7
+    desc = yongle_prison_choose_desc
+    theme = learning
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+ yongle_prison_owner_valid_trigger = yes }
+    immediate = { yongle_find_or_create_effect = yes scope:yongle_current = { save_scope_as = yongle_world_book } }
+    option = {
+        name = yongle_world_cat_wanghou
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_6 } NOT = { var:yongle_prison_priority_6 = 1 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_6 } NOT = { var:yongle_prison_priority_6 = 1 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 1 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_7 value = 1 }
+                }
+            }
+            trigger_event = yongle_prison.0003
+        }
+    }
+    option = {
+        name = yongle_world_cat_religion
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_6 } NOT = { var:yongle_prison_priority_6 = 2 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_6 } NOT = { var:yongle_prison_priority_6 = 2 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 2 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_7 value = 2 }
+                }
+            }
+            trigger_event = yongle_prison.0003
+        }
+    }
+    option = {
+        name = yongle_world_cat_heroes
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_6 } NOT = { var:yongle_prison_priority_6 = 3 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_6 } NOT = { var:yongle_prison_priority_6 = 3 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 3 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_7 value = 3 }
+                }
+            }
+            trigger_event = yongle_prison.0003
+        }
+    }
+    option = {
+        name = yongle_world_cat_scholars
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_6 } NOT = { var:yongle_prison_priority_6 = 4 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_6 } NOT = { var:yongle_prison_priority_6 = 4 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 4 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_7 value = 4 }
+                }
+            }
+            trigger_event = yongle_prison.0003
+        }
+    }
+    option = {
+        name = yongle_world_cat_wonders
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_6 } NOT = { var:yongle_prison_priority_6 = 5 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_6 } NOT = { var:yongle_prison_priority_6 = 5 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 5 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_7 value = 5 }
+                }
+            }
+            trigger_event = yongle_prison.0003
+        }
+    }
+    option = {
+        name = yongle_world_cat_rebels
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_6 } NOT = { var:yongle_prison_priority_6 = 6 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_6 } NOT = { var:yongle_prison_priority_6 = 6 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 6 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_7 value = 6 }
+                }
+            }
+            trigger_event = yongle_prison.0003
+        }
+    }
+    option = {
+        name = yongle_world_cat_stewards
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_6 } NOT = { var:yongle_prison_priority_6 = 8 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_6 } NOT = { var:yongle_prison_priority_6 = 8 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 8 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_7 value = 8 }
+                }
+            }
+            trigger_event = yongle_prison.0003
+        }
+    }
+    option = {
+        name = yongle_world_cat_schemers
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_6 } NOT = { var:yongle_prison_priority_6 = 9 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_6 } NOT = { var:yongle_prison_priority_6 = 9 } } } }
+                scope:yongle_world_book = {
+                    if = { limit = { has_variable = yongle_prison_priority_8 var:yongle_prison_priority_8 = 9 } remove_variable = yongle_prison_priority_8 }
+                    set_variable = { name = yongle_prison_priority_7 value = 9 }
+                }
+            }
+            trigger_event = yongle_prison.0003
+        }
+    }
+    option = {
+        name = yongle_prison_unset
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { has_variable = yongle_prison_priority_7 } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes }
+                scope:yongle_world_book = { remove_variable = yongle_prison_priority_7 }
+            }
+            trigger_event = yongle_prison.0003
+        }
+    }
+    option = { name = yongle_prison_back hidden_effect = { trigger_event = yongle_prison.0003 } }
+}
+yongle_prison.0018 = {
+    type = character_event
+    title = yongle_prison_choose_8
+    desc = yongle_prison_choose_desc
+    theme = learning
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+ yongle_prison_owner_valid_trigger = yes }
+    immediate = { yongle_find_or_create_effect = yes scope:yongle_current = { save_scope_as = yongle_world_book } }
+    option = {
+        name = yongle_world_cat_wanghou
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_6 } NOT = { var:yongle_prison_priority_6 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_7 } NOT = { var:yongle_prison_priority_7 = 1 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_6 } NOT = { var:yongle_prison_priority_6 = 1 } } trigger_if = { limit = { has_variable = yongle_prison_priority_7 } NOT = { var:yongle_prison_priority_7 = 1 } } } }
+                scope:yongle_world_book = {
+                    set_variable = { name = yongle_prison_priority_8 value = 1 }
+                }
+            }
+            trigger_event = yongle_prison.0003
+        }
+    }
+    option = {
+        name = yongle_world_cat_religion
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_6 } NOT = { var:yongle_prison_priority_6 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_7 } NOT = { var:yongle_prison_priority_7 = 2 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_6 } NOT = { var:yongle_prison_priority_6 = 2 } } trigger_if = { limit = { has_variable = yongle_prison_priority_7 } NOT = { var:yongle_prison_priority_7 = 2 } } } }
+                scope:yongle_world_book = {
+                    set_variable = { name = yongle_prison_priority_8 value = 2 }
+                }
+            }
+            trigger_event = yongle_prison.0003
+        }
+    }
+    option = {
+        name = yongle_world_cat_heroes
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_6 } NOT = { var:yongle_prison_priority_6 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_7 } NOT = { var:yongle_prison_priority_7 = 3 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_6 } NOT = { var:yongle_prison_priority_6 = 3 } } trigger_if = { limit = { has_variable = yongle_prison_priority_7 } NOT = { var:yongle_prison_priority_7 = 3 } } } }
+                scope:yongle_world_book = {
+                    set_variable = { name = yongle_prison_priority_8 value = 3 }
+                }
+            }
+            trigger_event = yongle_prison.0003
+        }
+    }
+    option = {
+        name = yongle_world_cat_scholars
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_6 } NOT = { var:yongle_prison_priority_6 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_7 } NOT = { var:yongle_prison_priority_7 = 4 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_6 } NOT = { var:yongle_prison_priority_6 = 4 } } trigger_if = { limit = { has_variable = yongle_prison_priority_7 } NOT = { var:yongle_prison_priority_7 = 4 } } } }
+                scope:yongle_world_book = {
+                    set_variable = { name = yongle_prison_priority_8 value = 4 }
+                }
+            }
+            trigger_event = yongle_prison.0003
+        }
+    }
+    option = {
+        name = yongle_world_cat_wonders
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_6 } NOT = { var:yongle_prison_priority_6 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_7 } NOT = { var:yongle_prison_priority_7 = 5 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_6 } NOT = { var:yongle_prison_priority_6 = 5 } } trigger_if = { limit = { has_variable = yongle_prison_priority_7 } NOT = { var:yongle_prison_priority_7 = 5 } } } }
+                scope:yongle_world_book = {
+                    set_variable = { name = yongle_prison_priority_8 value = 5 }
+                }
+            }
+            trigger_event = yongle_prison.0003
+        }
+    }
+    option = {
+        name = yongle_world_cat_rebels
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_6 } NOT = { var:yongle_prison_priority_6 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_7 } NOT = { var:yongle_prison_priority_7 = 6 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_6 } NOT = { var:yongle_prison_priority_6 = 6 } } trigger_if = { limit = { has_variable = yongle_prison_priority_7 } NOT = { var:yongle_prison_priority_7 = 6 } } } }
+                scope:yongle_world_book = {
+                    set_variable = { name = yongle_prison_priority_8 value = 6 }
+                }
+            }
+            trigger_event = yongle_prison.0003
+        }
+    }
+    option = {
+        name = yongle_world_cat_stewards
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_6 } NOT = { var:yongle_prison_priority_6 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_7 } NOT = { var:yongle_prison_priority_7 = 8 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_6 } NOT = { var:yongle_prison_priority_6 = 8 } } trigger_if = { limit = { has_variable = yongle_prison_priority_7 } NOT = { var:yongle_prison_priority_7 = 8 } } } }
+                scope:yongle_world_book = {
+                    set_variable = { name = yongle_prison_priority_8 value = 8 }
+                }
+            }
+            trigger_event = yongle_prison.0003
+        }
+    }
+    option = {
+        name = yongle_world_cat_schemers
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_6 } NOT = { var:yongle_prison_priority_6 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_7 } NOT = { var:yongle_prison_priority_7 = 9 } } } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { trigger_if = { limit = { has_variable = yongle_prison_priority_1 } NOT = { var:yongle_prison_priority_1 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_2 } NOT = { var:yongle_prison_priority_2 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_3 } NOT = { var:yongle_prison_priority_3 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_4 } NOT = { var:yongle_prison_priority_4 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_5 } NOT = { var:yongle_prison_priority_5 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_6 } NOT = { var:yongle_prison_priority_6 = 9 } } trigger_if = { limit = { has_variable = yongle_prison_priority_7 } NOT = { var:yongle_prison_priority_7 = 9 } } } }
+                scope:yongle_world_book = {
+                    set_variable = { name = yongle_prison_priority_8 value = 9 }
+                }
+            }
+            trigger_event = yongle_prison.0003
+        }
+    }
+    option = {
+        name = yongle_prison_unset
+        trigger = { yongle_prison_settings_book_valid_trigger = yes scope:yongle_world_book = { has_variable = yongle_prison_priority_8 } }
+        hidden_effect = {
+            if = {
+                limit = { yongle_prison_settings_book_valid_trigger = yes }
+                scope:yongle_world_book = { remove_variable = yongle_prison_priority_8 }
+            }
+            trigger_event = yongle_prison.0003
+        }
+    }
+    option = { name = yongle_prison_back hidden_effect = { trigger_event = yongle_prison.0003 } }
+}

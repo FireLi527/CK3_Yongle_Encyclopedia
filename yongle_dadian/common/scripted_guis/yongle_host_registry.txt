@@ -1,0 +1,36 @@
+﻿yongle_world_register_event_regiment = {
+    scope = character
+    is_valid = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+        exists = scope:yongle_world_input_regiment
+        scope:yongle_world_input_regiment = { is_maa_type = yongle_painted_host }
+        NOT = { any_in_list = { variable = yongle_world_owned_event_regiments this = scope:yongle_world_input_regiment } }
+    }
+    effect = {
+        if = {
+            limit = {
+                NOT = { yongle_is_archive_keeper_trigger = yes }
+                exists = scope:yongle_world_input_regiment
+                scope:yongle_world_input_regiment = { is_maa_type = yongle_painted_host }
+            }
+            if = {
+                limit = { NOT = { any_in_global_list = { variable = yongle_world_event_regiments this = scope:yongle_world_input_regiment } } }
+                add_to_global_variable_list = { name = yongle_world_event_regiments target = scope:yongle_world_input_regiment }
+            }
+            if = {
+                limit = { NOT = { any_in_list = { variable = yongle_world_owned_event_regiments this = scope:yongle_world_input_regiment } } }
+                add_to_variable_list = { name = yongle_world_owned_event_regiments target = scope:yongle_world_input_regiment }
+                debug_log = "YONGLE_WORLD registry: native event regiment registered"
+            }
+            every_character_artifact = {
+                limit = {
+                    has_variable = yongle_is_encyclopedia
+                    has_variable = yongle_world_host_active
+                    exists = var:yongle_world_host_owner
+                    var:yongle_world_host_owner = root
+                }
+                set_variable = { name = yongle_world_registry_ready value = yes }
+            }
+        }
+    }
+}

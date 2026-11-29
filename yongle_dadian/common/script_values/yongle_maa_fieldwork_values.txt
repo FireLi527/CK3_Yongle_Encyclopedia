@@ -1,0 +1,25 @@
+﻿yongle_maa_success_chance = {
+    value = 0
+    if = {
+        limit = { has_activity_type = activity_yongle_military_study }
+        add = { value = 50 desc = yongle_maa_chance_base }
+        if = {
+            limit = { has_activity_option = { category = yongle_maa_program option = yongle_maa_funded_fieldwork } }
+            add = { value = 10 desc = yongle_maa_funded_fieldwork }
+        }
+        if = {
+            limit = { has_activity_option = { category = yongle_maa_program option = yongle_maa_intensive_fieldwork } }
+            add = { value = 20 desc = yongle_maa_intensive_fieldwork }
+        }
+        if = {
+            limit = { has_variable = yongle_maa_chance_delta }
+            add = { value = var:yongle_maa_chance_delta desc = yongle_maa_chance_encounters }
+        }
+        min = 10
+        max = 90
+    }
+}
+yongle_maa_failure_chance = {
+    value = 100
+    subtract = yongle_maa_success_chance
+}

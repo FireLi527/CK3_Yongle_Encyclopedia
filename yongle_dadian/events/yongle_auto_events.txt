@@ -1,0 +1,497 @@
+﻿namespace = yongle_auto
+yongle_auto.0001 = {
+    type = character_event
+    title = yongle_auto_settings_title
+    desc = yongle_auto_mode_desc
+    theme = learning
+    left_portrait = root
+    trigger = {
+        NOT = { yongle_is_archive_keeper_trigger = yes }
+ yongle_prison_owner_valid_trigger = yes }
+    option = {
+        name = yongle_auto_choose_people
+        hidden_effect = { trigger_event = yongle_prison.0001 }
+    }
+    option = {
+        name = yongle_auto_choose_artifacts
+        hidden_effect = { trigger_event = yongle_auto.0005 }
+    }
+    option = { name = yongle_close }
+}
+yongle_auto.0005 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    title = yongle_auto_artifact_settings_title
+    desc = yongle_auto_settings_desc
+    theme = learning
+    left_portrait = root
+    immediate = {
+        if = {
+            limit = { has_variable = yongle_auto_max_rarity NOT = { has_variable = yongle_auto_rarity_setting } }
+            set_variable = { name = yongle_auto_rarity_setting value = var:yongle_auto_max_rarity }
+        }
+    }
+    option = {
+        name = yongle_auto_rarity_open
+        hidden_effect = { trigger_event = yongle_auto.0007 }
+    }
+    option = {
+        name = yongle_auto_threshold_open
+        hidden_effect = { trigger_event = yongle_auto.0006 }
+    }
+    option = {
+        name = yongle_auto_artifact_notices
+        hidden_effect = {
+            if = {
+                limit = { has_character_flag = yongle_auto_artifact_notices_muted }
+                remove_character_flag = yongle_auto_artifact_notices_muted
+            }
+            else = { add_character_flag = yongle_auto_artifact_notices_muted }
+            trigger_event = yongle_auto.0005
+        }
+    }
+    option = {
+        name = yongle_auto_start
+        trigger = { has_variable = yongle_auto_rarity_setting NOT = { has_variable = yongle_auto_max_rarity } }
+        show_as_unavailable = { NOT = { has_variable = yongle_auto_max_rarity } }
+        hidden_effect = {
+            if = {
+                limit = { has_variable = yongle_auto_rarity_setting NOT = { has_variable = yongle_auto_max_rarity } }
+                set_variable = { name = yongle_auto_max_rarity value = var:yongle_auto_rarity_setting }
+                trigger_event = { id = yongle_auto.0004 days = 1 }
+            }
+            trigger_event = yongle_auto.0005
+        }
+    }
+    option = {
+        name = yongle_auto_stop
+        trigger = { has_variable = yongle_auto_max_rarity }
+        hidden_effect = {
+            yongle_auto_stop_scheduling_effect = yes
+            trigger_event = yongle_auto.0005
+        }
+    }
+    option = {
+        name = yongle_prison_back_auto
+        hidden_effect = { trigger_event = yongle_auto.0001 }
+    }
+    option = { name = yongle_close }
+}
+
+yongle_auto.0006 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    title = yongle_auto_threshold_title
+    desc = yongle_auto_threshold_desc
+    theme = stewardship
+    left_portrait = root
+    option = {
+        name = yongle_auto_threshold_always_self
+        hidden_effect = {
+            remove_variable = yongle_auto_self_threshold
+            add_character_flag = yongle_auto_always_self
+            trigger_event = yongle_auto.0005
+        }
+    }
+    option = {
+        name = yongle_auto_threshold_200
+        hidden_effect = {
+            remove_character_flag = yongle_auto_always_self
+            set_variable = { name = yongle_auto_self_threshold value = 200 }
+            trigger_event = yongle_auto.0005
+        }
+    }
+    option = {
+        name = yongle_auto_threshold_100
+        hidden_effect = {
+            remove_character_flag = yongle_auto_always_self
+            set_variable = { name = yongle_auto_self_threshold value = 100 }
+            trigger_event = yongle_auto.0005
+        }
+    }
+    option = {
+        name = yongle_auto_threshold_80
+        hidden_effect = {
+            remove_character_flag = yongle_auto_always_self
+            set_variable = { name = yongle_auto_self_threshold value = 80 }
+            trigger_event = yongle_auto.0005
+        }
+    }
+    option = {
+        name = yongle_auto_threshold_60
+        hidden_effect = {
+            remove_character_flag = yongle_auto_always_self
+            set_variable = { name = yongle_auto_self_threshold value = 60 }
+            trigger_event = yongle_auto.0005
+        }
+    }
+    option = {
+        name = yongle_auto_threshold_40
+        hidden_effect = {
+            remove_character_flag = yongle_auto_always_self
+            set_variable = { name = yongle_auto_self_threshold value = 40 }
+            trigger_event = yongle_auto.0005
+        }
+    }
+    option = {
+        name = yongle_auto_threshold_disable
+        hidden_effect = {
+            remove_character_flag = yongle_auto_always_self
+            remove_variable = yongle_auto_self_threshold
+            trigger_event = yongle_auto.0005
+        }
+    }
+    option = {
+        name = yongle_auto_back_artifact
+        hidden_effect = { trigger_event = yongle_auto.0005 }
+    }
+}
+yongle_auto.0007 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    title = yongle_auto_rarity_title
+    desc = yongle_auto_rarity_desc
+    theme = learning
+    left_portrait = root
+    option = {
+        name = yongle_auto_allow_common
+        hidden_effect = {
+            set_variable = { name = yongle_auto_rarity_setting value = 1 }
+            if = {
+                limit = { has_variable = yongle_auto_max_rarity }
+                set_variable = { name = yongle_auto_max_rarity value = 1 }
+            }
+            trigger_event = yongle_auto.0005
+        }
+    }
+    option = {
+        name = yongle_auto_allow_masterwork
+        hidden_effect = {
+            set_variable = { name = yongle_auto_rarity_setting value = 2 }
+            if = {
+                limit = { has_variable = yongle_auto_max_rarity }
+                set_variable = { name = yongle_auto_max_rarity value = 2 }
+            }
+            trigger_event = yongle_auto.0005
+        }
+    }
+    option = {
+        name = yongle_auto_allow_famed
+        hidden_effect = {
+            set_variable = { name = yongle_auto_rarity_setting value = 3 }
+            if = {
+                limit = { has_variable = yongle_auto_max_rarity }
+                set_variable = { name = yongle_auto_max_rarity value = 3 }
+            }
+            trigger_event = yongle_auto.0005
+        }
+    }
+    option = {
+        name = yongle_auto_allow_illustrious
+        hidden_effect = {
+            set_variable = { name = yongle_auto_rarity_setting value = 4 }
+            if = {
+                limit = { has_variable = yongle_auto_max_rarity }
+                set_variable = { name = yongle_auto_max_rarity value = 4 }
+            }
+            trigger_event = yongle_auto.0005
+        }
+    }
+    option = {
+        name = yongle_auto_back_artifact
+        hidden_effect = { trigger_event = yongle_auto.0005 }
+    }
+}
+yongle_auto.0002 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    hidden = yes
+    immediate = {
+        if = {
+            limit = {
+                is_alive = yes is_ai = no has_variable = yongle_auto_max_rarity
+                exists = scope:yongle_auto_ticket
+                has_variable = yongle_auto_generation
+                var:yongle_auto_generation = scope:yongle_auto_ticket
+            }
+            remove_character_flag = yongle_auto_tick_queued
+            debug_log = "YONGLE AUTO: scheduler check"
+            if = {
+                limit = {
+                    any_character_artifact = { has_variable = yongle_is_encyclopedia }
+                    yongle_ready_trigger = yes
+                    NOT = { has_variable = yongle_auto_next_allowed }
+                    any_character_artifact = { yongle_auto_artifact_trigger = yes }
+                }
+                random_character_artifact = {
+                    limit = { yongle_auto_artifact_trigger = yes }
+                    save_scope_as = yongle_food
+                }
+                add_character_flag = yongle_auto_job
+                set_variable = { name = yongle_auto_food value = scope:yongle_food }
+                debug_log = "YONGLE AUTO: selected artifact; starting research"
+                yongle_begin_research_effect = yes
+            }
+            else = { debug_log = "YONGLE AUTO: waiting for readiness, automatic interval, or an eligible artifact" }
+            if = {
+                limit = { has_variable = yongle_auto_max_rarity }
+                add_character_flag = { flag = yongle_auto_tick_queued days = 8 }
+                trigger_event = { id = yongle_auto.0002 days = 7 }
+            }
+        }
+    }
+}
+yongle_auto.0004 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    hidden = yes
+    immediate = { yongle_auto_schedule_tick_effect = yes }
+}
+
+yongle_auto.0003 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    title = yongle_auto_no_funds_title
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { exists = scope:yongle_notification_artifact }
+                desc = yongle_auto_no_funds_desc_with_artifact
+            }
+            desc = yongle_auto_no_funds_desc
+        }
+    }
+    theme = stewardship
+    left_portrait = root
+    option = { name = yongle_auto_no_funds_confirm }
+}
+yongle_auto.0101 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+ type = character_event hidden = yes immediate = { yongle_auto_resume_search_effect = yes } }
+yongle_auto.0103 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event hidden = yes
+    immediate = {
+        if = {
+            limit = { yongle_auto_job_trigger = yes }
+            yongle_auto_restore_job_effect = yes
+            yongle_auto_begin_search_effect = yes
+        }
+    }
+}
+yongle_auto.0102 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    hidden = yes
+    immediate = {
+        if = {
+            limit = { yongle_auto_job_trigger = yes }
+            yongle_auto_pay_effect = yes
+        }
+    }
+}
+
+yongle_auto.1010 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    hidden = yes
+    immediate = {
+        if = {
+            limit = { yongle_auto_job_trigger = yes }
+            yongle_auto_begin_search_effect = yes
+        }
+        else = { trigger_event = yongle_research.0010 }
+    }
+}
+
+yongle_auto.1003 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    hidden = yes
+    immediate = {
+        if = {
+            limit = { yongle_auto_job_trigger = yes }
+            yongle_auto_begin_self_research_effect = yes
+        }
+        else = { trigger_event = yongle_research.0003 }
+    }
+}
+
+yongle_auto.1011 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    hidden = yes
+    immediate = {
+        if = {
+            limit = { yongle_auto_job_trigger = yes }
+            yongle_auto_result_success_effect = yes
+            if = {
+                limit = { yongle_job_valid_trigger = yes }
+                add_character_flag = yongle_self_record
+                yongle_start_compilation_effect = yes
+            }
+            else = { yongle_auto_cancel_effect = yes }
+        }
+        else = { trigger_event = yongle_research.0011 }
+    }
+}
+
+yongle_auto.1012 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    hidden = yes
+    immediate = {
+        if = {
+            limit = { yongle_auto_job_trigger = yes }
+            yongle_auto_result_failure_effect = yes
+            yongle_abandon_research_effect = yes
+        }
+        else = { trigger_event = yongle_research.0012 }
+    }
+}
+
+yongle_auto.1031 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    hidden = yes
+    immediate = {
+        if = {
+            limit = { yongle_auto_job_trigger = yes }
+            yongle_auto_result_success_effect = yes
+            yongle_complete_helper_effect = yes
+        }
+        else = { trigger_event = yongle_research.0031 }
+    }
+}
+
+yongle_auto.1032 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    hidden = yes
+    immediate = {
+        if = {
+            limit = { yongle_auto_job_trigger = yes }
+            yongle_auto_result_failure_effect = yes
+            if = {
+                limit = { yongle_auto_continue_trigger = yes }
+                yongle_auto_retry_effect = yes
+            }
+            else = { yongle_auto_cancel_effect = yes }
+        }
+        else = { trigger_event = yongle_research.0032 }
+    }
+}
+
+yongle_auto.1004 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    hidden = yes
+    immediate = {
+        if = {
+            limit = { yongle_auto_job_trigger = yes }
+            yongle_auto_pay_effect = yes
+        }
+        else = { trigger_event = yongle_research.0004 }
+    }
+}
+
+yongle_auto.1033 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    hidden = yes
+    immediate = {
+        if = {
+            limit = { yongle_auto_job_trigger = yes }
+            yongle_auto_result_failure_effect = yes
+            if = {
+                limit = { yongle_auto_continue_trigger = yes }
+                stress_impact = { base = 30 }
+                yongle_auto_retry_effect = yes
+            }
+            else = { yongle_auto_cancel_effect = yes }
+        }
+        else = { trigger_event = yongle_research.0033 }
+    }
+}
+
+yongle_auto.1005 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    hidden = yes
+    immediate = {
+        if = {
+            limit = { yongle_auto_job_trigger = yes }
+            yongle_auto_pay_effect = yes
+        }
+        else = { trigger_event = yongle_research.0005 }
+    }
+}
+
+yongle_auto.1034 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    hidden = yes
+    immediate = {
+        if = {
+            limit = { yongle_auto_job_trigger = yes }
+            yongle_auto_result_failure_effect = yes
+            add_opinion = { target = scope:yongle_scholar modifier = yongle_failed_compilation_opinion }
+            yongle_abandon_research_effect = yes
+        }
+        else = { trigger_event = yongle_research.0034 }
+    }
+}
+
+yongle_auto.1013 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    hidden = yes
+    immediate = {
+        if = {
+            limit = { yongle_auto_job_trigger = yes }
+            if = {
+                limit = { has_character_flag = yongle_auto_paid_pending }
+                yongle_auto_result_failure_effect = yes
+            }
+            yongle_auto_abort_effect = yes
+        }
+        else = { trigger_event = yongle_research.0013 }
+    }
+}
+
+yongle_auto.1041 = {
+    trigger = { NOT = { yongle_is_archive_keeper_trigger = yes } }
+
+    type = character_event
+    hidden = yes
+    immediate = {
+        if = {
+            limit = { yongle_auto_job_trigger = yes }
+            set_variable = { name = yongle_auto_next_allowed value = yes days = 30 }
+            save_scope_value_as = { name = yongle_auto_finishing_record value = yes }
+            yongle_finish_record_effect = yes
+            clear_saved_scope = yongle_auto_finishing_record
+        }
+        else = { yongle_finish_record_effect = yes
+            trigger_event = yongle_research.0041 }
+    }
+}

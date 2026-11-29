@@ -1,0 +1,45 @@
+﻿yongle_keeper_handover_effect = {
+    if = {
+        limit = {
+            yongle_is_archive_keeper_trigger = yes
+            NOT = { has_character_flag = yongle_keeper_handed_over }
+        }
+        add_character_flag = yongle_keeper_handed_over
+        save_scope_as = yongle_departing_keeper
+        clear_saved_scope = yongle_next_keeper
+        # The old keeper is still present and has a valid province here.
+        create_character = {
+            name = yongle_archive_keeper_name
+            age = 30
+            gender = male
+            culture = root.culture
+            faith = root.faith
+            location = root.location
+            random_traits = no
+            trait = yongle_archive_keeper_trait
+            trait = physique_good_3
+            trait = incapable
+            trait = celibate
+            save_scope_as = yongle_next_keeper
+        }
+        if = {
+            limit = { exists = scope:yongle_next_keeper }
+            scope:yongle_next_keeper = { add_character_flag = yongle_archive_keeper }
+            # Change the singleton before moving artifacts. Every generation
+            # receives the same role and is protected by this same death hook.
+            set_global_variable = { name = yongle_archive_keeper value = scope:yongle_next_keeper }
+            every_character_artifact = {
+                limit = { has_variable = yongle_catalogue_snapshot }
+                if = { limit = { is_equipped = yes } unequip_artifact_from_owner = yes }
+                set_should_decay = no
+                set_variable = { name = suppress_artifact_notifications value = yes }
+                set_owner = { target = scope:yongle_next_keeper generate_history = no }
+            }
+            debug_log = "YONGLE STORAGE: transferred archived originals to a new keeper before death"
+        }
+        else = {
+            remove_character_flag = yongle_keeper_handed_over
+            debug_log = "YONGLE STORAGE: successor creation failed; storage handover was not completed"
+        }
+    }
+}

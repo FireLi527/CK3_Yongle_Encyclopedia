@@ -1,0 +1,15 @@
+﻿yongle_world_debug_cleanup_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_smith.dds" }
+    desc = yongle_world_debug_cleanup_decision_desc
+    selection_tooltip = yongle_world_debug_cleanup_decision_tooltip
+    confirm_text = yongle_world_debug_cleanup_decision_confirm
+    is_shown = {
+        always = no
+ is_ai = no is_alive = yes NOT = { yongle_is_archive_keeper_trigger = yes } }
+    is_valid = { NOT = { has_variable = yongle_world_cleanup_pending } }
+    effect = {
+        custom_tooltip = yongle_world_debug_cleanup_decision_tooltip
+        hidden_effect = { yongle_world_begin_debug_cleanup_effect = yes }
+    }
+    ai_check_interval = 0
+}

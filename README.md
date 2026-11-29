@@ -11,9 +11,13 @@
 当前版本为 **0.17.81**，支持 CK3 `1.21.*`，提供简体中文和英文。
 
 - [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3824467952)
-- [下载 0.17.81 安装包](https://github.com/FireLi527/CK3_Yongle_Encyclopedia/raw/main/yongle_encyclopedia-0.17.81.zip)
+- [从 GitHub Releases 下载 0.17.81](https://github.com/FireLi527/CK3_Yongle_Encyclopedia/releases/tag/v0.17.81)
 
 手动安装时，从 ZIP 解压 `yongle_dadian` 文件夹和 `yongle_dadian.mod` 文件，将两者一起放进 CK3 用户数据目录的 `mod` 子目录，再在启动器中启用。Windows 默认位置是 `文档/Paradox Interactive/Crusader Kings III/mod`。
+
+## 模组源码
+
+游戏脚本、界面、本地化和资源位于 [yongle_dadian/](yongle_dadian/)，启动器描述文件为 [yongle_dadian.mod](yongle_dadian.mod)。
 
 ## 版本与玩法
 

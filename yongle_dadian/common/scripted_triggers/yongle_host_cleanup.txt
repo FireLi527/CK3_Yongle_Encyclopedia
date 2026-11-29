@@ -1,0 +1,42 @@
+﻿yongle_world_owned_book_cleanup_busy_trigger = {
+    OR = {
+        has_variable = yongle_world_cleanup_pending
+        any_character_artifact = {
+            has_variable = yongle_is_encyclopedia
+            trigger_if = {
+                limit = { exists = var:yongle_world_host_owner }
+                var:yongle_world_host_owner = {
+                    trigger_if = {
+                        limit = { is_alive = yes }
+                        has_variable = yongle_world_cleanup_pending
+                    }
+                    trigger_else = { always = no }
+                }
+            }
+            trigger_else = { always = no }
+        }
+    }
+}
+yongle_world_cleanup_has_remaining_trigger = {
+    OR = {
+        any_in_list = { variable = yongle_world_cleanup_targets is_maa_type = yongle_painted_host }
+        AND = {
+            var:yongle_world_cleanup_pending = 1
+            yongle_world_has_host_trigger = yes
+        }
+        AND = {
+            var:yongle_world_cleanup_pending = 3
+            yongle_world_has_host_trigger = yes
+        }
+        AND = {
+            var:yongle_world_cleanup_pending = 2
+            OR = {
+                any_in_global_list = { variable = yongle_world_event_regiments is_maa_type = yongle_painted_host }
+                any_living_character = {
+                    NOT = { yongle_is_archive_keeper_trigger = yes }
+                    yongle_world_has_host_trigger = yes
+                }
+            }
+        }
+    }
+}

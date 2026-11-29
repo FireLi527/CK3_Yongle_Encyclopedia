@@ -1,0 +1,28 @@
+﻿# Actor root. Acceptance opens the existing volume selection without mutation.
+yongle_persuasion_complete_effect = {
+    if = {
+        limit = { yongle_persuasion_request_valid_trigger = yes this = scope:actor }
+        scope:recipient = { save_scope_as = yongle_world_subject save_scope_as = yongle_persuasion_consent }
+        scope:yongle_persuasion_book = { save_scope_as = yongle_world_book }
+        clear_saved_scope = yongle_world_category
+        trigger_event = yongle_world.0010
+    }
+    else = {
+        send_interface_message = { type = yongle_failure_message title = yongle_persuasion_cancelled desc = yongle_persuasion_cancelled_desc }
+    }
+}
+# Only called inside the guarded shared record-person settlement.
+yongle_persuasion_pay_effect = {
+    if = { limit = { scope:yongle_persuasion_hook = yes } use_hook = scope:recipient }
+    if = { limit = { scope:yongle_persuasion_gold = yes } pay_short_term_gold = { gold = 100 target = scope:recipient } }
+}
+# Local event scopes only: never clear another request or edit the dead source.
+yongle_persuasion_clear_effect = {
+    clear_saved_scope = yongle_persuasion_consent
+    clear_saved_scope = yongle_persuasion_book
+    clear_saved_scope = yongle_persuasion_hook
+    clear_saved_scope = yongle_persuasion_gold
+    clear_saved_scope = yongle_world_category
+    clear_saved_scope = yongle_world_subject
+    clear_saved_scope = yongle_world_book
+}
